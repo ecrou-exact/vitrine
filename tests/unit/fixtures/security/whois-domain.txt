@@ -1,0 +1,46 @@
+# whois.verisign-grs.com
+
+   Domain Name: VITRINE-DEMO.COM
+   Registry Domain ID: 2938475610_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.example-registrar.net
+   Registrar URL: http://www.example-registrar.net
+   Updated Date: 2026-03-02T09:14:22Z
+   Creation Date: 2019-06-11T16:40:05Z
+   Registry Expiry Date: 2027-06-11T16:40:05Z
+   Registrar: Example Registrar, LLC
+   Registrar IANA ID: 9999
+   Registrar Abuse Contact Email: abuse@example-registrar.net
+   Registrar Abuse Contact Phone: +1.5555550100
+   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS1.EXAMPLE-DNS.NET
+   Name Server: NS2.EXAMPLE-DNS.NET
+   DNSSEC: signedDelegation
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of whois database: 2026-11-30T08:00:00Z <<<
+
+NOTICE: The expiration date displayed in this record is the date the registrar's sponsorship of the domain name registration in the registry is currently set to expire.
+
+# whois.example-registrar.net
+
+Domain Name: vitrine-demo.com
+Registrar: Example Registrar, LLC
+Registrant Name: REDACTED FOR PRIVACY
+Registrant Organization: Vitrine Demo SARL
+Registrant Street: 12 rue de l'Exemple
+Registrant City: Luxembourg
+Registrant State/Province:
+Registrant Postal Code: L-1234
+Registrant Country: LU
+Registrant Phone: REDACTED FOR PRIVACY
+Registrant Email: Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant
+Admin Name: Jane Example
+Admin Organization: Vitrine Demo SARL
+Admin Country: FR
+Admin Email: hostmaster@vitrine-demo.com
+Tech Name: Ops Team
+Tech Country: DE
+Tech Email: ops@vitrine-demo.com
+Tech Phone: +49.3012345678
+Tech Phone Ext: 42
+Custom Reseller: Demo Reseller GmbH

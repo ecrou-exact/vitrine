@@ -830,6 +830,24 @@ const MODES = [
     wrap: (p) => JSON.stringify({ Answer: [{ name: p, type: 16, TTL: 1, data: p }] }),
   },
   {
+    tag: 'vt-whois',
+    attrs: { variant: 'full' },
+    wrap: (p) =>
+      `# whois.${p}\nDomain Name: ${p}\nRegistrar: ${p}\nCreation Date: ${p}\nDomain Status: ${p} https://${p}\nName Server: ${p} ${p}\nDNSSEC: ${p}\nRegistrant Name: ${p}\nRegistrant Country: ${p}\n${p}: ${p}\n[${p}]\n  ${p}\n% ${p}\n${p}`,
+  },
+  {
+    tag: 'vt-whois',
+    attrs: { view: 'terminal' },
+    wrap: (p) => `${p}: ${p}\n% ${p}\n${p}`,
+  },
+  {
+    tag: 'vt-whois',
+    attrs: { variant: 'full' },
+    data: true,
+    wrap: (p) =>
+      JSON.stringify({ objectClassName: 'domain', ldhName: p, status: [p], events: [{ eventAction: 'registration', eventDate: p }], nameservers: [{ ldhName: p }], entities: [{ roles: ['registrant'], vcardArray: ['vcard', [['fn', {}, 'text', p], ['adr', { cc: p }, 'text', ['', '', p, p, p, p, p]]]] }], notices: [{ title: p, description: [p] }] }), // prettier-ignore
+  },
+  {
     tag: 'vt-nmap',
     attrs: { variant: 'full', all: '' },
     wrap: (p) =>

@@ -175,6 +175,7 @@ Edits update the `content` property without re-rendering the element (the caret 
 | `<vt-url>`          | `content`                                                                                |
 | `<vt-hash>`         | `content`; the hashes follow as you type                                                 |
 | `<vt-waterfall>`    | `content`                                                                                |
+| `<vt-whois>`        | `content`, `view`                                                                        |
 | `<vt-yara>`         | `content`; the rules follow as you type                                                  |
 | `<vt-sigma>`        | `content` (YAML, highlighted); the rules follow as you type                              |
 | `<vt-semver>`       | `content` (versions, or the range then versions); the range field edits the range alone  |

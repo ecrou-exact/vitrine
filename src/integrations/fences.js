@@ -37,7 +37,7 @@ export const ELEMENTS = Object.freeze({
   ioc: 'vt-ioc', iocs: 'vt-ioc',
   csp: 'vt-headers', 'security-headers': 'vt-headers',
   eml: 'vt-email', email: 'vt-email',
-  dns: 'vt-dns', zone: 'vt-dns', dig: 'vt-dns',
+  dns: 'vt-dns', zone: 'vt-dns', dig: 'vt-dns', whois: 'vt-whois', rdap: 'vt-whois',
   nmap: 'vt-nmap',
   url: 'vt-url', urls: 'vt-url',
   hash: 'vt-hash',

@@ -179,6 +179,10 @@ const MORE = {
     'example.com. 300 IN TXT "v=spf1 +all"\n_dmarc.example.com. 300 IN TXT "v=DMARC1; p=none"\nexample.com. 300 IN MX 10 mail.example.com.',
     { variant: 'full' },
   ],
+  'vt-whois': [
+    'Domain Name: EXAMPLE.COM\nRegistrar: Example Registrar\nCreation Date: 2026-11-20T00:00:00Z\nRegistry Expiry Date: 2027-11-20T00:00:00Z\nDomain Status: clientHold https://icann.org/epp#clientHold\nName Server: NS1.EXAMPLE.NET\nDNSSEC: unsigned\nRegistrant Country: FR\nRegistrant Email: REDACTED FOR PRIVACY\nUnknown Field: kept\n% a notice',
+    { variant: 'full' },
+  ],
   'vt-nmap': [
     'Nmap scan report for a.example (203.0.113.10)\nHost is up (0.01s latency).\nPORT STATE SERVICE VERSION\n22/tcp open ssh OpenSSH 9\n| ssh-hostkey:\n|_  256 aa (ED25519)\n3389/tcp open ms-wbt-server\n25/tcp filtered smtp',
     { variant: 'full', all: '' },

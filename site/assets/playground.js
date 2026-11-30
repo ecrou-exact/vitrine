@@ -122,6 +122,8 @@ const SAMPLES = {
   email:
     'Authentication-Results: mx.example.org; spf=softfail smtp.mailfrom=bulk-sender.xyz; dkim=none; dmarc=fail\nReceived: from unknown ([203.0.113.66]) by mx.example.org with SMTP; Tue, 17 Nov 2026 10:00:02 +0100\nFrom: "service@paypal.com" <security@paypa1-support.xyz>\nReply-To: help@other-domain.example\nTo: alice@example.org\nSubject: Action required on your account\nDate: Tue, 17 Nov 2026 09:59:58 +0100\nContent-Type: text/html; charset=utf-8\n\n<p>Please confirm your account:</p>\n<a href="https://paypa1-support.xyz/login">https://www.paypal.com/signin</a>\n',
   dns: 'example.com.\t300\tIN\tTXT\t"v=spf1 ip4:192.0.2.0/24 include:_spf.google.com ~all"\n_dmarc.example.com.\t300\tIN\tTXT\t"v=DMARC1; p=none"\nexample.com.\t86400\tIN\tCAA\t0 issue "letsencrypt.org"\nexample.com.\t3600\tIN\tMX\t10 mail.example.com.\n',
+  whois:
+    'Domain Name: VITRINE-DEMO.COM\nRegistrar: Example Registrar, LLC\nRegistrar IANA ID: 9999\nCreation Date: 2019-06-11T16:40:05Z\nRegistry Expiry Date: 2027-06-11T16:40:05Z\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nName Server: NS1.EXAMPLE-DNS.NET\nName Server: NS2.EXAMPLE-DNS.NET\nDNSSEC: signedDelegation\nRegistrant Organization: Vitrine Demo SARL\nRegistrant Country: LU\nRegistrant Email: REDACTED FOR PRIVACY\nTech Name: Ops Team\nTech Country: DE\nRegistrar Abuse Contact Email: abuse@example-registrar.net\n>>> Last update of whois database: 2026-11-30T08:00:00Z <<<\n',
   nmap: 'Nmap scan report for shop.example.com (203.0.113.10)\nHost is up (0.012s latency).\nPORT     STATE    SERVICE VERSION\n22/tcp   open     ssh     OpenSSH 8.9p1\n| ssh-hostkey:\n|_  256 aa:bb (ED25519)\n443/tcp  open     ssl/http nginx 1.18.0\n3306/tcp open     mysql   MySQL 8.0.35\n6379/tcp filtered redis\n',
   url: 'https://www.paypal.com@evil.example/login?next=https://evil.example/x&utm_source=mail\nhttps://xn--80ak6aa92e.com/\n',
   hash: 'Hello, Vitrine',
@@ -991,6 +993,11 @@ const SCHEMA = {
     flags: ['explain', 'checks', 'filters'],
     fields: [],
   },
+  whois: {
+    tag: 'vt-whois',
+    flags: ['checks', 'notices', 'tabs'],
+    fields: [{ name: 'view', type: 'select', options: ['', 'details', 'terminal'] }],
+  },
   nmap: {
     tag: 'vt-nmap',
     flags: ['all', 'down', 'scripts', 'risky'],
@@ -1587,6 +1594,7 @@ function switchType(type) {
     headers: 'shop.example.com',
     email: 'suspicious.eml',
     dns: 'dig example.com',
+    whois: 'whois vitrine-demo.com',
     nmap: 'nmap -sV',
     url: 'Suspicious links',
     hash: 'Checksum',

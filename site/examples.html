@@ -153,6 +153,7 @@
             <option value="test-report">Test report</option>
             <option value="trace">Trace</option>
             <option value="url">URL analysis</option>
+            <option value="whois">WHOIS lookup</option>
             <option value="workflow">Workflow run</option>
             <option value="yara">YARA rules</option>
           </optgroup>
@@ -5157,6 +5158,152 @@ AssertionError: assert 404 == 200</failure>
                 https://shop.example/offer
               </template>
             </vt-url>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="whois" aria-labelledby="whois-title">
+        <h3 id="whois-title">&lt;vt-whois&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A domain, registry then registrar</h4>
+            <p>The output of <code>whois</code> following a referral: dates with time to expiry, EPP statuses explained, contacts with their flag, hidden values marked, and the Terminal tab for the answer as printed. Every line stays visible: an unknown field is under “Other fields”.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois vitrine-demo.com">
+              <template>
+# whois.verisign-grs.com
+
+   Domain Name: VITRINE-DEMO.COM
+   Registry Domain ID: 2938475610_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.example-registrar.net
+   Registrar URL: http://www.example-registrar.net
+   Updated Date: 2026-03-02T09:14:22Z
+   Creation Date: 2019-06-11T16:40:05Z
+   Registry Expiry Date: 2027-06-11T16:40:05Z
+   Registrar: Example Registrar, LLC
+   Registrar IANA ID: 9999
+   Registrar Abuse Contact Email: abuse@example-registrar.net
+   Registrar Abuse Contact Phone: +1.5555550100
+   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS1.EXAMPLE-DNS.NET
+   Name Server: NS2.EXAMPLE-DNS.NET
+   DNSSEC: signedDelegation
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+&gt;&gt;&gt; Last update of whois database: 2026-11-30T08:00:00Z &lt;&lt;&lt;
+
+NOTICE: The expiration date displayed in this record is the date the registrar's sponsorship of the domain name registration in the registry is currently set to expire.
+
+# whois.example-registrar.net
+
+Domain Name: vitrine-demo.com
+Registrar: Example Registrar, LLC
+Registrant Name: REDACTED FOR PRIVACY
+Registrant Organization: Vitrine Demo SARL
+Registrant Street: 12 rue de l'Exemple
+Registrant City: Luxembourg
+Registrant State/Province:
+Registrant Postal Code: L-1234
+Registrant Country: LU
+Registrant Phone: REDACTED FOR PRIVACY
+Registrant Email: Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant
+Admin Name: Jane Example
+Admin Organization: Vitrine Demo SARL
+Admin Country: FR
+Admin Email: hostmaster@vitrine-demo.com
+Tech Name: Ops Team
+Tech Country: DE
+Tech Email: ops@vitrine-demo.com
+Tech Phone: +49.3012345678
+Tech Phone Ext: 42
+Custom Reseller: Demo Reseller GmbH</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A suspicious domain</h4>
+            <p>Registered a few days ago, on hold, unsigned, behind a privacy service: the findings come first.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois secure-login-update.example">
+              <template>
+Domain Name: SECURE-LOGIN-UPDATE.EXAMPLE
+Registry Domain ID: D-FAKE-0001
+Registrar: Cheap Names Demo Inc.
+Registrar IANA ID: 9998
+Creation Date: 2026-11-24T22:41:07Z
+Updated Date: 2026-11-24T22:41:09Z
+Registry Expiry Date: 2027-11-24T22:41:07Z
+Domain Status: ok https://icann.org/epp#ok
+Domain Status: clientHold https://icann.org/epp#clientHold
+Name Server: NS1.FREE-DNS-DEMO.EXAMPLE
+Name Server: NS2.FREE-DNS-DEMO.EXAMPLE
+DNSSEC: unsigned
+Registrant Organization: Privacy Protect Demo
+Registrant Country: IS
+Registrant Email: REDACTED FOR PRIVACY
+Registrar Abuse Contact Email: abuse@cheap-names-demo.example</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>An IP network at a RIR</h4>
+            <p>RIPE objects: the network, its route and origin AS, the abuse contact from the role object, each object whole.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois 192.0.2.10">
+              <template>
+% This is the RIPE Database query service.
+% The objects are in RPSL format.
+
+% Information related to '192.0.2.0 - 192.0.2.255'
+
+% Abuse contact for '192.0.2.0 - 192.0.2.255' is 'abuse@demo-hosting.example'
+
+inetnum:        192.0.2.0 - 192.0.2.255
+netname:        DEMO-HOSTING-NET
+descr:          Demo Hosting customer range
+country:        NL
+admin-c:        DH123-RIPE
+tech-c:         DH123-RIPE
+status:         ASSIGNED PA
+mnt-by:         DEMO-MNT
+created:        2020-01-15T10:00:00Z
+last-modified:  2025-08-01T12:30:00Z
+source:         RIPE
+
+role:           Demo Hosting NOC
+address:        Keizersgracht 1
+address:        Amsterdam
+abuse-mailbox:  abuse@demo-hosting.example
+nic-hdl:        DH123-RIPE
+mnt-by:         DEMO-MNT
+source:         RIPE
+
+route:          192.0.2.0/24
+descr:          Demo Hosting
+origin:         AS64500
+mnt-by:         DEMO-MNT
+source:         RIPE</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>RDAP JSON</h4>
+            <p>An RDAP answer is written out as WHOIS lines: both views read it, and every member is kept.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="rdap 198.51.100.7">
+              <template data-json>{"objectClassName":"ip network","handle":"NET-198-51-100-0-1","startAddress":"198.51.100.0","endAddress":"198.51.100.255","name":"DEMO-CLOUD","type":"DIRECT ALLOCATION","country":"US","parentHandle":"NET-198-0-0-0-0","cidr0_cidrs":[{"v4prefix":"198.51.100.0","length":24}],"status":["active"],"events":[{"eventAction":"registration","eventDate":"2018-04-02T09:00:00-04:00"},{"eventAction":"last changed","eventDate":"2025-10-11T14:12:30-04:00"}],"entities":[{"handle":"DCLOUD-ARIN","roles":["registrant"],"vcardArray":["vcard",[["version",{},"text","4.0"],["fn",{},"text","Demo Cloud, Inc."],["adr",{"label":"100 Example Avenue\nSeattle\nWA\n98101\nUnited States"},"text",["","","","","","",""]],["kind",{},"text","org"]]],"entities":[{"handle":"ABUSE-DC-ARIN","roles":["abuse"],"vcardArray":["vcard",[["version",{},"text","4.0"],["fn",{},"text","Demo Cloud Abuse"],["email",{},"text","abuse@democloud.example"],["tel",{"type":["work","voice"]},"text","+1-206-555-0199"]]]}]}],"remarks":[{"title":"Registration Comments","description":["Demo data for Vitrine: no real network."]}],"notices":[{"title":"Terms of Service","description":["By using the ARIN RDAP/Whois service, you are agreeing to the RDAP/Whois Terms of Use"]}]}</template>
+            </vt-whois>
           </template>
         </article>
       </section>

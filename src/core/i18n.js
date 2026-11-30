@@ -72,6 +72,7 @@
  *   | keyof typeof import('../components/headers/strings.js').en
  *   | keyof typeof import('../components/email/strings.js').en
  *   | keyof typeof import('../components/dns/strings.js').en
+ *   | keyof typeof import('../components/whois/strings.js').en
  *   | keyof typeof import('../components/nmap/strings.js').en
  *   | keyof typeof import('../components/url/strings.js').en
  *   | keyof typeof import('../components/hash/strings.js').en

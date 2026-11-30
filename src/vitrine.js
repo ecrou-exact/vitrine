@@ -68,6 +68,7 @@ import { VtCvss } from './components/cvss/vt-cvss.js';
 import { VtHeaders } from './components/headers/vt-headers.js';
 import { VtEmail } from './components/email/vt-email.js';
 import { VtDns } from './components/dns/vt-dns.js';
+import { VtWhois } from './components/whois/vt-whois.js';
 import { VtNmap } from './components/nmap/vt-nmap.js';
 import { VtUrl } from './components/url/vt-url.js';
 import { VtHash } from './components/hash/vt-hash.js';
@@ -184,6 +185,7 @@ export {
   VtHeaders,
   VtEmail,
   VtDns,
+  VtWhois,
   VtNmap,
   VtUrl,
   VtHash,
@@ -313,6 +315,7 @@ export const registry = new Map(
     ['vt-headers', VtHeaders],
     ['vt-email', VtEmail],
     ['vt-dns', VtDns],
+    ['vt-whois', VtWhois],
     ['vt-nmap', VtNmap],
     ['vt-url', VtUrl],
     ['vt-hash', VtHash],
@@ -416,6 +419,7 @@ const TYPES = /** @type {const} */ ({
   headers: 'vt-headers',
   email: 'vt-email',
   dns: 'vt-dns',
+  whois: 'vt-whois',
   nmap: 'vt-nmap',
   url: 'vt-url',
   hash: 'vt-hash',
