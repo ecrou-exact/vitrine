@@ -245,7 +245,18 @@ export class VtCookies extends VtBase {
           h('code', { class: 'cookies-name', text: cookie.name || t('cookiesNoName') }),
           setBy && cookie.url ? h('span', { class: 'cookies-muted cookies-url', text: t('cookiesSetBy', { url: cookie.url }) }) : null, // prettier-ignore
         ),
-        h('td', { class: 'cookies-value' }, this.valueView(cookie.value)),
+        h(
+          'td',
+          { class: 'cookies-value' },
+          this.valueView(cookie.value),
+          // The value as it is, never while it is masked
+          this.masking
+            ? null
+            : this.rowCopy(
+                () => cookie.value ?? '',
+                `row-copy-cookie-${cookie.name}-${cookie.domain ?? ''}`,
+              ),
+        ),
         h('td', { class: 'cookies-scope' }, this.scopeView(cookie)),
         h('td', { class: 'cookies-expires' }, ...this.expiresView(item)),
         h('td', {}, this.flagsView(cookie)),

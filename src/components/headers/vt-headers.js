@@ -310,12 +310,17 @@ export class VtHeaders extends VtBase {
    */
   headersView(response) {
     const t = this.t;
-    const rows = response.headers.map((x) =>
+    const rows = response.headers.map((x, index) =>
       h(
         'tr',
         {},
         h('th', { attrs: { scope: 'row' } }, h('code', { text: x.name })),
-        h('td', {}, h('code', { class: 'hdr-value', text: x.value })),
+        h(
+          'td',
+          {},
+          h('code', { class: 'hdr-value', text: x.value }),
+          this.rowCopy(() => x.value, `row-copy-header-${index}`),
+        ),
       ),
     );
     return h(

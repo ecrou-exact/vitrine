@@ -177,7 +177,7 @@ Masking is a display feature for documentation, not a security boundary: the rea
 
 ## Copy and download
 
-The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL. Each text body (request and response) has its own copy and download buttons, top right of the body (`copy` and `download` features): they give the body as shown, JSON indented, credentials masked or not; the file is named `body.<extension>` from its type (`html`, `xml`, `json`, `js`, `css`, `yaml`, `txt`).
+The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL. Each text body (request and response) has its own copy and download buttons, top right of the body (`copy` and `download` features): they give the body as shown, JSON indented, credentials masked or not; the file is named `body.<extension>` from its type (`html`, `xml`, `json`, `js`, `css`, `yaml`, `txt`). Each row of the headers, parameters, form fields and connection tables has a copy button right after it, shown when the pointer is over the row or the row has the focus (always shown on touch screens); it copies the value as shown (part `row-copy`, with the `copy` feature).
 
 ## Editing
 

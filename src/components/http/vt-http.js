@@ -614,8 +614,18 @@ export class VtHttp extends VtBase {
       h(
         'tbody',
         {},
-        ...rows.map(([name, value]) =>
-          h('tr', {}, h('th', { attrs: { scope: 'row' }, text: name }), h('td', { text: value })),
+        ...rows.map(([name, value], index) =>
+          h(
+            'tr',
+            {},
+            h('th', { attrs: { scope: 'row' }, text: name }),
+            h(
+              'td',
+              {},
+              value,
+              this.rowCopy(() => value, `row-copy-${label}-${index}`),
+            ),
+          ),
         ),
       ),
     );

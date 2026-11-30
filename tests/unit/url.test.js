@@ -141,4 +141,22 @@ describe('<vt-url>', () => {
     expect(el.root.querySelector('.u-domain')?.textContent).toBe('evil.example');
     el.remove();
   });
+
+  it('puts a copy button at the end of each part and parameter, only with copy', () => {
+    const el = /** @type {VtUrl} */ (document.createElement('vt-url'));
+    el.setAttribute('variant', 'full');
+    el.setAttribute('lang-ui', 'en');
+    el.setAttribute('defang', 'false');
+    el.content = 'https://www.example.com/a?x=1&y=2';
+    document.body.append(el);
+    el.render();
+    const params = [...el.root.querySelectorAll('.url-params tbody tr')];
+    expect(params).toHaveLength(2);
+    expect(params.every((row) => row.querySelector('td .row-copy'))).toBe(true);
+    expect(el.root.querySelectorAll('.url-parts .row-copy').length).toBeGreaterThan(0);
+    el.setAttribute('copy', 'false');
+    el.render();
+    expect(el.root.querySelector('.row-copy')).toBeNull();
+    el.remove();
+  });
 });

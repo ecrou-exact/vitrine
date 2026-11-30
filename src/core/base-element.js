@@ -993,6 +993,23 @@ export class VtBase extends HTMLElement {
   }
 
   /**
+   * Copy button at the end of a row of name / value pairs (headers, URL parts,
+   * cookies...): shown when the pointer is over the row or the row has the focus
+   * (styles/base.css, `.row-copy`). None when the `copy` feature is off.
+   *
+   * @param {() => string} getText
+   * @param {string} key - Unique in the component (focus restored after a render).
+   * @returns {HTMLButtonElement | null}
+   */
+  rowCopy(getText, key) {
+    if (!this.feature('copy')) return null;
+    const button = this.copyButton(getText, this.t('copy'), key);
+    button.classList.add('row-copy');
+    button.setAttribute('part', 'button copy-button row-copy');
+    return button;
+  }
+
+  /**
    * Copy button with a visible text label (used where several copy actions sit together).
    *
    * @param {() => string} getText
