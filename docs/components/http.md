@@ -177,7 +177,7 @@ Masking is a display feature for documentation, not a security boundary: the rea
 
 ## Copy and download
 
-The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL.
+The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL. Each text body (request and response) has its own copy and download buttons, top right of the body (`copy` and `download` features): they give the body as shown, JSON indented, credentials masked or not; the file is named `body.<extension>` from its type (`html`, `xml`, `json`, `js`, `css`, `yaml`, `txt`).
 
 ## Editing
 
@@ -234,6 +234,7 @@ In addition to the [shared parts](../common-attributes.md#shared-css-parts):
 | `headers`        | A table of headers, query parameters or form fields    |
 | `message-body`   | A formatted body                                       |
 | `body-image`     | An image body                                          |
+| `body-actions`   | The copy and download buttons of a body                |
 | `entries`        | The bar to pick an entry of a HAR file                 |
 | `connection`     | The Connection table                                   |
 | `snippet`        | The generated code                                     |

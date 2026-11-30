@@ -7,6 +7,7 @@ import { VtBase } from '../../core/base-element.js';
 import { buildCodeView, revealMatch } from '../../core/code-view.js';
 import { getConfig } from '../../core/config.js';
 import { h, uid } from '../../core/dom.js';
+import { isLanguageLoaded, loadLanguage } from '../../core/highlighter.js';
 import { CodeEditor } from '../../core/editor.js';
 import { EVENTS, emit } from '../../core/events.js';
 import { formatNumber } from '../../core/i18n.js';
@@ -736,15 +737,37 @@ export class VtHttp extends VtBase {
     else if (/javascript|ecmascript/.test(type)) language = 'javascript';
     else if (/yaml/.test(type)) language = 'yaml';
     else if (/\bcss\b/.test(type)) language = 'css';
+    // A language not loaded yet: plain text now, the colours once it is loaded
+    let shown = language;
+    if (language !== 'plaintext' && !isLanguageLoaded(language)) {
+      loadLanguage(language).then((ok) => ok && this.requestRender());
+      shown = 'plaintext';
+    }
     const view = buildCodeView(text, {
-      language,
+      language: shown,
       lineNumbers: false,
       startLine: 1,
       highlightRanges: [],
       diff: false,
       highlightLimit: getConfig().highlightLimit,
     });
-    return h('div', { class: 'message-body', part: 'message-body' }, view.element);
+    const extension =
+      {
+        json: 'json',
+        xml: /html/.test(type) ? 'html' : 'xml',
+        javascript: 'js',
+        yaml: 'yaml',
+        css: 'css',
+      }[language] ?? 'txt';
+    const actions = h(
+      'div',
+      { class: 'body-actions', part: 'body-actions' },
+      this.feature('download')
+        ? this.downloadButton(() => text, this.downloadName(`body.${extension}`), 'text/plain')
+        : null,
+      this.feature('copy') ? this.copyButton(() => text, this.t('copy'), 'copy-body') : null,
+    );
+    return h('div', { class: 'message-body', part: 'message-body' }, actions, view.element);
   }
 
   /**

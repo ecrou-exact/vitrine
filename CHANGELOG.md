@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `<vt-flowtime>`: Flowtime investigation workspace, with source lanes, combined timeline, chronological feed, activity filtering, inspector actions, custom views and timeline-only text sizing. The standalone `vitrine/flowtime` API supports existing framework integrations without a shadow root.
-
+- `<vt-http>`: copy and download buttons on each text body (request and response, part `body-actions`), as shown and masked.
 - `<vt-map>`: a world map. Places from coordinates in any common notation (decimal degrees, degrees-minutes-seconds with hemispheres, `geo:` URIs, Google Maps and OpenStreetMap links), 170 built-in cities in English and French, or addresses through a geocoder the page chooses (`nominatim`, `photon`, `ban` or a URL template; off by default). Countries by ISO code or name in English or the interface language, highlighted with a color or shaded by a value with a legend; routes along great circles with their distance; GeoJSON and JSON. Twelve d3-geo projections, from Natural Earth and Mercator to a 3D globe that turns, and eight styles: light, dark, political, seen from the sky (land colored by climate, stars and atmosphere), night, blueprint, vintage, monochrome. Drag, wheel, pinch, double-click and keyboard to move and zoom; a search field flies to a place; `pick` drops a pin and gives its coordinates; tooltips with flags, the coordinates under the pointer, and a list of every item in words. Copy as text, download as GeoJSON. The library and the Natural Earth 1:110m shapes are in `dist/vendor/geo.js` (139 KB), loaded only when a map is drawn. Markdown fences `map` and `geojson`. A film mode (`movie`, `track()`, or `track Paris` in the search field): the globe tracks a target with stage-by-stage zooms under a surveillance screen until TARGET LOCATED shows in red.
 - A new family, loading and feedback: ten light elements (15 to 22 KB gzip each) sharing `delay` (fast loads show nothing), `min-duration` (no flicker), `size`, `tone`, `speed`, `motion` (reduced motion turns movement into a fade), `label`, `start()` / `stop()` and the events `vt-loading-start`, `vt-loading-end`, `vt-progress`, `vt-complete` and `vt-cancel`. Their text takes the page's color, so they read on any background. Guide: `docs/loading.md`.
   - `<vt-spinner>`: seven CSS-only shapes (ring, arc, dual ring, dots, bars, pulse, orbit) with an optional text.
@@ -103,7 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Flowtime is listed in the docs sidebar and component indexes. The site build now checks that every component reference is reachable through the docs router.
-
+- `<vt-http>`: a body in a language not loaded yet (HTML, JavaScript, CSS, YAML) is coloured as soon as the language loads, not only after switching tabs.
 - Integrations navigation has a visible horizontal scrollbar and keyboard access so every section link is reachable.
 - Docs: the rows of `<vt-treemap>`, `<vt-describe>` and `<vt-compare>` were at the top of `README.md`, `docs/README.md`, `docs/editing.md` and `docs/security.md` instead of in their tables, and the start of `README.md` was written a second time inside the `<vt-math>` item.
 

@@ -197,6 +197,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Copy and download of a body: top right, above the code */
+.message-body {
+  position: relative;
+}
+
+.body-actions {
+  position: absolute;
+  top: var(--_space-1);
+  right: var(--_space-1);
+  z-index: 1;
+  display: flex;
+  gap: var(--_space-1);
+}
+
+.body-actions:empty {
+  display: none;
+}
+
 /* ---------- Code view ---------- */
 
 .code-head {
