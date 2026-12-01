@@ -85,6 +85,7 @@ import { VtA11y } from './components/a11y/vt-a11y.js';
 import { VtCookies } from './components/cookies/vt-cookies.js';
 import { VtRedirects } from './components/redirects/vt-redirects.js';
 import { VtScreenshot } from './components/screenshot/vt-screenshot.js';
+import { VtDomains } from './components/domains/vt-domains.js';
 import { VtMap } from './components/map/vt-map.js';
 import { VtAlert } from './components/alert/vt-alert.js';
 import { VtBanner } from './components/alert/vt-banner.js';
@@ -207,6 +208,7 @@ export {
   VtCookies,
   VtRedirects,
   VtScreenshot,
+  VtDomains,
   VtMap,
   VtAlert,
   VtBanner,
@@ -342,6 +344,7 @@ export const registry = new Map(
     ['vt-cookies', VtCookies],
     ['vt-redirects', VtRedirects],
     ['vt-screenshot', VtScreenshot],
+    ['vt-domains', VtDomains],
     ['vt-map', VtMap],
     ['vt-alert', VtAlert],
     ['vt-banner', VtBanner],
@@ -451,6 +454,7 @@ const TYPES = /** @type {const} */ ({
   cookies: 'vt-cookies',
   redirects: 'vt-redirects',
   screenshot: 'vt-screenshot',
+  domains: 'vt-domains',
   map: 'vt-map',
   alert: 'vt-alert',
   banner: 'vt-banner',

@@ -102,7 +102,7 @@
       <section class="section" aria-labelledby="components-title">
         <div class="wrap">
           <div class="section-head">
-            <h2 id="components-title">Eighty-seven elements, view or edit</h2>
+            <h2 id="components-title">Eighty-eight elements, view or edit</h2>
             <p>
               Each element works as a plain block in its simple variant. Add
               <code>variant="full"</code> for the toolbar, search and tabs, switch features on one
@@ -1109,6 +1109,16 @@ Set-Cookie: track=7; SameSite=None</template>
               <p>A page capture: zoom, a blur for harmful pages, before / after.</p>
               <vt-screenshot class="preview" lang-ui="en" blur>{"image": "brand/social-preview.png", "url": "https://login.example.net/"}</vt-screenshot>
               <a href="examples.html#screenshot">Screenshot examples</a>
+            </article>
+            <article class="component">
+              <h3>&lt;vt-domains&gt;</h3>
+              <p>The domains and IPs a page contacted: the site, then third parties.</p>
+              <vt-domains class="preview" lang-ui="en" filters="false">
+                <template>https://shop.example/ 203.0.113.10
+https://cdn.shop.example/app.js 203.0.113.20
+https://www.googletagmanager.com/gtm.js 142.250.74.200</template>
+              </vt-domains>
+              <a href="examples.html#domains">Domains examples</a>
             </article>
             <article class="component component-wide">
               <h3>&lt;vt-flowtime&gt;</h3>

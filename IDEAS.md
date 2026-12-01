@@ -15,9 +15,7 @@ Backlog of components to build. None of them exists yet (checked against the 84 
 
 ## Web capture analysis (for Lookyloo)
 
-Needed to show Lookyloo captures. Already built: `<vt-http>` (HAR entries list, server IP, TLS details, sizes, image / CSS / binary bodies), `<vt-cookies>`, `<vt-redirects>`, `<vt-waterfall>`, `<vt-url>`, `<vt-hash>`, `<vt-screenshot>`, and the certificate of a capture opened in `<vt-cert>` from `<vt-http>`.
-
-- **`vt-domains`**: domains and IPs contacted, grouped first party / third party, with a count of resources each.
+Needed to show Lookyloo captures. Already built: `<vt-http>` (HAR entries list, server IP, TLS details, sizes, image / CSS / binary bodies), `<vt-cookies>`, `<vt-redirects>`, `<vt-waterfall>`, `<vt-url>`, `<vt-hash>`, `<vt-screenshot>`, `<vt-domains>`, and the certificate of a capture opened in `<vt-cert>` from `<vt-http>`.
 
 ## Done
 

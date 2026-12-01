@@ -201,6 +201,8 @@ const SAMPLES = {
   'loading-message': 'Connecting to the server…\nCollecting your invoices…\nGenerating the PDF…\n',
   cookies:
     'Set-Cookie: __Host-sid=4f2a9c1e7b; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: cart=3; Path=/; Max-Age=86400\nSet-Cookie: _ga=GA1.2.1234567.1700000000; Domain=example.com; Path=/; Max-Age=63072000\nSet-Cookie: track=1; SameSite=None\n',
+  domains:
+    'https://shop.example/ 203.0.113.10\nhttps://cdn.shop.example/app.js 203.0.113.20\nhttp://img.shop.example/pixel.gif 203.0.113.30\nhttps://www.googletagmanager.com/gtm.js 142.250.74.200\nhttps://collect.tracker.example/c 198.51.100.7\n',
   screenshot:
     '{\n  "image": "brand/social-preview.png",\n  "before": "brand/icon-512.png",\n  "url": "https://login.example.net/secure",\n  "title": "Sign in",\n  "date": "2026-11-28T10:00:00Z"\n}',
   redirects:
@@ -1377,6 +1379,14 @@ const SCHEMA = {
       { name: 'site', type: 'text', placeholder: 'example.com' },
     ],
   },
+  domains: {
+    tag: 'vt-domains',
+    flags: ['defang', 'filters'],
+    fields: [
+      { name: 'site', type: 'text', placeholder: 'shop.example' },
+      { name: 'party', type: 'select', options: ['', 'all', 'first', 'third'] },
+    ],
+  },
   screenshot: {
     tag: 'vt-screenshot',
     flags: ['blur'],
@@ -1669,6 +1679,7 @@ function switchType(type) {
     'loading-steps': '',
     redirects: 'Redirects',
     screenshot: 'Capture',
+    domains: 'shop.example',
   }[type];
   buildControls();
   render();

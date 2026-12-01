@@ -134,6 +134,7 @@
             <option value="cvss">CVSS score</option>
             <option value="dns">DNS records</option>
             <option value="dockerfile">Dockerfile</option>
+            <option value="domains">Domains contacted</option>
             <option value="email">E-mail analysis</option>
             <option value="hash">Hashes</option>
             <option value="http">HTTP</option>
@@ -3569,6 +3570,29 @@ _sip._tcp IN SRV 10 60 5060 sip</template>
                 CMD python3 /app/app.py
               </template>
             </vt-dockerfile>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="domains" aria-labelledby="domains-title">
+        <h3 id="domains-title">&lt;vt-domains&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>What a phishing page contacted</h4>
+            <p>URLs with the IP each one resolved to: the site apart from third parties, hosts grouped by registered domain, plain HTTP marked. <code>defang</code> keeps host names from turning into links when copied.</p>
+          </div>
+          <template>
+            <vt-domains variant="full" label="login.example.net capture" defang>
+https://login.example.net/ 203.0.113.10
+https://login.example.net/app.js 203.0.113.10
+https://cdn.example.net/style.css 203.0.113.20
+http://img.example.net/pixel.gif 203.0.113.30
+https://www.googletagmanager.com/gtm.js 142.250.74.200
+https://fonts.gstatic.com/s/inter.woff2 142.250.74.227
+https://collect.tracker.example/c?id=1 198.51.100.7
+https://collect.tracker.example/c?id=2 198.51.100.7
+            </vt-domains>
           </template>
         </article>
       </section>

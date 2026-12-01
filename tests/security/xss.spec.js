@@ -996,6 +996,21 @@ ${p}`,
       }),
   },
   {
+    tag: 'vt-domains',
+    attrs: { variant: 'full', site: 'x.example' },
+    wrap: (p) =>
+      `https://x.example/ 10.0.0.1\n${p}\njavascript:${p}\nhttps://${encodeURIComponent(p)}.example/`,
+  },
+  {
+    tag: 'vt-domains',
+    attrs: { variant: 'full', defang: '' },
+    wrap: (p) =>
+      JSON.stringify({
+        site: p,
+        requests: [{ url: `https://a.example/${p}`, ip: p, type: p, size: p }, p],
+      }),
+  },
+  {
     tag: 'vt-screenshot',
     attrs: { variant: 'full' },
     wrap: (p) =>

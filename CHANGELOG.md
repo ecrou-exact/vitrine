@@ -15,8 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `<vt-banner>`: the same message edge to edge across the page, sticky at the top with `position="sticky"`.
   - `<vt-toast>`: notifications that stack in a corner, from `show()` or `VtToast.show()`: a type, an action ("Undo"), a timeout paused on hover, on focus and while the page is hidden, at most `max` on screen, and announcements through live regions.
 - The budget of the full bundles is 745 KB with the feedback components.
+- `<vt-domains>`: the domains and IP addresses a page contacted, from a HAR file, a list of URLs (with an optional IP each) or JSON: grouped by registered domain, the site apart from third parties, with requests, data, IPs and resource kinds; plain HTTP marked; filter, party buttons, `defang`, copy of the hosts and a spreadsheet-safe CSV.
 - `<vt-screenshot>`: a page capture (Lookyloo, Playwright, browsers) from an address, raw base64 or JSON with its page address and date: zoom from fit to width to 400 % (buttons, Ctrl + wheel, keys), panning, a blur that hides harmful or sensitive captures until the reader shows them, and a before / after comparison with a slider or side by side. SVG and unsafe addresses are refused; the page address is text, never a link.
-- The budget of the full bundles is 750 KB with `<vt-screenshot>`.
+- The budget of the full bundles is 755 KB with `<vt-screenshot>` and `<vt-domains>`.
 - `<vt-http>`: when a capture has the server certificate as PEM (`pem`, `certificate`, `certificates` or `chain` next to the TLS details), the Connection tab opens it in `<vt-cert>` (or as PEM text when the page has no `<vt-cert>`).
 
 ### Fixed

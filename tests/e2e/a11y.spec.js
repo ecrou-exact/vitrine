@@ -297,6 +297,10 @@ const MORE = {
     '301 http://a.example/\n302 https://a.example/?utm_source=x\n302 http://b.example.net/ (js)\n404 https://b.example.net/x',
     { variant: 'full' },
   ],
+  'vt-domains': [
+    'https://shop.example/ 203.0.113.10\nhttp://img.shop.example/a.png\nhttps://www.googletagmanager.com/gtm.js 142.250.0.1',
+    { variant: 'full' },
+  ],
   'vt-screenshot': [
     '{"image":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","before":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","url":"https://login.example.net/","date":"2026-11-28T10:00:00Z"}',
     { variant: 'full', blur: '' },
