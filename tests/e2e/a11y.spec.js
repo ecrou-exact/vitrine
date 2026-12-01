@@ -297,6 +297,10 @@ const MORE = {
     '301 http://a.example/\n302 https://a.example/?utm_source=x\n302 http://b.example.net/ (js)\n404 https://b.example.net/x',
     { variant: 'full' },
   ],
+  'vt-screenshot': [
+    '{"image":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","before":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","url":"https://login.example.net/","date":"2026-11-28T10:00:00Z"}',
+    { variant: 'full', blur: '' },
+  ],
 };
 
 test.describe('Accessibility (axe-core, WCAG 2.2 AA)', () => {

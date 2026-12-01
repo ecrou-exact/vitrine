@@ -201,6 +201,8 @@ const SAMPLES = {
   'loading-message': 'Connecting to the server…\nCollecting your invoices…\nGenerating the PDF…\n',
   cookies:
     'Set-Cookie: __Host-sid=4f2a9c1e7b; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: cart=3; Path=/; Max-Age=86400\nSet-Cookie: _ga=GA1.2.1234567.1700000000; Domain=example.com; Path=/; Max-Age=63072000\nSet-Cookie: track=1; SameSite=None\n',
+  screenshot:
+    '{\n  "image": "brand/social-preview.png",\n  "before": "brand/icon-512.png",\n  "url": "https://login.example.net/secure",\n  "title": "Sign in",\n  "date": "2026-11-28T10:00:00Z"\n}',
   redirects:
     '301 http://example.com/promo\n302 https://example.com/promo\n302 https://go.example.net/r?id=7&utm_source=mail&gclid=abc\n200 https://shop.example.com/offer?id=7&utm_source=mail\n',
 };
@@ -1375,6 +1377,15 @@ const SCHEMA = {
       { name: 'site', type: 'text', placeholder: 'example.com' },
     ],
   },
+  screenshot: {
+    tag: 'vt-screenshot',
+    flags: ['blur'],
+    fields: [
+      { name: 'compare', type: 'select', options: ['', 'slider', 'side'] },
+      { name: 'zoom', type: 'text', placeholder: 'fit 1 2' },
+      { name: 'images', type: 'select', options: ['', 'allow', 'same-origin'] },
+    ],
+  },
   redirects: {
     tag: 'vt-redirects',
     flags: ['params'],
@@ -1657,6 +1668,7 @@ function switchType(type) {
     cookies: 'shop.example.com',
     'loading-steps': '',
     redirects: 'Redirects',
+    screenshot: 'Capture',
   }[type];
   buildControls();
   render();

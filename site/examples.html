@@ -147,6 +147,7 @@
             <option value="openapi">OpenAPI</option>
             <option value="pcap">Packet capture</option>
             <option value="redirects">Redirect chain</option>
+            <option value="screenshot">Screenshot</option>
             <option value="headers">Security headers</option>
             <option value="sigma">Sigma rules</option>
             <option value="status">Status</option>
@@ -4766,6 +4767,30 @@ content-type: text/html; charset=utf-8</template>
               <template>
 302 https://login.example.com/ → https://login.example.com/wait (meta) → https://portal.example.com/ (js) → 200 https://portal.example.com/home</template>
             </vt-redirects>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="screenshot" aria-labelledby="screenshot-title">
+        <h3 id="screenshot-title">&lt;vt-screenshot&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A capture, blurred until shown</h4>
+            <p><code>blur</code> hides a capture that may show harmful content until the reader chooses to see it. Zoom with the buttons, Ctrl and the wheel, or + and −.</p>
+          </div>
+          <template>
+            <vt-screenshot variant="full" label="login.example.net" blur>{"image": "brand/social-preview.png", "url": "https://login.example.net/secure/verify", "title": "Sign in to your account", "date": "2026-11-28T10:00:00Z"}</vt-screenshot>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Before and after</h4>
+            <p>With a <code>before</code> image, a slider compares the two captures; <code>compare="side"</code> puts them side by side.</p>
+          </div>
+          <template>
+            <vt-screenshot variant="full" label="Brand refresh">{"image": "brand/social-preview.png", "before": "brand/icon-512.png", "url": "https://shop.example/"}</vt-screenshot>
           </template>
         </article>
       </section>

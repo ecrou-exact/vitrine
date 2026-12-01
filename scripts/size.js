@@ -12,8 +12,8 @@ import { gzipSync } from 'node:zlib';
 const KB = 1024;
 /** Full bundles: ninety-nine components, highlight.js core and 10 languages, marked, DOMPurify. */
 const BUNDLES = {
-  'dist/vitrine.min.js': 745 * KB,
-  'dist/vitrine.esm.js': 745 * KB,
+  'dist/vitrine.min.js': 750 * KB,
+  'dist/vitrine.esm.js': 750 * KB,
   // Only finds the elements of a page and imports their modules.
   'dist/vitrine-loader.js': 2 * KB,
 };
@@ -107,6 +107,7 @@ const COMPONENTS = {
   'vt-a11y': 62 * KB,
   'vt-cookies': 64 * KB,
   'vt-redirects': 63 * KB,
+  'vt-screenshot': 63 * KB,
   'vt-map': 83 * KB,
   'vt-alert': 18 * KB,
   'vt-banner': 18 * KB,

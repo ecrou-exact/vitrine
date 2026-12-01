@@ -102,7 +102,7 @@
       <section class="section" aria-labelledby="components-title">
         <div class="wrap">
           <div class="section-head">
-            <h2 id="components-title">Eighty-six elements, view or edit</h2>
+            <h2 id="components-title">Eighty-seven elements, view or edit</h2>
             <p>
               Each element works as a plain block in its simple variant. Add
               <code>variant="full"</code> for the toolbar, search and tabs, switch features on one
@@ -1104,6 +1104,12 @@ Set-Cookie: track=7; SameSite=None</template>
               </vt-redirects>
               <a href="examples.html#redirects">Redirects examples</a>
             </article>
+            <article class="component">
+              <h3>&lt;vt-screenshot&gt;</h3>
+              <p>A page capture: zoom, a blur for harmful pages, before / after.</p>
+              <vt-screenshot class="preview" lang-ui="en" blur>{"image": "brand/social-preview.png", "url": "https://login.example.net/"}</vt-screenshot>
+              <a href="examples.html#screenshot">Screenshot examples</a>
+            </article>
             <article class="component component-wide">
               <h3>&lt;vt-flowtime&gt;</h3>
               <p>
@@ -1125,10 +1131,29 @@ Set-Cookie: track=7; SameSite=None</template>
             <p>
               Ten light indicators (15 to 22 KB each) to show that something is happening: with a
               delay so fast loads show nothing, a minimum duration so nothing flickers, theme colors,
-              reduced motion and screen reader announcements built in.
+              reduced motion and screen reader announcements built in. And the messages around them:
+              empty states, alerts, banners and toasts.
             </p>
           </div>
           <div class="components">
+            <article class="component">
+              <h3>&lt;vt-alert&gt;</h3>
+              <p>An inline message by type, with an action and a close button.</p>
+              <vt-alert class="preview" lang-ui="en" type="warning" heading="Card expiring" dismissible live="off">Update it to keep your plan.</vt-alert>
+              <a href="examples.html#alert">Alert examples</a>
+            </article>
+            <article class="component">
+              <h3>&lt;vt-banner&gt;</h3>
+              <p>A message across the page: maintenance, a new version.</p>
+              <vt-banner class="preview" lang-ui="en" type="info" action="Status" action-href="examples.html#banner" live="off">Maintenance on Sunday, 02:00 UTC.</vt-banner>
+              <a href="examples.html#banner">Banner examples</a>
+            </article>
+            <article class="component">
+              <h3>&lt;vt-empty-state&gt;</h3>
+              <p>What to show when there is nothing yet, with an action.</p>
+              <vt-empty-state class="preview" lang-ui="en" size="compact" heading="No invoices yet" action="Create an invoice"></vt-empty-state>
+              <a href="examples.html#empty-state">Empty state examples</a>
+            </article>
             <article class="component">
               <h3>&lt;vt-loading-button&gt;</h3>
               <p>A button that shows its wait, then "Saved".</p>
@@ -1188,6 +1213,14 @@ pending Roll out</template>
               <p>Seven shapes, any size, tone and speed.</p>
               <span class="preview"><vt-spinner></vt-spinner> <vt-spinner type="arc"></vt-spinner> <vt-spinner type="dots"></vt-spinner> <vt-spinner type="bars"></vt-spinner> <vt-spinner type="orbit"></vt-spinner></span>
               <a href="examples.html#spinner">Spinner examples</a>
+            </article>
+            <article class="component">
+              <h3>&lt;vt-toast&gt;</h3>
+              <p>Notifications that stack, with an action and a timeout paused on hover.</p>
+              <vt-toast class="preview" lang-ui="en" inline duration="0">
+                <p data-toast data-type="success" data-heading="Invoice sent" data-action="Undo">To ada@example.org</p>
+              </vt-toast>
+              <a href="examples.html#toast">Toast examples</a>
             </article>
             <article class="component">
               <h3>&lt;vt-typing&gt;</h3>

@@ -996,6 +996,17 @@ ${p}`,
       }),
   },
   {
+    tag: 'vt-screenshot',
+    attrs: { variant: 'full' },
+    wrap: (p) =>
+      JSON.stringify({ image: p, before: `javascript:${p}`, url: p, title: p, alt: p, date: p }),
+  },
+  {
+    tag: 'vt-screenshot',
+    attrs: { variant: 'full', blur: '' },
+    wrap: (p) => JSON.stringify({ image: `data:image/svg+xml,${encodeURIComponent(p)}`, url: p }),
+  },
+  {
     tag: 'vt-redirects',
     attrs: { variant: 'full' },
     wrap: (p) =>
