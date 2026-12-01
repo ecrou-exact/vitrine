@@ -117,6 +117,10 @@ export const EVENTS = Object.freeze({
   COMPLETE: 'vt-complete',
   /** Loading overlay or task list: the reader asked to cancel. Detail: `{}`. */
   CANCEL: 'vt-cancel',
+  /** Empty state, alert, banner or toast: its action was chosen. Detail: `{ action, id }`. */
+  ACTION: 'vt-action',
+  /** Alert, banner or toast: closed (cancelable for alerts and banners). Detail: `{ id, reason }`. */
+  DISMISS: 'vt-dismiss',
   /** Content could not be loaded or displayed. Detail: `{ message, cause }`. */
   ERROR: 'vt-error',
 });

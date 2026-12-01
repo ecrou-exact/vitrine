@@ -90,7 +90,8 @@
  *   | keyof typeof import('../components/redirects/strings.js').en
  *   | keyof typeof import('../components/map/strings.js').en
  *   | keyof typeof import('../components/flowtime/strings.js').en
- *   | keyof typeof import('../components/loading/strings.js').en} StringKey
+ *   | keyof typeof import('../components/loading/strings.js').en
+ *   | keyof typeof import('../components/feedback/strings.js').en} StringKey
  */
 /** @typedef {Readonly<Record<StringKey, string>>} Strings */
 

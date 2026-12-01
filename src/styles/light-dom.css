@@ -437,7 +437,15 @@ vt-consent:not(:defined) {
   display: inline-block;
 }
 
-:is(vt-progress, vt-skeleton, vt-loading-overlay, vt-loading-steps):not(:defined) {
+:is(
+  vt-progress,
+  vt-skeleton,
+  vt-loading-overlay,
+  vt-loading-steps,
+  vt-alert,
+  vt-banner,
+  vt-empty-state
+):not(:defined) {
   display: block;
 }
 
@@ -452,6 +460,7 @@ vt-progress:not(:defined) {
 }
 
 vt-page-progress:not(:defined),
-vt-loading-message:not(:defined) {
+vt-loading-message:not(:defined),
+vt-toast:not(:defined) {
   display: none;
 }

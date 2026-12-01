@@ -174,6 +174,9 @@
             <option value="semver">Version ranges</option>
           </optgroup>
           <optgroup label="Loading &amp; feedback">
+            <option value="alert">Alert</option>
+            <option value="banner">Banner</option>
+            <option value="empty-state">Empty state</option>
             <option value="loading-button">Loading button</option>
             <option value="loading-message">Loading message</option>
             <option value="loading-overlay">Loading overlay</option>
@@ -183,6 +186,7 @@
             <option value="skeleton">Skeleton</option>
             <option value="spinner">Spinner</option>
             <option value="loading-steps">Task steps</option>
+            <option value="toast">Toast</option>
             <option value="typing">Typing indicator</option>
           </optgroup>
           <optgroup label="Customize &amp; integrate">
@@ -7334,6 +7338,81 @@ source:         RIPE</template>
           <p>Show that something is happening: spinners, progress, skeletons, overlays, steps and busy buttons.</p>
         </header>
 
+      <section class="example-group" id="alert" aria-labelledby="alert-title">
+        <h3 id="alert-title">&lt;vt-alert&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Four types</h4>
+            <p><code>type</code> sets the color, the icon and how screen readers announce it.</p>
+          </div>
+          <template>
+            <vt-alert type="info" heading="Heads up">Imports run every night at 02:00 UTC.</vt-alert>
+            <vt-alert type="success" live="off">Your profile was saved.</vt-alert>
+            <vt-alert type="warning" heading="Card expiring" live="off">Your card ends in March. Update it to keep your plan.</vt-alert>
+            <vt-alert type="error" heading="Payment failed" live="off">The card was declined by the bank.</vt-alert>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Action and close button</h4>
+            <p><code>action</code> adds a button, <code>dismissible</code> a close button; <code>variant="full"</code> makes it bolder.</p>
+          </div>
+          <template>
+            <vt-alert type="error" variant="full" heading="Payment failed" action="Retry" dismissible live="off">The card was declined. Try again or use another card.</vt-alert>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="banner" aria-labelledby="banner-title">
+        <h3 id="banner-title">&lt;vt-banner&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Maintenance notice</h4>
+            <p>Edge to edge with the text centered, a link and a close button.</p>
+          </div>
+          <template>
+            <vt-banner type="warning" heading="Maintenance" action="Status page" action-href="#banner" dismissible live="off">Sunday from 02:00 to 04:00 UTC.</vt-banner>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A new version</h4>
+            <p><code>variant="full"</code>: a stronger tint and bold text. <code>position="sticky"</code> keeps it at the top on scroll.</p>
+          </div>
+          <template>
+            <vt-banner type="info" variant="full" dismissible live="off">Version 2 is out: dark mode, exports and a faster search.</vt-banner>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="empty-state" aria-labelledby="empty-state-title">
+        <h3 id="empty-state-title">&lt;vt-empty-state&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>An empty list</h4>
+            <p>A heading, the text written inside, and two actions.</p>
+          </div>
+          <template>
+            <vt-empty-state variant="full" heading="No invoices yet" action="Create an invoice" secondary-action="Import">Invoices you create or import appear here.</vt-empty-state>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>No search results</h4>
+            <p><code>icon="search"</code> and <code>size="compact"</code>, for a panel or a menu.</p>
+          </div>
+          <template>
+            <vt-empty-state icon="search" size="compact" heading="No results for “invoce”" action="Clear the search">Check the spelling or try fewer words.</vt-empty-state>
+          </template>
+        </article>
+      </section>
+
       <section class="example-group" id="loading-button" aria-labelledby="loading-button-title">
         <h3 id="loading-button-title">&lt;vt-loading-button&gt;</h3>
 
@@ -7588,6 +7667,30 @@ source:         RIPE</template>
               </template>
             </vt-loading-steps>
           </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="toast" aria-labelledby="toast-title">
+        <h3 id="toast-title">&lt;vt-toast&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Flash messages</h4>
+            <p>Children with <code>data-toast</code> become toasts. <code>inline</code> keeps the stack in place here; <code>duration="0"</code> keeps them until closed.</p>
+          </div>
+          <template>
+            <vt-toast inline duration="0">
+              <p data-toast data-type="success" data-heading="Invoice sent" data-action="Undo">To ada@example.org</p>
+              <p data-toast data-type="error" data-heading="Upload failed">report.pdf is over 10 MB.</p>
+            </vt-toast>
+          </template>
+        </article>
+
+        <article class="example" data-script="toastDemo">
+          <div class="example-text">
+            <h4>Notifications on demand</h4>
+            <p>Each button calls <code>show()</code>. Hover the stack or tab into it: the timeout pauses. "Undo" fires <code>vt-action</code>.</p>
+          </div>
         </article>
       </section>
 

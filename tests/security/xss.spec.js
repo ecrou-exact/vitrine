@@ -1164,6 +1164,10 @@ test.describe('XSS payloads', () => {
       'vt-typing': ['name', 'text'],
       'vt-loading-button': ['loading-text', 'label'],
       'vt-loading-message': ['messages', 'slow-text'],
+      'vt-empty-state': ['heading', 'text', 'action', 'secondary-action', 'action-href', 'icon'],
+      'vt-alert': ['heading', 'text', 'action', 'action-href', 'type'],
+      'vt-banner': ['heading', 'text', 'action', 'action-href', 'type'],
+      'vt-toast': ['label', 'position'],
     };
     for (const payload of PAYLOADS.slice(0, 30)) {
       for (const [tag, names] of Object.entries(TEXT)) {
@@ -1182,6 +1186,27 @@ test.describe('XSS payloads', () => {
         expect(problems, `${tag}, payload: ${payload}`).toEqual([]);
       }
     }
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.__xss), 'a payload executed').toBeUndefined();
+  });
+
+  test('toast options are rendered as text', async ({ page }) => {
+    await mount(page, 'vt-toast', { inline: '', max: '50', duration: '0' });
+    for (const payload of PAYLOADS.slice(0, 30)) {
+      await page.evaluate(
+        (p) =>
+          /** @type {any} */ (document.getElementById('el')).show({
+            id: p,
+            type: p,
+            heading: p,
+            message: p,
+            action: p,
+            href: p,
+          }),
+        payload,
+      );
+    }
+    expect(await page.evaluate(audit)).toEqual([]);
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.__xss), 'a payload executed').toBeUndefined();
   });

@@ -21,14 +21,6 @@ Needed to show Lookyloo captures. Already built: `<vt-http>` (HAR entries list, 
 - **`vt-screenshot`**: a capture screenshot, with zoom and a before / after comparison.
 - **`vt-http` → `vt-cert`**: open the full certificate from the Connection tab when the PEM is available.
 
-## Loading & feedback (next)
-
-The family started with ten loading indicators (`docs/loading.md`). Next in it:
-
-- **`vt-toast`**: notifications that stack, with a type (info, success, warning, error), an action, a timeout paused on hover and focus, and announcements.
-- **`vt-banner`** / **`vt-alert`**: inline messages, dismissible.
-- **`vt-empty-state`**: what to show when there is nothing yet, with an action.
-
 ## Done
 
 - `vt-ioc`, `vt-cvss`, `vt-headers` (its CSP table covers the planned `vt-csp`).
@@ -38,4 +30,5 @@ The family started with ten loading indicators (`docs/loading.md`). Next in it:
 - `vt-semver`, `vt-contrast`, `vt-sbom`.
 - `vt-yara`, `vt-sigma`, `vt-pcap` (detection rules and captures for CIRCL tooling; the pcap hex dump is built in rather than a nested `vt-hex`).
 - `vt-cookies`, `vt-redirects`, HAR entries in `vt-http`.
+- Feedback: `vt-empty-state`, `vt-alert` / `vt-banner`, `vt-toast`.
 - Loading & feedback: `vt-spinner`, `vt-progress`, `vt-progress-ring`, `vt-skeleton`, `vt-loading-overlay`, `vt-page-progress`, `vt-loading-steps`, `vt-typing`, `vt-loading-button`, `vt-loading-message`.

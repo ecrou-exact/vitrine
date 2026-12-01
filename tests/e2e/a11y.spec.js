@@ -254,6 +254,37 @@ const MORE = {
   'vt-typing': ['', { name: 'Ada', 'show-text': '' }],
   'vt-loading-button': ['', { loading: '', 'loading-text': 'Saving…' }],
   'vt-loading-message': ['Connecting…\nFetching…', { elapsed: '', 'slow-after': '1ms' }],
+  'vt-empty-state': [
+    '',
+    {
+      heading: 'No invoices yet',
+      text: 'Invoices appear here.',
+      action: 'Create an invoice',
+      'secondary-action': 'Import',
+      variant: 'full',
+    },
+  ],
+  'vt-alert': [
+    '',
+    {
+      type: 'warning',
+      heading: 'Card expiring',
+      text: 'Update it to keep your plan.',
+      action: 'Update',
+      dismissible: '',
+    },
+  ],
+  'vt-banner': [
+    '',
+    {
+      type: 'error',
+      variant: 'full',
+      text: 'Payments are down.',
+      action: 'Status',
+      'action-href': '#',
+      dismissible: '',
+    },
+  ],
   'vt-flowtime': [
     '[{"id":"a","start":"2024-03-01T09:00:00Z","title":"Login","group":"events","metadata":{"ip":"10.0.0.1"}},{"id":"b","start":"2024-03-02T10:00:00Z","title":"Exfiltration","group":"notes"}]',
     { variant: 'full' },
@@ -322,6 +353,27 @@ test.describe('Accessibility (axe-core, WCAG 2.2 AA)', () => {
         ).toEqual([]);
       });
     }
+  }
+
+  for (const theme of ['light', 'dark']) {
+    test(`vt-toast with every type, ${theme} theme`, async ({ page }) => {
+      await page.goto(STRICT);
+      await mount(page, 'vt-toast', { theme, inline: '', duration: '0', motion: 'reduce' });
+      await page.evaluate(() => {
+        const el = /** @type {any} */ (document.getElementById('el'));
+        for (const type of ['info', 'success', 'warning', 'error'])
+          el.show({ type, heading: type, message: `A ${type} message`, action: 'Undo' });
+      });
+      const results = await new AxeBuilder({ page })
+        .include('#el')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        results.violations.map(
+          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+        ),
+      ).toEqual([]);
+    });
   }
 
   for (const theme of ['light', 'dark']) {

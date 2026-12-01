@@ -85,6 +85,9 @@ import { VtA11y } from './components/a11y/vt-a11y.js';
 import { VtCookies } from './components/cookies/vt-cookies.js';
 import { VtRedirects } from './components/redirects/vt-redirects.js';
 import { VtMap } from './components/map/vt-map.js';
+import { VtAlert } from './components/alert/vt-alert.js';
+import { VtBanner } from './components/alert/vt-banner.js';
+import { VtEmptyState } from './components/empty-state/vt-empty-state.js';
 import { VtLoadingButton } from './components/loading-button/vt-loading-button.js';
 import { VtLoadingMessage } from './components/loading-message/vt-loading-message.js';
 import { VtLoadingOverlay } from './components/loading-overlay/vt-loading-overlay.js';
@@ -94,6 +97,7 @@ import { VtProgress } from './components/progress/vt-progress.js';
 import { VtProgressRing } from './components/progress-ring/vt-progress-ring.js';
 import { VtSkeleton } from './components/skeleton/vt-skeleton.js';
 import { VtSpinner } from './components/spinner/vt-spinner.js';
+import { VtToast } from './components/toast/vt-toast.js';
 import { VtTyping } from './components/typing/vt-typing.js';
 import { VtDescribe } from './components/describe/vt-describe.js';
 import { VtTreemap } from './components/treemap/vt-treemap.js';
@@ -332,6 +336,9 @@ export const registry = new Map(
     ['vt-cookies', VtCookies],
     ['vt-redirects', VtRedirects],
     ['vt-map', VtMap],
+    ['vt-alert', VtAlert],
+    ['vt-banner', VtBanner],
+    ['vt-empty-state', VtEmptyState],
     ['vt-loading-button', VtLoadingButton],
     ['vt-loading-message', VtLoadingMessage],
     ['vt-loading-overlay', VtLoadingOverlay],
@@ -341,6 +348,7 @@ export const registry = new Map(
     ['vt-progress-ring', VtProgressRing],
     ['vt-skeleton', VtSkeleton],
     ['vt-spinner', VtSpinner],
+    ['vt-toast', VtToast],
     ['vt-typing', VtTyping],
   ]),
 );
@@ -436,6 +444,9 @@ const TYPES = /** @type {const} */ ({
   cookies: 'vt-cookies',
   redirects: 'vt-redirects',
   map: 'vt-map',
+  alert: 'vt-alert',
+  banner: 'vt-banner',
+  'empty-state': 'vt-empty-state',
   'loading-button': 'vt-loading-button',
   'loading-message': 'vt-loading-message',
   'loading-overlay': 'vt-loading-overlay',
@@ -445,6 +456,7 @@ const TYPES = /** @type {const} */ ({
   'progress-ring': 'vt-progress-ring',
   skeleton: 'vt-skeleton',
   spinner: 'vt-spinner',
+  toast: 'vt-toast',
   typing: 'vt-typing',
 });
 

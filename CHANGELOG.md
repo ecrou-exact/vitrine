@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Feedback components, with a shared light base (themes, interface language, reduced motion) and two new events, `vt-action` and `vt-dismiss`:
+  - `<vt-empty-state>`: what to show when there is nothing yet: an icon, a heading, a text (inside the element, with your own markup) and up to two actions, as buttons or links; `full` draws a dashed panel.
+  - `<vt-alert>`: an inline message (information, success, warning, error) with a heading, an action and a close button (`vt-dismiss` is cancelable); errors and warnings are announced at once, the others politely, and the type is said in words.
+  - `<vt-banner>`: the same message edge to edge across the page, sticky at the top with `position="sticky"`.
+  - `<vt-toast>`: notifications that stack in a corner, from `show()` or `VtToast.show()`: a type, an action ("Undo"), a timeout paused on hover, on focus and while the page is hidden, at most `max` on screen, and announcements through live regions.
+- The budget of the full bundles is 745 KB with the feedback components.
+
 ### Fixed
 
 - `<vt-pcap>`: the packet number buttons are at least 24 × 24 px (WCAG 2.5.8 target size).

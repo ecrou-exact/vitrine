@@ -2824,3 +2824,9 @@ h3 {
     display: none;
   }
 }
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

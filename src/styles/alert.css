@@ -1,0 +1,40 @@
+/* <vt-alert>: icon, heading and text, actions, close button. */
+.alert,
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_space-3);
+  padding: var(--_space-3) var(--_space-4);
+  border: 1px solid color-mix(in srgb, var(--_tone) 35%, var(--_border));
+  border-left: 4px solid var(--_tone);
+  border-radius: var(--_radius, 8px);
+  background: color-mix(in srgb, var(--_tone) 9%, var(--_surface));
+}
+
+.alert[data-variant='full'] {
+  border-color: var(--_tone);
+  background: color-mix(in srgb, var(--_tone) 18%, var(--_surface));
+}
+
+.type-icon {
+  padding-top: 2px;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  gap: var(--_space-1);
+  min-width: 0;
+}
+
+.body {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  margin-top: var(--_space-1);
+}
+
+.close {
+  margin: -4px -6px -4px 0;
+}
