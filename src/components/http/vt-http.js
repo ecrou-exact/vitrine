@@ -676,7 +676,47 @@ export class VtHttp extends VtBase {
       row?.classList.add('expired');
       row?.lastElementChild?.append(h('span', { class: 'badge', text: ` ${t('httpTlsExpired')}` }));
     }
-    return table;
+    if (!tls?.pem) return table;
+    return h('div', { class: 'connection-wrap' }, table, this.certificateSection(tls.pem));
+  }
+
+  /**
+   * A button that opens the full certificate below the Connection table: in `<vt-cert>` when
+   * the page has it, otherwise as PEM text.
+   *
+   * @param {string} pem
+   * @returns {HTMLElement}
+   */
+  certificateSection(pem) {
+    const t = this.t;
+    const id = uid('cert');
+    const panel = h('div', { class: 'certificate', part: 'certificate', attrs: { id, hidden: true } }); // prettier-ignore
+    const button = h('button', {
+      class: 'text-btn',
+      text: t('httpShowCertificate'),
+      attrs: { type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'data-focus-key': 'certificate' }, // prettier-ignore
+      on: {
+        click: () => {
+          const open = panel.hidden;
+          if (open && !panel.firstChild) {
+            if (customElements.get('vt-cert')) {
+              const cert = document.createElement('vt-cert');
+              cert.setAttribute('variant', 'full');
+              for (const name of ['theme', 'lang-ui']) {
+                const value = this.getAttribute(name);
+                if (value) cert.setAttribute(name, value);
+              }
+              /** @type {any} */ (cert).content = pem;
+              panel.append(cert);
+            } else panel.append(h('pre', { class: 'pem', text: pem }));
+          }
+          panel.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? t('httpHideCertificate') : t('httpShowCertificate');
+        },
+      },
+    });
+    return h('div', { class: 'certificate-section' }, button, panel);
   }
 
   /**

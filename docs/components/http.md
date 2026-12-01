@@ -97,6 +97,8 @@ At most 5,000 entries are listed.
 
 From a HAR entry, Vitrine also reads the server address (`serverIPAddress`), the HTTP version, the sizes (`bodySize`, `content.size`, `_transferSize`; `-1` means unknown) and the TLS details recorded by Chromium and Playwright (`_securityDetails`: `protocol`, `cipher`, `subjectName`, `sanList`, `issuer`, `validFrom`, `validTo` as Unix seconds or ISO dates). They appear in a **Connection** tab of the response, and the TLS protocol next to the status. An expired certificate is marked. Nothing is verified: these are the values recorded in the file.
 
+When the capture also has the certificate as PEM (`pem`, `certificate`, `certificates` or `chain` next to the TLS details: a string or an array of strings, as Lookyloo can record it), the Connection tab has a **Show the certificate** button. It opens the full certificate, or the chain, below the table in [`<vt-cert>`](cert.md) when the page has it, otherwise as PEM text. Only `CERTIFICATE` blocks are kept.
+
 In plain JSON, the same details go in a `connection` object:
 
 ```json

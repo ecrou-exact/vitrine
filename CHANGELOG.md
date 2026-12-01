@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `<vt-banner>`: the same message edge to edge across the page, sticky at the top with `position="sticky"`.
   - `<vt-toast>`: notifications that stack in a corner, from `show()` or `VtToast.show()`: a type, an action ("Undo"), a timeout paused on hover, on focus and while the page is hidden, at most `max` on screen, and announcements through live regions.
 - The budget of the full bundles is 745 KB with the feedback components.
+- `<vt-http>`: when a capture has the server certificate as PEM (`pem`, `certificate`, `certificates` or `chain` next to the TLS details), the Connection tab opens it in `<vt-cert>` (or as PEM text when the page has no `<vt-cert>`).
 
 ### Fixed
 

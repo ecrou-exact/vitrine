@@ -43,6 +43,7 @@
  * @property {string | null} issuer
  * @property {Date | null} validFrom
  * @property {Date | null} validTo
+ * @property {string | null} pem - The server certificate, or the chain, as PEM, when the capture has it.
  */
 
 /**
@@ -629,7 +630,30 @@ function readTls(value) {
     issuer: text(value.issuer),
     validFrom: date(value.validFrom),
     validTo: date(value.validTo),
+    pem: readPem(value.pem ?? value.certificate ?? value.certificates ?? value.chain),
   };
+}
+
+/** Largest PEM kept from a capture (a long chain is a few kilobytes). */
+const MAX_PEM = 256 * 1024;
+
+/**
+ * The certificates of a capture as PEM: a string, or an array of strings (a chain). Only
+ * `CERTIFICATE` blocks are kept; anything else is dropped.
+ *
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+export function readPem(value) {
+  const parts = Array.isArray(value) ? value.slice(0, 20) : [value];
+  const blocks = [];
+  for (const part of parts) {
+    if (typeof part !== 'string') continue;
+    const found = part.slice(0, MAX_PEM).match(/-----BEGIN CERTIFICATE-----[A-Za-z0-9+/=\s]+?-----END CERTIFICATE-----/g); // prettier-ignore
+    if (found) blocks.push(...found);
+  }
+  const pem = blocks.join('\n').slice(0, MAX_PEM);
+  return pem ? `${pem}\n` : null;
 }
 
 /**

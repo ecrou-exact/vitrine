@@ -72,7 +72,7 @@ const COMPONENTS = {
   'vt-secret': 38 * KB,
   'vt-version': 38 * KB,
   'vt-consent': 36 * KB,
-  'vt-changelog': 66 * KB,
+  'vt-changelog': 67 * KB,
   'vt-repo': 64 * KB,
   'vt-compare': 33 * KB,
   'vt-describe': 65 * KB,
