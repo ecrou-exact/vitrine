@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `<vt-pcap>`: the packet number buttons are at least 24 × 24 px (WCAG 2.5.8 target size).
+
 ## [0.15.0] - 2026-12-01
 
 ### Added

@@ -301,6 +301,16 @@ test.describe('Accessibility (axe-core, WCAG 2.2 AA)', () => {
           { variant: 'full', theme, label: `${tag} sample`, ...extra },
           content,
         );
+        // Let entrance animations end: mid-fade text fails contrast checks.
+        await page.evaluate(() =>
+          Promise.allSettled(
+            document
+              .getElementById('el')
+              .shadowRoot.getAnimations({ subtree: true })
+              .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+              .map((a) => a.finished),
+          ),
+        );
         const results = await new AxeBuilder({ page })
           .include('#el')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
