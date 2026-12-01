@@ -1,0 +1,5 @@
+/*! Vitrine v0.15.0 | MIT License | https://github.com/ecrou-exact/vitrine
+ * Includes: highlight.js 11.12.0 (BSD-3-Clause), marked 18.1.3 (MIT), DOMPurify 3.4.17 (Apache-2.0 OR MPL-2.0), Lucide 1.52.0 (ISC; icons derived from Feather: MIT).
+ * Full license texts: THIRD_PARTY_NOTICES.md */
+import{a as t}from"./chunks/chunk-XTNW4LFF.js";import"./chunks/chunk-6P767FSZ.js";import"./chunks/chunk-4R26SCFD.js";import"./chunks/chunk-QEFASBRE.js";import"./chunks/chunk-I2CUFVWY.js";import"./chunks/chunk-T767UGSW.js";import{a as e}from"./chunks/chunk-QGCWMASM.js";import"./chunks/chunk-OBBNIBJJ.js";import{h as m,i as r,k as o,n as p,s,t as f,u as i,v as a,z as n}from"./chunks/chunk-3YDF4A5L.js";e(new URL("../",import.meta.url));customElements.get("vt-treemap")||customElements.define("vt-treemap",t);export{s as BUILT_IN_THEMES,o as EVENTS,t as VtTreemap,r as configure,m as getConfig,a as getTheme,n as listSyntaxThemes,i as listThemes,p as registerLocale,f as registerTheme};
+//# sourceMappingURL=vt-treemap.js.map

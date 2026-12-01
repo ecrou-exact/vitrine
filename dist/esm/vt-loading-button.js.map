@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-loading-button.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-loading-button> (dist/esm/vt-loading-button.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-loading-button.js\"></script>\n */\nimport { VtLoadingButton } from '../components/loading-button/vt-loading-button.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-loading-button'))\n  customElements.define('vt-loading-button', VtLoadingButton);\n\nexport { VtLoadingButton };\nexport * from './api.js';\n"],
+  "mappings": ";;;ySAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,mBAAmB,GACzC,eAAe,OAAO,oBAAqBC,CAAe",
+  "names": ["useAssetsFrom", "VtLoadingButton"]
+}

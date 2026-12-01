@@ -1,0 +1,5 @@
+/*! Vitrine v0.15.0 | MIT License | https://github.com/ecrou-exact/vitrine
+ * Includes: highlight.js 11.12.0 (BSD-3-Clause), marked 18.1.3 (MIT), DOMPurify 3.4.17 (Apache-2.0 OR MPL-2.0), Lucide 1.52.0 (ISC; icons derived from Feather: MIT).
+ * Full license texts: THIRD_PARTY_NOTICES.md */
+var u=Object.freeze({lower:"abcdefghijklmnopqrstuvwxyz",upper:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",digit:"0123456789",symbol:"!#$%&*+-.:;=?@^_~",hex:"0123456789abcdef",base32:"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",base62:"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",base64url:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"}),s="Il1O0o|`'\"";function c(r){let o=new Uint32Array(r);return crypto.getRandomValues(o),o}function f(r){if(!(r>0))return 0;let o=Math.floor(4294967296/r)*r;for(;;)for(let e of c(8))if(e<o)return e%r}function i(r,o){let e=[...new Set(o)];if(!e.length)return"";let t="";for(let n=0;n<r;n+=1)t+=e[f(e.length)];return t}function l(r){for(let o=r.length-1;o>0;o-=1){let e=f(o+1);[r[o],r[e]]=[r[e],r[o]]}return r}export{u as a,s as b,f as c,i as d,l as e};
+//# sourceMappingURL=chunk-OYIMIABZ.js.map

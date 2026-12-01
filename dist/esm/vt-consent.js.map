@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-consent.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-consent> (dist/esm/vt-consent.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-consent.js\"></script>\n */\nimport { VtConsent } from '../components/consent/vt-consent.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-consent')) customElements.define('vt-consent', VtConsent);\n\nexport { VtConsent };\nexport * from './api.js';\n"],
+  "mappings": ";;;mOAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,YAAY,GAAG,eAAe,OAAO,aAAcC,CAAS",
+  "names": ["useAssetsFrom", "VtConsent"]
+}
