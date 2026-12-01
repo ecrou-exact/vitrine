@@ -46,10 +46,19 @@ const REPO = JSON.stringify({
 });
 
 /** @param {import('@playwright/test').Page} page */
-const axe = async (page) =>
-  (await new AxeBuilder({ page }).include('#el').withTags(AXE_TAGS).analyze()).violations.map(
-    (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+const axe = async (page) => {
+  // Let entrance animations end: mid-fade text fails contrast checks.
+  await page.evaluate(() =>
+    Promise.allSettled(
+      (document.getElementById('el')?.shadowRoot?.getAnimations({ subtree: true }) ?? [])
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished),
+    ),
   );
+  return (
+    await new AxeBuilder({ page }).include('#el').withTags(AXE_TAGS).analyze()
+  ).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+};
 
 /** @param {import('@playwright/test').Page} page */
 const events = (page) => page.evaluate(() => /** @type {any} */ (window).__events);

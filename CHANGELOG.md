@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `<vt-sbom>`: the toggles of the dependency tree are at least 24 px tall whatever the font (WCAG 2.5.8 target size).
 - `<vt-pcap>`: the packet number buttons are at least 24 × 24 px (WCAG 2.5.8 target size).
 
 ## [0.15.0] - 2026-12-01
