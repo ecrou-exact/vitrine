@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `<vt-table>`: with `query-bar` and an explicit `filters` attribute, the filter button opens the query bar (conditions with column suggestions) instead of the filter row.
+- `<vt-table>`: with `query-bar` and an explicit `filters` attribute, the filter button opens the query bar (conditions with column suggestions) instead of the filter row; with `header="false"` the query bar is always shown.
 
 ### Fixed
 

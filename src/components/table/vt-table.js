@@ -2743,7 +2743,14 @@ export class VtTable extends VtBase {
   queryBar() {
     if (!this.feature('query-bar')) return null;
     // Opened by the filter button (filterByQuery); kept while it holds conditions
-    if (this.filterByQuery && !this.showFilters && !this.conditions.length) return null;
+    // (without a header there is no filter button: the bar is always there)
+    if (
+      this.filterByQuery &&
+      this.feature('header') &&
+      !this.showFilters &&
+      !this.conditions.length
+    )
+      return null;
     const t = this.t;
     const bar = h('div', { class: 'tb-query', part: 'query-bar' });
     const field = h('div', { class: 'tb-query-field' });
