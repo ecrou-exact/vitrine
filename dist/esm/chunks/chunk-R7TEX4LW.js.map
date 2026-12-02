@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../src/core/shell.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * Quoting words for shells, so a command shown to be copied does what it says, whatever the\n * names in it (packages, files) come from.\n *\n * @module core/shell\n */\n\n/**\n * A word as a POSIX shell reads it back: single-quoted unless it only holds safe characters.\n *\n * @param {string} word\n * @returns {string}\n */\nexport function shellQuote(word) {\n  return /^[\\w@%+=:,./~^-]+$/.test(word) && !word.startsWith('~')\n    ? word\n    : `'${word.replace(/'/g, `'\\\\''`)}'`;\n}\n\n/**\n * A word as PowerShell reads it back: a verbatim single-quoted string.\n *\n * @param {string} word\n * @returns {string}\n */\nexport function powershellQuote(word) {\n  return /^[\\w.\\\\:-]+$/.test(word) ? word : `'${word.replace(/['\u2018\u2019\u201A\u201B]/g, \"''\")}'`;\n}\n"],
+  "mappings": ";;;AAcO,SAASA,EAAWC,EAAM,CAC/B,MAAO,qBAAqB,KAAKA,CAAI,GAAK,CAACA,EAAK,WAAW,GAAG,EAC1DA,EACA,IAAIA,EAAK,QAAQ,KAAM,OAAO,CAAC,GACrC,CAQO,SAASC,EAAgBD,EAAM,CACpC,MAAO,eAAe,KAAKA,CAAI,EAAIA,EAAO,IAAIA,EAAK,QAAQ,WAAY,IAAI,CAAC,GAC9E",
+  "names": ["shellQuote", "word", "powershellQuote"]
+}

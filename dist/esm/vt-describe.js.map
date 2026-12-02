@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-describe.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-describe> (dist/esm/vt-describe.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-describe.js\"></script>\n */\nimport { VtDescribe } from '../components/describe/vt-describe.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-describe')) customElements.define('vt-describe', VtDescribe);\n\nexport { VtDescribe };\nexport * from './api.js';\n"],
+  "mappings": ";;;6dAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtDescribe"]
+}

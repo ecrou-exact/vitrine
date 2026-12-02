@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-download.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-download> (dist/esm/vt-download.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-download.js\"></script>\n */\nimport { VtDownload } from '../components/download/vt-download.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-download')) customElements.define('vt-download', VtDownload);\n\nexport { VtDownload };\nexport * from './api.js';\n"],
+  "mappings": ";;;6dAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtDownload"]
+}

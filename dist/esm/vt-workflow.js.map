@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-workflow.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-workflow> (dist/esm/vt-workflow.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-workflow.js\"></script>\n */\nimport { VtWorkflow } from '../components/workflow/vt-workflow.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-workflow')) customElements.define('vt-workflow', VtWorkflow);\n\nexport { VtWorkflow };\nexport * from './api.js';\n"],
+  "mappings": ";;;qbAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtWorkflow"]
+}

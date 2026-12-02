@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-a11y.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-a11y> (dist/esm/vt-a11y.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-a11y.js\"></script>\n */\nimport { VtA11y } from '../components/a11y/vt-a11y.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-a11y')) customElements.define('vt-a11y', VtA11y);\n\nexport { VtA11y };\nexport * from './api.js';\n"],
+  "mappings": ";;;2QAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,SAAS,GAAG,eAAe,OAAO,UAAWC,CAAM",
+  "names": ["useAssetsFrom", "VtA11y"]
+}

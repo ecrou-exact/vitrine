@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-pivot.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-pivot> (dist/esm/vt-pivot.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-pivot.js\"></script>\n */\nimport { VtPivot } from '../components/pivot/vt-pivot.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-pivot')) customElements.define('vt-pivot', VtPivot);\n\nexport { VtPivot };\nexport * from './api.js';\n"],
+  "mappings": ";;;0WAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,UAAU,GAAG,eAAe,OAAO,WAAYC,CAAO",
+  "names": ["useAssetsFrom", "VtPivot"]
+}
