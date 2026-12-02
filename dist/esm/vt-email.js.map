@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-email.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-email> (dist/esm/vt-email.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-email.js\"></script>\n */\nimport { VtEmail } from '../components/email/vt-email.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-email')) customElements.define('vt-email', VtEmail);\n\nexport { VtEmail };\nexport * from './api.js';\n"],
+  "mappings": ";;;ySAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,UAAU,GAAG,eAAe,OAAO,WAAYC,CAAO",
+  "names": ["useAssetsFrom", "VtEmail"]
+}

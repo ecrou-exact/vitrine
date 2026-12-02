@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-progress.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-progress> (dist/esm/vt-progress.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-progress.js\"></script>\n */\nimport { VtProgress } from '../components/progress/vt-progress.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-progress')) customElements.define('vt-progress', VtProgress);\n\nexport { VtProgress };\nexport * from './api.js';\n"],
+  "mappings": ";;;8SAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtProgress"]
+}

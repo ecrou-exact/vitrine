@@ -1,0 +1,5 @@
+/*! Vitrine v0.16.3 | MIT License | https://github.com/ecrou-exact/vitrine
+ * Includes: highlight.js 11.12.0 (BSD-3-Clause), marked 18.1.3 (MIT), DOMPurify 3.4.17 (Apache-2.0 OR MPL-2.0), Lucide 1.52.0 (ISC; icons derived from Feather: MIT).
+ * Full license texts: THIRD_PARTY_NOTICES.md */
+import{a as t}from"./chunks/chunk-DRW4EMZL.js";import"./chunks/chunk-QLQZYOYC.js";import"./chunks/chunk-JHGDGI6L.js";import"./chunks/chunk-RWVIMHZX.js";import"./chunks/chunk-WZH64E4F.js";import"./chunks/chunk-3PSECXWC.js";import"./chunks/chunk-DLP6OJ6Z.js";import"./chunks/chunk-LG7EMBUS.js";import"./chunks/chunk-6ZUC2OFD.js";import{a as m}from"./chunks/chunk-NN4Y6D5V.js";import"./chunks/chunk-HHSQEDE6.js";import{h as o,i as e,k as s,n as r,s as i,t as n,u as f,v as p,z as a}from"./chunks/chunk-G7A2ZWHF.js";m(new URL("../",import.meta.url));customElements.get("vt-domains")||customElements.define("vt-domains",t);export{i as BUILT_IN_THEMES,s as EVENTS,t as VtDomains,e as configure,o as getConfig,p as getTheme,a as listSyntaxThemes,f as listThemes,r as registerLocale,n as registerTheme};
+//# sourceMappingURL=vt-domains.js.map

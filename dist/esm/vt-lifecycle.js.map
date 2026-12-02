@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-lifecycle.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-lifecycle> (dist/esm/vt-lifecycle.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-lifecycle.js\"></script>\n */\nimport { VtLifecycle } from '../components/lifecycle/vt-lifecycle.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-lifecycle')) customElements.define('vt-lifecycle', VtLifecycle);\n\nexport { VtLifecycle };\nexport * from './api.js';\n"],
+  "mappings": ";;;0bAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,cAAc,GAAG,eAAe,OAAO,eAAgBC,CAAW",
+  "names": ["useAssetsFrom", "VtLifecycle"]
+}

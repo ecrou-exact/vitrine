@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-redirects.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-redirects> (dist/esm/vt-redirects.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-redirects.js\"></script>\n */\nimport { VtRedirects } from '../components/redirects/vt-redirects.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-redirects')) customElements.define('vt-redirects', VtRedirects);\n\nexport { VtRedirects };\nexport * from './api.js';\n"],
+  "mappings": ";;;2QAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,cAAc,GAAG,eAAe,OAAO,eAAgBC,CAAW",
+  "names": ["useAssetsFrom", "VtRedirects"]
+}
