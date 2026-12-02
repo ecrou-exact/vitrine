@@ -1076,7 +1076,9 @@ export class VtTable extends VtBase {
     const expandable = this.feature('expandable') || Boolean(this.groupKey);
     const actions = [
       // The filter button, left of the search; `filters="false"` only hides the row at first
-      this.feature('column-menu') || this.feature('filters') || this.hasAttribute('filters')
+      // (no button when the query bar is always shown: no header)
+      (this.feature('column-menu') || this.feature('filters') || this.hasAttribute('filters')) &&
+      !(this.filterByQuery && !this.feature('header'))
         ? iconButton({
             icon: 'filter',
             label: t(this.showFilters ? 'tableHideFilters' : 'tableShowFilters'),
@@ -1154,12 +1156,21 @@ export class VtTable extends VtBase {
         : null,
     ];
     for (const button of actions) button?.setAttribute('data-popover-anchor', '');
+    /** @type {HTMLElement[]} */
+    this.stateActions = this.feature('header')
+      ? []
+      : /** @type {HTMLElement[]} */ (actions.filter((a) => a !== null));
     const notices = [];
     if (data.error) notices.push(noticeView(t('tableInvalid', { message: data.error })));
     if (data.truncated) notices.push(noticeView(t('tableTruncated')));
     this.host = h('div', { class: 'tb', part: 'table-host' });
     frame.append(
-      ...this.chrome({ badge: this.cards ? '' : t('table'), actions }),
+      // Without a header, the buttons go on the line of the chips (Grouped by…)
+      // rather than floating over the top of the table
+      ...this.chrome({
+        badge: this.cards ? '' : t('table'),
+        actions: this.feature('header') ? actions : [],
+      }),
       ...notices,
       this.host,
     );
@@ -2364,7 +2375,8 @@ export class VtTable extends VtBase {
           () => this.setSort([]),
         ),
       );
-    if (!chips.length) return null;
+    const actions = this.stateActions ?? [];
+    if (!chips.length && !actions.length) return null;
     return h(
       'div',
       { class: 'tb-state' },
@@ -2372,6 +2384,7 @@ export class VtTable extends VtBase {
       chips.length > 1
         ? this.textButton(t('tableClearAll'), 'clear-all', () => this.clearQuery())
         : null,
+      actions.length ? h('span', { class: 'tb-state-actions' }, ...actions) : null,
     );
   }
 

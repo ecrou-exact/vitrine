@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-02
+
+### Fixed
+
+- `<vt-table>`: no floating filter button when the query bar is always shown (`header="false"`); without a header, the other buttons (expand / collapse the groups…) are on the line of the chips (Grouped by…), not floating over the table.
+
 ## [0.16.2] - 2026-12-02
 
 ### Changed

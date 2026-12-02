@@ -84,6 +84,13 @@
   stroke-width: 3;
 }
 
+/* Buttons of a table without header, on the line of the chips */
+.tb-state-actions {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
 /* Horizontal scrollbar stuck to the bottom of the screen (stickyScrollbar()) */
 /* clip, not hidden: the frame still cuts its corners but is no scroll box, so
    the scrollbar sticks to the screen */
