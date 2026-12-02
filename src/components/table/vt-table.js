@@ -61,6 +61,62 @@ const SELECTION = /** @type {const} */ (['none', 'single', 'multiple']);
 const FORMATS = /** @type {const} */ (['auto', 'json', 'csv']);
 const PAGE_SIZES = [10, 25, 50, 100, 250, 500, 0];
 const PAGINATIONS = /** @type {const} */ (['pages', 'simple', 'more', 'none']);
+/** @param {string} value */
+const splitList = (value) =>
+  value
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+
+/**
+ * Parses the `sort` attribute: `captures:desc,name`, `-captures`.
+ * @param {string | null} value
+ * @returns {SortSpec[]}
+ */
+export function parseSortAttr(value) {
+  if (!value) return [];
+  return splitList(value).flatMap((part) => {
+    let key = part;
+    /** @type {"ascending" | "descending"} */
+    let direction = 'ascending';
+    if (key.startsWith('-')) {
+      key = key.slice(1);
+      direction = 'descending';
+    } else {
+      const colon = key.lastIndexOf(':');
+      if (colon > 0) {
+        const dir = key
+          .slice(colon + 1)
+          .trim()
+          .toLowerCase();
+        if (dir === 'desc' || dir === 'descending') direction = 'descending';
+        else if (dir !== 'asc' && dir !== 'ascending') return [];
+        key = key.slice(0, colon);
+      }
+    }
+    key = key.trim();
+    return key ? [{ key, direction }] : [];
+  });
+}
+
+/**
+ * Parses the `filter` attribute: `status:=open; score:>50`.
+ * @param {string | null} value
+ * @returns {Map<string, string>}
+ */
+export function parseFilterAttr(value) {
+  /** @type {Map<string, string>} */
+  const map = new Map();
+  for (const part of (value ?? '').split(';')) {
+    const colon = part.indexOf(':');
+    if (colon <= 0) continue;
+    const key = part.slice(0, colon).trim();
+    const filter = part.slice(colon + 1).trim();
+    if (key && filter) map.set(key, filter);
+  }
+  return map;
+}
+
 /** Rows rendered beyond the visible window when virtual scrolling. */
 const OVERSCAN = 8;
 const MIN_WIDTH = 56;
@@ -88,6 +144,9 @@ const CARD_LIMIT = 200;
  * @attr {boolean} resizable - Column widths can be dragged. Default on.
  * @attr {boolean} reorderable - Columns can be dragged or moved with Alt+arrows. Full variant: on.
  * @attr {string} group-by - Column key to group the rows by.
+ * @attr {string} sort - Initial sort: `key[:asc|desc]` or `-key` (descending), comma-separated for several columns, e.g. `captures:desc,name`.
+ * @attr {string} hidden-columns - Comma-separated keys of the columns hidden at first, e.g. `id,created_at`.
+ * @attr {string} filter - Initial column filters, `key:filter` separated by `;`, e.g. `status:=open; score:>50`.
  * @attr {boolean} expandable - Rows open to show all their fields. Full variant: on.
  * @attr {boolean} editable - Cells of columns marked `editable` can be edited (all columns when no column is marked).
  * @attr {boolean} footer - Footer with aggregates (sums of number columns by default).
@@ -143,7 +202,7 @@ export class VtTable extends VtBase {
     'group-by', 'expandable', 'editable', 'footer', 'density', 'layout', 'card-breakpoint',
     'page-size', 'pinned', 'row-numbers', 'wrap', 'row-key', 'persist', 'columns', 'pagination',
     'pager-position', 'page-sizes', 'select-all', 'select-menu', 'select-on-click', 'bulk-bar',
-    'query-bar', 'sticky-header',
+    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter',
   ]); // prettier-ignore
 
   static presets = {
@@ -299,6 +358,12 @@ export class VtTable extends VtBase {
     if (name === 'density') this.densityState = null;
     if (name === 'page-size') this.pageSizeState = null;
     if (name === 'pinned') this.pinnedState = null;
+    if (name === 'sort') this.sortState = null;
+    if (name === 'hidden-columns') {
+      this.hiddenKeys.clear();
+      this.shown.clear();
+    }
+    if (name === 'filter') this.filterValues = parseFilterAttr(newValue);
     if (name === 'format' || name === 'row-key' || name === 'columns') this.invalidateData();
     else this.invalidateView();
     super.attributeChangedCallback(name, oldValue, newValue);
@@ -571,7 +636,9 @@ export class VtTable extends VtBase {
   }
 
   get sortSpecs() {
-    return (this.sortState ?? []).filter((s) => this.allColumns().some((c) => c.key === s.key));
+    return (this.sortState ?? parseSortAttr(this.getAttribute('sort'))).filter((s) =>
+      this.allColumns().some((c) => c.key === s.key),
+    );
   }
 
   get showFilters() {
@@ -722,6 +789,8 @@ export class VtTable extends VtBase {
   isHidden(column) {
     if (this.hiddenKeys.has(column.key)) return true;
     if (this.shown.has(column.key)) return false;
+    const attr = this.getAttribute('hidden-columns');
+    if (attr !== null) return splitList(attr).includes(column.key);
     return column.hidden;
   }
 

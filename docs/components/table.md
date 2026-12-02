@@ -8,6 +8,28 @@
 
 Cells are inserted as text, never parsed as HTML. Links are kept only for `http:` and `https:` URLs.
 
+## Quick start
+
+```html
+<vt-table src="/api/captures.json" sort="captures:desc" page-size="25"></vt-table>
+```
+
+More initial state, still without JavaScript:
+
+```html
+<vt-table
+  src="/api/captures.json"
+  row-key="uuid"
+  sort="captures:desc,name"
+  filter="status:=done"
+  hidden-columns="uuid"
+  group-by="site"
+  density="compact"
+></vt-table>
+```
+
+Every attribute is listed with its values in [Attributes](#attributes).
+
 ## Data
 
 The text content (inline `<template>`, `src` or `content`) can be:
@@ -209,28 +231,45 @@ The table is one tab stop (an ARIA grid); the arrows move between cells. The key
 
 ## Attributes
 
-| Attribute         | Description                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------- |
-| `format`          | `auto`, `json` or `csv`.                                                                                      |
-| `row-key`         | Property identifying a row (default: its position). Set it for selection and edits that survive data changes. |
-| `sortable`        | Headers sort the table.                                                                                       |
-| `filters`         | Filter row shown at first (the funnel button toggles it).                                                     |
-| `selectable`      | `none`, `single` or `multiple`.                                                                               |
-| `column-menu`     | Header menus and the column chooser.                                                                          |
-| `resizable`       | Column widths can be dragged.                                                                                 |
-| `reorderable`     | Columns can be moved.                                                                                         |
-| `group-by`        | Column key to group by.                                                                                       |
-| `expandable`      | Row details.                                                                                                  |
-| `editable`        | Cell editing.                                                                                                 |
-| `footer`          | Footer with aggregates.                                                                                       |
-| `density`         | `compact`, `normal` or `comfortable`.                                                                         |
-| `layout`          | `auto`, `table` or `cards`.                                                                                   |
-| `card-breakpoint` | Width in pixels under which `auto` shows cards (default 560).                                                 |
-| `page-size`       | Rows per page, 5–1000 (default 50); `0`: all rows, virtual scrolling.                                         |
-| `pinned`          | Number of leading columns kept visible when scrolling sideways.                                               |
-| `row-numbers`     | Row numbers.                                                                                                  |
-| `wrap`            | Long text wraps instead of being cut (turns off virtual scrolling).                                           |
-| `persist`         | `localStorage` key of the saved layout.                                                                       |
+Every parameter below is an attribute: no JavaScript is needed. Boolean attributes are on when present (`sortable`) and off with `="false"`. Lists of column keys are comma-separated.
+
+| Attribute         | Values                                                                                | Default                     | Example                             |
+| ----------------- | ------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------- |
+| `sort`            | `key[:asc\|desc]` or `-key`, comma-separated for several columns                      | none (data order)           | `sort="captures:desc,name"`         |
+| `filter`          | `key:filter` pairs separated by `;` (filter syntax above)                             | none                        | `filter="status:=open; score:>50"`  |
+| `hidden-columns`  | Column keys                                                                           | columns with `hidden`       | `hidden-columns="id,created_at"`    |
+| `group-by`        | A column key                                                                          | none                        | `group-by="team"`                   |
+| `page-size`       | 5–1000, or `0` (every row, virtual scrolling)                                         | `50`                        | `page-size="25"`                    |
+| `pagination`      | `pages`, `simple`, `more`, `none`                                                     | `pages`                     | `pagination="more"`                 |
+| `pager-position`  | `bottom`, `top`, `both`                                                               | `bottom`                    | `pager-position="both"`             |
+| `page-sizes`      | boolean                                                                               | on                          | `page-sizes="false"`                |
+| `density`         | `compact`, `normal`, `comfortable`                                                    | `normal`                    | `density="compact"`                 |
+| `pinned`          | 0–20: leading columns kept visible when scrolling sideways                            | `0`                         | `pinned="1"`                        |
+| `columns`         | Column keys, or the JSON of the column definitions                                    | inferred from the data      | `columns="name,captures,last_seen"` |
+| `row-key`         | Property identifying a row (set it for selection and edits that survive data changes) | the row position            | `row-key="uuid"`                    |
+| `format`          | `auto`, `json`, `csv`                                                                 | `auto` (detected)           | `format="csv"`                      |
+| `sortable`        | boolean: headers sort the table                                                       | on                          | `sortable="false"`                  |
+| `filters`         | boolean: filter row shown at first (the funnel button toggles it)                     | `full`: on                  | `filters`                           |
+| `query-bar`       | boolean: the filter bar                                                               | `full`: on                  | `query-bar`                         |
+| `selectable`      | `none`, `single`, `multiple`                                                          | `none` (`full`: `multiple`) | `selectable="single"`               |
+| `select-all`      | `page`, `all`: what the header box selects                                            | `page`                      | `select-all="all"`                  |
+| `select-menu`     | boolean                                                                               | on                          | `select-menu="false"`               |
+| `select-on-click` | boolean                                                                               | off                         | `select-on-click`                   |
+| `bulk-bar`        | boolean                                                                               | on                          | `bulk-bar="false"`                  |
+| `column-menu`     | boolean: header menus and the column chooser                                          | `full`: on                  | `column-menu`                       |
+| `resizable`       | boolean                                                                               | on                          | `resizable="false"`                 |
+| `reorderable`     | boolean                                                                               | `full`: on                  | `reorderable`                       |
+| `expandable`      | boolean: row details                                                                  | `full`: on                  | `expandable`                        |
+| `editable`        | boolean: cell editing                                                                 | off                         | `editable`                          |
+| `footer`          | boolean: footer with aggregates                                                       | off                         | `footer`                            |
+| `row-numbers`     | boolean                                                                               | `full`: on                  | `row-numbers`                       |
+| `wrap`            | boolean: long text wraps (turns off virtual scrolling)                                | off                         | `wrap`                              |
+| `sticky-header`   | boolean                                                                               | on                          | `sticky-header="false"`             |
+| `layout`          | `auto`, `table`, `cards`                                                              | `auto`                      | `layout="table"`                    |
+| `card-breakpoint` | Width in pixels under which `auto` shows cards                                        | `560`                       | `card-breakpoint="720"`             |
+| `persist`         | `localStorage` key of the saved layout                                                | none                        | `persist="captures"`                |
+
+Unknown column keys in `sort`, `filter`, `hidden-columns` and `group-by` are ignored, so the same markup works while the data loads.
 
 Common attributes (`variant`, `theme`, `src`, `max-height`, `label`, `search`, `copy`, `download`, `fullscreen`, `lang-ui`…) are described in [common-attributes.md](../common-attributes.md).
 
@@ -241,7 +280,7 @@ Common attributes (`variant`, `theme`, `src`, `max-height`, `label`, `search`, `
 | `data`                              | The rows. Takes precedence over the text; `null` goes back to it. |
 | `columns`                           | Column definitions.                                               |
 | `bulkActions`                       | `[{ id, label, icon?, danger? }]` shown in the selection bar.     |
-| `state`                             | `{ columns, sort, filters, groupBy, density, pageSize, pinned }`. |
+| `state`                             | Layout and query, see [State](#state).                            |
 | `selection` / `selectedKeys`        | Selected rows / their keys.                                       |
 | `select(keys, { add })`             | Selects rows by key.                                              |
 | `selectAll()`, `clearSelection()`   | —                                                                 |
@@ -251,6 +290,33 @@ Common attributes (`variant`, `theme`, `src`, `max-height`, `label`, `search`, `
 | `addRows(rows)`, `removeRows(keys)` | —                                                                 |
 | `expandAll()`, `collapseAll()`      | Groups, or row details when not grouped.                          |
 | `resetLayout()`                     | Back to the column definitions.                                   |
+
+## State
+
+The `state` property reads or sets the whole layout and query at once, for example to keep it in the URL or on your server. Setting it changes only the parts it names.
+
+| Field        | Format                                                               | Attribute        |
+| ------------ | -------------------------------------------------------------------- | ---------------- |
+| `sort`       | `[{ key, direction: "ascending" \| "descending" }]`, first one first | `sort`           |
+| `filters`    | `{ key: filter }`                                                    | `filter`         |
+| `conditions` | `[{ key: string \| null, value, not? }]` (filter bar)                | —                |
+| `match`      | `"all"` (AND) or `"any"` (OR)                                        | —                |
+| `columns`    | `[{ key, hidden, width?, aggregate? }]`, in display order            | `hidden-columns` |
+| `groupBy`    | column key or `null`                                                 | `group-by`       |
+| `density`    | `"compact"`, `"normal"`, `"comfortable"`                             | `density`        |
+| `pageSize`   | number (`0`: every row)                                              | `page-size`      |
+| `pinned`     | number                                                               | `pinned`         |
+
+```js
+table.state = {
+  sort: [{ key: 'captures', direction: 'descending' }, { key: 'name', direction: 'ascending' }],
+  filters: { status: '=done' },
+  groupBy: null,
+};
+localStorage.setItem('my-view', JSON.stringify(table.state));
+```
+
+**Who wins** — attributes give the initial state. What the reader does (a header click, a filter, the column chooser), the layout saved under `persist` and a `state` you set all override them. Changing an attribute later applies it again and replaces the reader's choice for that part. `persist` saves everything except the filters, so `filter` applies on each load.
 
 ## Events
 

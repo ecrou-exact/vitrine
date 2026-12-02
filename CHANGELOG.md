@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `<vt-table>`: initial state as attributes, without JavaScript: `sort="captures:desc,name"` (or `-captures`), `filter="status:=open; score:>50"` and `hidden-columns="id,created_at"`. The reader's choices, `persist` and the `state` property win over them; changing an attribute applies it again. The docs list every attribute with its values, default and an example, a quick start, and the full `state` format.
 - Feedback components, with a shared light base (themes, interface language, reduced motion) and two new events, `vt-action` and `vt-dismiss`:
   - `<vt-empty-state>`: what to show when there is nothing yet: an icon, a heading, a text (inside the element, with your own markup) and up to two actions, as buttons or links; `full` draws a dashed panel.
   - `<vt-alert>`: an inline message (information, success, warning, error) with a heading, an action and a close button (`vt-dismiss` is cancelable); errors and warnings are announced at once, the others politely, and the type is said in words.
