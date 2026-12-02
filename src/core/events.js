@@ -59,6 +59,8 @@ export const EVENTS = Object.freeze({
   CELL_EDIT: 'vt-cell-edit',
   /** Table: columns shown, moved, resized or pinned. Detail: `{ columns }`. */
   COLUMN_CHANGE: 'vt-column-change',
+  /** Table: the "more columns" indicator was clicked (cancelable: the default fits the columns to the box). Detail: `{ missing, width }` in pixels. */
+  TABLE_FIT: 'vt-table-fit',
   /** Table: Enter or double-click on a row. Detail: `{ key, row }`. */
   ROW_ACTIVATE: 'vt-row-activate',
   /** Status: the overall state changed. Detail: `{ status, previous }`. */

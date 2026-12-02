@@ -44,6 +44,45 @@
   height: auto;
 }
 
+/* "More columns on the right" (withMoreIndicator()) */
+.tb-scroll-wrap {
+  position: relative;
+}
+
+.tb-more {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 22px;
+  padding: 10px 0 0;
+  border: 0;
+  border-inline-start: 1px solid var(--_border);
+  background: linear-gradient(to right, transparent, var(--_surface-sunken) 40%);
+  color: var(--_accent-fg);
+  cursor: pointer;
+}
+
+.tb-more[hidden] {
+  display: none;
+}
+
+.tb-more:hover,
+.tb-more:focus-visible {
+  background: var(--_accent-soft);
+}
+
+.tb-more .icon {
+  position: sticky;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+}
+
 /* Horizontal scrollbar stuck to the bottom of the screen (stickyScrollbar()) */
 /* clip, not hidden: the frame still cuts its corners but is no scroll box, so
    the scrollbar sticks to the screen */
@@ -53,11 +92,11 @@
 
 /* It replaces the body's own horizontal scrollbar (a virtual body keeps its
    scrollbars: it also scrolls up and down) */
-.tb-body:not(.virtual):has(+ .tb-hscroll:not([hidden])) {
+.tb-scroll-wrap:has(+ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual) {
   scrollbar-width: none;
 }
 
-.tb-body:not(.virtual):has(+ .tb-hscroll:not([hidden]))::-webkit-scrollbar {
+.tb-scroll-wrap:has(+ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual)::-webkit-scrollbar {
   display: none;
 }
 

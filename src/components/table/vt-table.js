@@ -1192,7 +1192,7 @@ export class VtTable extends VtBase {
         position === 'top' || position === 'both'
           ? this.pager(items.length, order.length, win, 'top')
           : null,
-        scroller,
+        this.cards ? scroller : this.withMoreIndicator(scroller),
         this.cards ? null : this.stickyScrollbar(scroller),
         position === 'top' ? null : this.pager(items.length, order.length, win, 'bottom'),
         this.renderPanel(),
@@ -1286,6 +1286,65 @@ export class VtTable extends VtBase {
     // Padding and the sort icon of a sorted column; the sort hint and the menu
     // button float over the header and take no width.
     return clampWidth(Math.round(Math.max(word * 8.2, 30) + 46));
+  }
+
+  /**
+   * The body with an indicator on its right edge while columns are hidden on the
+   * right. A click fires vt-table-fit (`{ missing, width }`); unless it is cancelled
+   * (a page that can widen the table's box), the columns shrink to fit the box.
+   *
+   * @param {HTMLElement} scroller
+   * @returns {HTMLElement}
+   */
+  withMoreIndicator(scroller) {
+    const more = h(
+      'button',
+      {
+        class: 'tb-more',
+        part: 'more-indicator',
+        attrs: { type: 'button', title: this.t('tableMore'), 'aria-label': this.t('tableMore') },
+        on: {
+          click: () => {
+            const width = scroller.scrollWidth;
+            const missing = width - scroller.clientWidth;
+            if (emit(this, EVENTS.TABLE_FIT, { missing, width }))
+              this.fitToBox(scroller.clientWidth);
+          },
+        },
+      },
+      icon('chevron-right'),
+    );
+    const update = () => {
+      more.hidden = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+    };
+    scroller.addEventListener('scroll', update, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(update).observe(scroller);
+    requestAnimationFrame(update);
+    return h('div', { class: 'tb-scroll-wrap' }, scroller, more);
+  }
+
+  /**
+   * Shrinks the columns so the table fits `room` pixels, each one down to the width
+   * its header needs at least.
+   *
+   * @param {number} room
+   */
+  fitToBox(room) {
+    const columns = this.visibleColumns();
+    const controls = this.controlColumns().reduce((a, c) => a + c.width, 0);
+    const widths = columns.map((c) => this.widthOf(c));
+    const mins = columns.map((c) => this.minWidthOf(c));
+    let free = room - controls - mins.reduce((a, b) => a + b, 0);
+    const extra = widths.map((w, i) => w - mins[i]);
+    const total = extra.reduce((a, b) => a + b, 0);
+    free = Math.max(0, free);
+    columns.forEach((c, i) =>
+      this.widths.set(
+        c.key,
+        Math.floor(mins[i] + (total ? (extra[i] * Math.min(free, total)) / total : 0)),
+      ),
+    );
+    this.columnsChanged();
   }
 
   /**
