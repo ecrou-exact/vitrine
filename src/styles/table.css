@@ -210,9 +210,8 @@
 
 .tb-head-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 2px 6px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -236,6 +235,35 @@
   width: 14px;
   height: 14px;
   color: var(--_accent-fg);
+}
+
+/* The sort hint and the menu button float over the end of the header, shown on
+   hover: they take no width, so a header keeps one line for its label and every
+   header stays aligned. Only the sort icon of a sorted column is in the line. */
+.tb-sort-hint,
+.tb-menu-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  inset-inline-end: 4px;
+  z-index: 1;
+  background: var(--_surface-sunken);
+  box-shadow: -6px 0 6px var(--_surface-sunken);
+}
+
+.tb-sort-hint {
+  inset-inline-end: 28px;
+}
+
+.tb-head.type-number .tb-sort-hint,
+.tb-head.align-end .tb-sort-hint {
+  inset-inline: 28px auto;
+}
+
+.tb-head.type-number .tb-menu-btn,
+.tb-head.align-end .tb-menu-btn {
+  inset-inline: 4px auto;
+  box-shadow: 6px 0 6px var(--_surface-sunken);
 }
 
 .tb-sort-hint {
@@ -270,19 +298,12 @@
   flex: none;
   width: 22px;
   height: 22px;
-  margin-inline-start: auto;
   padding: 0;
   border: 0;
   border-radius: var(--_radius-sm);
-  background: none;
   color: var(--_fg-muted);
   cursor: pointer;
   opacity: 0;
-}
-
-.tb-head.type-number .tb-menu-btn,
-.tb-head.align-end .tb-menu-btn {
-  margin-inline: 0 auto;
 }
 
 .tb-head:hover .tb-menu-btn,

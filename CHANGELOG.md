@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `<vt-table>`: a column is as wide as its values (a column of small numbers stays narrow); the sort icon and menu button of a header go to the next line instead of widening the column.
+- `<vt-table>`: a column is as wide as its values (a column of small numbers stays narrow); the sort hint and menu button of a header float over its end on hover instead of widening the column, so headers stay on one line and aligned.
 
 ## [0.16.0] - 2026-12-02
 

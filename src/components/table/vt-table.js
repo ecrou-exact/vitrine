@@ -1276,8 +1276,9 @@ export class VtTable extends VtBase {
         .split(/\s+/)
         .map((w) => w.length),
     );
-    // The sort icon and the menu button go to the next line when the label fills it.
-    return clampWidth(Math.round(Math.max(word * 8.2, 44) + 28));
+    // Padding and the sort icon of a sorted column; the sort hint and the menu
+    // button float over the header and take no width.
+    return clampWidth(Math.round(Math.max(word * 8.2, 30) + 46));
   }
 
   /** @returns {{ id: string, width: number }[]} Leading columns: selection, expander, row number. */
