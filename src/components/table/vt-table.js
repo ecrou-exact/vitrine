@@ -659,6 +659,14 @@ export class VtTable extends VtBase {
     return this.filtersOpen ?? this.feature('filters');
   }
 
+  /**
+   * With the query bar and an explicit `filters` attribute, the filter button opens
+   * the query bar (conditions with column suggestions) instead of the filter row.
+   */
+  get filterByQuery() {
+    return this.feature('query-bar') && this.hasAttribute('filters');
+  }
+
   /** Virtual scrolling: every row in one scroll area, only the visible ones rendered. */
   get virtual() {
     const all = this.pageSize === 0 || this.paginationAttr === 'none';
@@ -1077,6 +1085,10 @@ export class VtTable extends VtBase {
             onClick: () => {
               this.filtersOpen = !this.showFilters;
               this.render();
+              if (this.filtersOpen && this.filterByQuery)
+                /** @type {HTMLInputElement | null} */ (
+                  this.root.querySelector('.tb-query-input')
+                )?.focus();
             },
           })
         : null,
@@ -1576,7 +1588,7 @@ export class VtTable extends VtBase {
       head.append(th);
     });
     const thead = h('thead', {}, head);
-    if (this.showFilters) thead.append(this.filterRow(columns, controls));
+    if (this.showFilters && !this.filterByQuery) thead.append(this.filterRow(columns, controls));
     return thead;
   }
 
@@ -2730,6 +2742,8 @@ export class VtTable extends VtBase {
    */
   queryBar() {
     if (!this.feature('query-bar')) return null;
+    // Opened by the filter button (filterByQuery); kept while it holds conditions
+    if (this.filterByQuery && !this.showFilters && !this.conditions.length) return null;
     const t = this.t;
     const bar = h('div', { class: 'tb-query', part: 'query-bar' });
     const field = h('div', { class: 'tb-query-field' });
@@ -3563,12 +3577,16 @@ export class VtTable extends VtBase {
     const query = this.queryBar();
     const position = this.getAttribute('pager-position');
     if (position === 'top' || position === 'both')
-      this.scroller?.before(this.pager(items.length, order.length, win, 'top'));
+      (this.scroller?.closest('.tb-scroll-wrap') ?? this.scroller)?.before(
+        this.pager(items.length, order.length, win, 'top'),
+      );
     if (state) this.host.prepend(state);
     if (bulk) this.host.prepend(bulk);
     if (query) this.host.prepend(query);
     if (position !== 'top')
-      this.scroller?.after(this.pager(items.length, order.length, win, 'bottom'));
+      (this.scroller?.closest('.tb-scroll-wrap') ?? this.scroller)?.after(
+        this.pager(items.length, order.length, win, 'bottom'),
+      );
     this.restoreQueryFocus();
   }
 

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-02
+
+### Changed
+
+- `<vt-table>`: with `query-bar` and an explicit `filters` attribute, the filter button opens the query bar (conditions with column suggestions) instead of the filter row.
+
+### Fixed
+
+- `<vt-table>`: the pager was added again under the table at each filter (two "0 rows · filtered from N").
+
 ## [0.16.1] - 2026-12-02
 
 ### Added

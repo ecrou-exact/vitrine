@@ -93,11 +93,11 @@
 
 /* It replaces the body's own horizontal scrollbar (a virtual body keeps its
    scrollbars: it also scrolls up and down) */
-.tb-scroll-wrap:has(+ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual) {
+.tb-scroll-wrap:has(~ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual) {
   scrollbar-width: none;
 }
 
-.tb-scroll-wrap:has(+ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual)::-webkit-scrollbar {
+.tb-scroll-wrap:has(~ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual)::-webkit-scrollbar {
   display: none;
 }
 
