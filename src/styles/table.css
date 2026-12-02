@@ -51,11 +51,23 @@
   overflow: clip;
 }
 
+/* It replaces the body's own horizontal scrollbar (a virtual body keeps its
+   scrollbars: it also scrolls up and down) */
+.tb-body:not(.virtual):has(+ .tb-hscroll:not([hidden])) {
+  scrollbar-width: none;
+}
+
+.tb-body:not(.virtual):has(+ .tb-hscroll:not([hidden]))::-webkit-scrollbar {
+  display: none;
+}
+
 .tb-hscroll {
   position: sticky;
   bottom: 0;
   z-index: 5;
-  height: 14px;
+  height: 20px;
+  scrollbar-width: auto;
+  scrollbar-color: var(--_fg-muted) var(--_surface-sunken);
   overflow-x: auto;
   overflow-y: hidden;
   border-top: 1px solid var(--_border);
@@ -64,6 +76,20 @@
 
 .tb-hscroll[hidden] {
   display: none;
+}
+
+.tb-hscroll::-webkit-scrollbar {
+  height: 16px;
+}
+
+.tb-hscroll::-webkit-scrollbar-track {
+  background: var(--_surface-sunken);
+}
+
+.tb-hscroll::-webkit-scrollbar-thumb {
+  border: 3px solid var(--_surface-sunken);
+  border-radius: 8px;
+  background: var(--_fg-muted);
 }
 
 .tb-hscroll-inner {
