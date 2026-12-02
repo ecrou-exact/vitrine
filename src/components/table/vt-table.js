@@ -1300,7 +1300,7 @@ export class VtTable extends VtBase {
     const more = h(
       'button',
       {
-        class: 'tb-more',
+        class: 'tb-overflow',
         part: 'more-indicator',
         attrs: { type: 'button', title: this.t('tableMore'), 'aria-label': this.t('tableMore') },
         on: {

@@ -49,7 +49,7 @@
   position: relative;
 }
 
-.tb-more {
+.vt .tb-overflow {
   position: absolute;
   top: 0;
   inset-inline-end: 0;
@@ -58,29 +58,30 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  width: 22px;
-  padding: 10px 0 0;
+  width: 28px;
+  padding: 12px 0 0;
   border: 0;
-  border-inline-start: 1px solid var(--_border);
-  background: linear-gradient(to right, transparent, var(--_surface-sunken) 40%);
-  color: var(--_accent-fg);
+  background: var(--_accent);
+  box-shadow: -8px 0 12px -4px color-mix(in srgb, var(--_fg) 35%, transparent);
+  color: #fff;
   cursor: pointer;
 }
 
-.tb-more[hidden] {
+.vt .tb-overflow[hidden] {
   display: none;
 }
 
-.tb-more:hover,
-.tb-more:focus-visible {
-  background: var(--_accent-soft);
+.vt .tb-overflow:hover,
+.vt .tb-overflow:focus-visible {
+  background: color-mix(in srgb, var(--_accent) 80%, #000);
 }
 
-.tb-more .icon {
+.vt .tb-overflow .icon {
   position: sticky;
-  top: 10px;
-  width: 16px;
-  height: 16px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
 }
 
 /* Horizontal scrollbar stuck to the bottom of the screen (stickyScrollbar()) */
