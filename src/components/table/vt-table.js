@@ -1253,7 +1253,7 @@ export class VtTable extends VtBase {
    */
   watchHeadHeight(table) {
     this.headObserver?.disconnect();
-    const row = table.tHead?.rows[0];
+    const row = /** @type {HTMLElement | null} */ (table.querySelector('thead tr'));
     if (!row || typeof ResizeObserver === 'undefined') return;
     this.headObserver = new ResizeObserver(() =>
       table.style.setProperty('--_head-h', `${row.offsetHeight}px`),
