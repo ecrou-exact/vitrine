@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-skeleton.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-skeleton> (dist/esm/vt-skeleton.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-skeleton.js\"></script>\n */\nimport { VtSkeleton } from '../components/skeleton/vt-skeleton.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-skeleton')) customElements.define('vt-skeleton', VtSkeleton);\n\nexport { VtSkeleton };\nexport * from './api.js';\n"],
+  "mappings": ";;;2QAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtSkeleton"]
+}

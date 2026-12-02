@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-flowtime.js"],
+  "sourcesContent": ["// @ts-check\n/** Defines <vt-flowtime> without loading the other components. */\nimport { VtFlowtime } from '../components/flowtime/vt-flowtime.js';\nimport { useAssetsFrom } from './assets.js';\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-flowtime')) customElements.define('vt-flowtime', VtFlowtime);\nexport { VtFlowtime };\nexport * from './api.js';\n"],
+  "mappings": ";;;mOAIAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,aAAa,GAAG,eAAe,OAAO,cAAeC,CAAU",
+  "names": ["useAssetsFrom", "VtFlowtime"]
+}

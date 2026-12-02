@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-waterfall.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-waterfall> (dist/esm/vt-waterfall.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-waterfall.js\"></script>\n */\nimport { VtWaterfall } from '../components/waterfall/vt-waterfall.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-waterfall')) customElements.define('vt-waterfall', VtWaterfall);\n\nexport { VtWaterfall };\nexport * from './api.js';\n"],
+  "mappings": ";;;uZAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,cAAc,GAAG,eAAe,OAAO,eAAgBC,CAAW",
+  "names": ["useAssetsFrom", "VtWaterfall"]
+}

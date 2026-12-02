@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-hash.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-hash> (dist/esm/vt-hash.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-hash.js\"></script>\n */\nimport { VtHash } from '../components/hash/vt-hash.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-hash')) customElements.define('vt-hash', VtHash);\n\nexport { VtHash };\nexport * from './api.js';\n"],
+  "mappings": ";;;iVAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,SAAS,GAAG,eAAe,OAAO,UAAWC,CAAM",
+  "names": ["useAssetsFrom", "VtHash"]
+}

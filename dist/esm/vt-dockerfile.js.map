@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-dockerfile.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-dockerfile> (dist/esm/vt-dockerfile.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-dockerfile.js\"></script>\n */\nimport { VtDockerfile } from '../components/dockerfile/vt-dockerfile.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-dockerfile')) customElements.define('vt-dockerfile', VtDockerfile);\n\nexport { VtDockerfile };\nexport * from './api.js';\n"],
+  "mappings": ";;;2QAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,eAAe,GAAG,eAAe,OAAO,gBAAiBC,CAAY",
+  "names": ["useAssetsFrom", "VtDockerfile"]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-changelog.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-changelog> (dist/esm/vt-changelog.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-changelog.js\"></script>\n */\nimport { VtChangelog } from '../components/changelog/vt-changelog.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-changelog')) customElements.define('vt-changelog', VtChangelog);\n\nexport { VtChangelog };\nexport * from './api.js';\n"],
+  "mappings": ";;;oXAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,cAAc,GAAG,eAAe,OAAO,eAAgBC,CAAW",
+  "names": ["useAssetsFrom", "VtChangelog"]
+}
