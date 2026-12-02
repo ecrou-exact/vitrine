@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-02
+
+### Added
+
+- `<vt-table>`: `column-chooser="false"` hides the columns button of the toolbar, the header menus stay.
+- `search-open` attribute (every component with a search): the search bar is always open, at the start of the header, before the buttons.
+
+### Changed
+
+- `<vt-table>`: a column is as wide as its values (a column of small numbers stays narrow); the sort icon and menu button of a header go to the next line instead of widening the column.
+
 ## [0.16.0] - 2026-12-02
 
 ### Added

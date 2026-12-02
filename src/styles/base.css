@@ -301,6 +301,15 @@
 
 /* ---------- Search ---------- */
 
+/* search-open: the bar in the header, taking the room before the buttons */
+.search.inline {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 .search {
   display: flex;
   align-items: center;

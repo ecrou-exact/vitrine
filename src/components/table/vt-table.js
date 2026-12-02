@@ -159,6 +159,7 @@ const CARD_LIMIT = 200;
  * @attr {boolean} wrap - Long cell text wraps instead of being cut.
  * @attr {string} row-key - Property identifying each row (default: its position).
  * @attr {boolean} density-toggle - Button that cycles the row height. Default on.
+ * @attr {boolean} column-chooser - `false` hides the columns button of the toolbar (the header menus stay).
  * @attr {boolean} shortcuts - Button that lists the keyboard shortcuts (they still work). Default on.
  * @attr {string} persist - Key under which the layout (columns, sort, density) is saved in `localStorage`.
  *
@@ -204,7 +205,7 @@ export class VtTable extends VtBase {
     'group-by', 'expandable', 'editable', 'footer', 'density', 'layout', 'card-breakpoint',
     'page-size', 'pinned', 'row-numbers', 'wrap', 'row-key', 'persist', 'columns', 'pagination',
     'pager-position', 'page-sizes', 'select-all', 'select-menu', 'select-on-click', 'bulk-bar',
-    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter', 'density-toggle', 'shortcuts',
+    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter', 'density-toggle', 'shortcuts', 'column-chooser',
   ]); // prettier-ignore
 
   static presets = {
@@ -1080,7 +1081,7 @@ export class VtTable extends VtBase {
         go: (index) => this.goToResult(index),
         clear: () => this.search(''),
       }),
-      this.feature('column-menu')
+      this.feature('column-menu') && this.getAttribute('column-chooser') !== 'false'
         ? iconButton({
             icon: 'columns',
             label: t('tableColumns'),
@@ -1275,7 +1276,8 @@ export class VtTable extends VtBase {
         .split(/\s+/)
         .map((w) => w.length),
     );
-    return clampWidth(Math.round(word * 8.2 + 64));
+    // The sort icon and the menu button go to the next line when the label fills it.
+    return clampWidth(Math.round(Math.max(word * 8.2, 44) + 28));
   }
 
   /** @returns {{ id: string, width: number }[]} Leading columns: selection, expander, row number. */
@@ -1301,8 +1303,9 @@ export class VtTable extends VtBase {
     const min = this.minWidthOf(column);
     if (column.width) return Math.max(min, clampWidth(column.width));
     const rows = this.getDataset().rows;
-    // The header also holds the sort icon and the menu button.
-    let longest = column.label.length + 7;
+    // The header is covered by minWidthOf(): only the values count here, so a column
+    // of small numbers stays narrow.
+    let longest = 0;
     const step = Math.max(1, Math.floor(rows.length / 200));
     for (let i = 0; i < rows.length; i += step) {
       const length = this.displayText(column, rows[i]).length;
@@ -1311,7 +1314,7 @@ export class VtTable extends VtBase {
     const px = Math.round(longest * 7.6 + 34);
     return Math.max(
       min,
-      column.type === 'boolean' ? 72 : 90,
+      column.type === 'boolean' || column.type === 'number' ? 64 : 90,
       Math.min(column.type === 'text' ? 340 : 220, px),
     );
   }

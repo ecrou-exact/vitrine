@@ -270,6 +270,7 @@ Every parameter below is an attribute: no JavaScript is needed. Boolean attribut
 | `persist`         | `localStorage` key of the saved layout                                                | none                        | `persist="captures"`                |
 | `density-toggle`  | boolean: the button that cycles the row height                                        | on                          | `density-toggle="false"`            |
 | `shortcuts`       | boolean: the button listing the keyboard shortcuts (they keep working)                | on                          | `shortcuts="false"`                 |
+| `column-chooser`  | boolean: the columns button of the toolbar (the header menus stay)                    | on with `column-menu`       | `column-chooser="false"`            |
 
 Unknown column keys in `sort`, `filter`, `hidden-columns` and `group-by` are ignored, so the same markup works while the data loads.
 

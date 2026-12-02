@@ -65,7 +65,7 @@ export const COMMON_ATTRIBUTES = Object.freeze([
   'variant', 'theme', 'src', 'allow-remote', 'max-height', 'copy', 'search', 'download',
   'header', 'dot', 'title', 'label', 'lang-ui', 'mode', 'edit-toggle', 'placeholder',
   'syntax-theme', 'syntax-theme-dark', 'badge', 'history', 'fullscreen', 'status',
-  'json', 'json-src', 'json-path',
+  'json', 'json-src', 'json-path', 'search-open',
 ]); // prettier-ignore
 
 /** @typedef {Record<string, boolean>} Preset */
@@ -946,6 +946,9 @@ export class VtBase extends HTMLElement {
       );
     }
     const heading = this.heading;
+    // search-open: the bar sits in the header, before the buttons
+    const inline = this.searchBar && this.feature('search-open') ? this.searchBar.element : null;
+    inline?.classList.add('inline');
     const header = h(
       'div',
       { class: 'header', part: 'header' },
@@ -955,14 +958,15 @@ export class VtBase extends HTMLElement {
       heading
         ? h('span', { class: 'title', part: 'title', text: heading, attrs: { title: heading } })
         : null,
+      inline,
       options?.tabs ?? null,
-      heading ? null : h('span', { class: 'spacer' }),
+      heading || inline ? null : h('span', { class: 'spacer' }),
       options?.badge && parseBoolean(this.getAttribute('badge')) !== false
         ? h('span', { class: 'badge', part: 'badge', text: options.badge })
         : null,
     );
     if (toolbar) header.append(toolbar);
-    return this.searchBar ? [header, this.searchBar.element] : [header];
+    return this.searchBar && !inline ? [header, this.searchBar.element] : [header];
   }
 
   // ---------------------------------------------------------------- actions
@@ -1084,6 +1088,9 @@ export class VtBase extends HTMLElement {
    */
   searchButton(target) {
     if (!this.feature('search')) return null;
+    // search-open: the bar is always there, at the start of the header, no toggle
+    const always = this.feature('search-open');
+    if (always) this.searchOpen = true;
     if (this.searchOpen) {
       this.searchBar = new SearchBar(
         this.t,
@@ -1104,6 +1111,11 @@ export class VtBase extends HTMLElement {
           },
           onClose: () => {
             target.clear();
+            if (always) {
+              this.searchQuery = '';
+              this.render();
+              return;
+            }
             this.searchOpen = false;
             this.searchQuery = '';
             this.render();
@@ -1115,6 +1127,7 @@ export class VtBase extends HTMLElement {
         this.searchQuery,
       );
     }
+    if (always) return null;
     return iconButton({
       icon: 'search',
       label: this.t('search'),

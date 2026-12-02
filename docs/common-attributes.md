@@ -22,6 +22,7 @@ Attributes are observed: changing one after the element is on the page updates i
 | `max-height`        | CSS length           | none                         | Maximum height of the scrollable content area.                            |
 | `copy`              | boolean              | preset                       | Shows a copy button.                                                      |
 | `search`            | boolean              | preset                       | Shows a search button and search bar.                                     |
+| `search-open`       | boolean              | off                          | The search bar is always open, at the start of the header (no toggle).    |
 | `download`          | boolean or file name | preset                       | Shows a download button.                                                  |
 | `header`            | boolean              | preset                       | Shows the header bar.                                                     |
 | `dot`               | boolean              | preset                       | Shows the status dot at the start of the header.                          |
