@@ -3293,6 +3293,17 @@ export class VtTable extends VtBase {
           this.filtersOpen = true;
           this.panel = null;
           this.render();
+          if (this.filterByQuery) {
+            // No filter row: "column:" in the query bar, its suggestions open
+            const input = /** @type {HTMLInputElement | null} */ (
+              this.root.querySelector('.tb-query-input')
+            );
+            if (!input) return;
+            input.value = `${key}:`;
+            input.focus();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            return;
+          }
           /** @type {HTMLElement | null} */ (
             this.root.querySelector(`[data-focus-key="filter-${CSS.escape(key)}"]`)
           )?.focus();

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.4] - 2026-12-02
+
+### Fixed
+
+- `<vt-table>`: "Filter" in a header menu, when the query bar replaces the filter row, writes `column:` in the query bar and opens its suggestions.
+
 ## [0.16.3] - 2026-12-02
 
 ### Fixed
