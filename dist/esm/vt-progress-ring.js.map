@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-progress-ring.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-progress-ring> (dist/esm/vt-progress-ring.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-progress-ring.js\"></script>\n */\nimport { VtProgressRing } from '../components/progress-ring/vt-progress-ring.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-progress-ring'))\n  customElements.define('vt-progress-ring', VtProgressRing);\n\nexport { VtProgressRing };\nexport * from './api.js';\n"],
+  "mappings": ";;;8SAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,kBAAkB,GACxC,eAAe,OAAO,mBAAoBC,CAAc",
+  "names": ["useAssetsFrom", "VtProgressRing"]
+}

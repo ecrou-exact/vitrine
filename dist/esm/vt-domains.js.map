@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-domains.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-domains> (dist/esm/vt-domains.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-domains.js\"></script>\n */\nimport { VtDomains } from '../components/domains/vt-domains.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-domains')) customElements.define('vt-domains', VtDomains);\n\nexport { VtDomains };\nexport * from './api.js';\n"],
+  "mappings": ";;;ggBAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,YAAY,GAAG,eAAe,OAAO,aAAcC,CAAS",
+  "names": ["useAssetsFrom", "VtDomains"]
+}

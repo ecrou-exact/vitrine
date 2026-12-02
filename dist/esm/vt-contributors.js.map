@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-contributors.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-contributors> (dist/esm/vt-contributors.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-contributors.js\"></script>\n */\nimport { VtContributors } from '../components/contributors/vt-contributors.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-contributors'))\n  customElements.define('vt-contributors', VtContributors);\n\nexport { VtContributors };\nexport * from './api.js';\n"],
+  "mappings": ";;;+WAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,iBAAiB,GACvC,eAAe,OAAO,kBAAmBC,CAAc",
+  "names": ["useAssetsFrom", "VtContributors"]
+}

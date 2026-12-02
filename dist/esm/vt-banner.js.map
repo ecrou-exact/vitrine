@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-banner.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-banner> (dist/esm/vt-banner.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@0/dist/esm/vt-banner.js\"></script>\n */\nimport { VtBanner } from '../components/alert/vt-banner.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-banner')) customElements.define('vt-banner', VtBanner);\n\nexport { VtBanner };\nexport * from './api.js';\n"],
+  "mappings": ";;;oSAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,WAAW,GAAG,eAAe,OAAO,YAAaC,CAAQ",
+  "names": ["useAssetsFrom", "VtBanner"]
+}

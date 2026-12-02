@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-advisories.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-advisories> (dist/esm/vt-advisories.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-advisories.js\"></script>\n */\nimport { VtAdvisories } from '../components/advisories/vt-advisories.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-advisories')) customElements.define('vt-advisories', VtAdvisories);\n\nexport { VtAdvisories };\nexport * from './api.js';\n"],
+  "mappings": ";;;qbAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,eAAe,GAAG,eAAe,OAAO,gBAAiBC,CAAY",
+  "names": ["useAssetsFrom", "VtAdvisories"]
+}

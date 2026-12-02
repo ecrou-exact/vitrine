@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../src/core/csv.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * CSV for spreadsheets: fields quoted when needed, and text that a spreadsheet would run as a\n * formula (`=`, `+`, `-`, `@`, tab, carriage return first) prefixed with `'`.\n *\n * @module core/csv\n */\n\n/**\n * @param {unknown} value\n * @returns {string}\n */\nexport function csvField(value) {\n  if (value === null || value === undefined) return '';\n  const text = String(value);\n  const formula = typeof value !== 'number' && /^[=+\\-@\\t\\r]/.test(text) && !/^-\\d+(?:\\.\\d+)?$/.test(text); // prettier-ignore\n  const safe = formula ? `'${text}` : text;\n  return /[\",\\n\\r]/.test(safe) ? `\"${safe.replace(/\"/g, '\"\"')}\"` : safe;\n}\n\n/**\n * @param {unknown[][]} rows - The header row first.\n * @returns {string}\n */\nexport function csvText(rows) {\n  return rows.map((row) => row.map(csvField).join(',')).join('\\n');\n}\n"],
+  "mappings": ";;;AAYO,SAASA,EAASC,EAAO,CAC9B,GAAIA,GAAU,KAA6B,MAAO,GAClD,IAAMC,EAAO,OAAOD,CAAK,EAEnBE,EADU,OAAOF,GAAU,UAAY,eAAe,KAAKC,CAAI,GAAK,CAAC,mBAAmB,KAAKA,CAAI,EAChF,IAAIA,CAAI,GAAKA,EACpC,MAAO,WAAW,KAAKC,CAAI,EAAI,IAAIA,EAAK,QAAQ,KAAM,IAAI,CAAC,IAAMA,CACnE,CAMO,SAASC,EAAQC,EAAM,CAC5B,OAAOA,EAAK,IAAKC,GAAQA,EAAI,IAAIN,CAAQ,EAAE,KAAK,GAAG,CAAC,EAAE,KAAK;AAAA,CAAI,CACjE",
+  "names": ["csvField", "value", "text", "safe", "csvText", "rows", "row"]
+}
