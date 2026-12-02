@@ -82,8 +82,15 @@
   font-weight: 600;
 }
 
+.tb-grid thead tr:first-child th {
+  height: auto;
+  min-height: var(--_row-h);
+  padding-block: 6px;
+  white-space: normal;
+}
+
 .tb-grid thead .tb-filters th {
-  top: var(--_row-h);
+  top: var(--_head-h, var(--_row-h));
   height: auto;
   padding-block: 4px;
   font-weight: 400;
@@ -213,10 +220,14 @@
   flex-direction: row-reverse;
 }
 
+/* Header labels are always shown whole: they wrap between words, never inside one
+   (a column is never narrower than its longest word, minWidthOf()). */
 .tb-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .tb-head .icon {

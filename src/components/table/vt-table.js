@@ -158,6 +158,8 @@ const CARD_LIMIT = 200;
  * @attr {boolean} row-numbers - Row numbers. Full variant: on.
  * @attr {boolean} wrap - Long cell text wraps instead of being cut.
  * @attr {string} row-key - Property identifying each row (default: its position).
+ * @attr {boolean} density-toggle - Button that cycles the row height. Default on.
+ * @attr {boolean} shortcuts - Button that lists the keyboard shortcuts (they still work). Default on.
  * @attr {string} persist - Key under which the layout (columns, sort, density) is saved in `localStorage`.
  *
  * @prop {Row[]} data - The rows. Setting it takes precedence over the text content; `null` goes back to it.
@@ -202,16 +204,19 @@ export class VtTable extends VtBase {
     'group-by', 'expandable', 'editable', 'footer', 'density', 'layout', 'card-breakpoint',
     'page-size', 'pinned', 'row-numbers', 'wrap', 'row-key', 'persist', 'columns', 'pagination',
     'pager-position', 'page-sizes', 'select-all', 'select-menu', 'select-on-click', 'bulk-bar',
-    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter',
+    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter', 'density-toggle', 'shortcuts',
   ]); // prettier-ignore
 
   static presets = {
-    simple: { sortable: true, resizable: true, 'bulk-bar': true, 'select-menu': true, 'sticky-header': true },
+    simple: {
+      sortable: true, resizable: true, 'bulk-bar': true, 'select-menu': true, 'sticky-header': true,
+      'density-toggle': true, shortcuts: true,
+    },
     full: {
       header: true, dot: true, copy: true, search: true, download: true, fullscreen: true,
       sortable: true, filters: true, 'column-menu': true, resizable: true, reorderable: true,
       expandable: true, 'row-numbers': true, 'bulk-bar': true, 'select-menu': true,
-      'query-bar': true, 'sticky-header': true,
+      'query-bar': true, 'sticky-header': true, 'density-toggle': true, shortcuts: true,
     },
   }; // prettier-ignore
 
@@ -294,6 +299,8 @@ export class VtTable extends VtBase {
     this.tbody = null;
     /** @type {ResizeObserver | null} */
     this.resizeObserver = null;
+    /** @type {ResizeObserver | null} */
+    this.headObserver = null;
     this.narrow = false;
     this.restored = false;
     this.scrollFrame = 0;
@@ -343,6 +350,8 @@ export class VtTable extends VtBase {
     this.root.removeEventListener('pointerdown', /** @type {EventListener} */ (this.onOutside));
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
+    this.headObserver?.disconnect();
+    this.headObserver = null;
     cancelAnimationFrame(this.scrollFrame);
     clearTimeout(this.filterTimer);
     super.disconnectedCallback();
@@ -1053,12 +1062,8 @@ export class VtTable extends VtBase {
     this.frame.toggleAttribute('data-wrap', this.feature('wrap'));
     const expandable = this.feature('expandable') || Boolean(this.groupKey);
     const actions = [
-      this.searchButton({
-        run: (query) => this.search(query),
-        go: (index) => this.goToResult(index),
-        clear: () => this.search(''),
-      }),
-      this.feature('column-menu') || this.feature('filters')
+      // The filter button, left of the search; `filters="false"` only hides the row at first
+      this.feature('column-menu') || this.feature('filters') || this.hasAttribute('filters')
         ? iconButton({
             icon: 'filter',
             label: t(this.showFilters ? 'tableHideFilters' : 'tableShowFilters'),
@@ -1070,6 +1075,11 @@ export class VtTable extends VtBase {
             },
           })
         : null,
+      this.searchButton({
+        run: (query) => this.search(query),
+        go: (index) => this.goToResult(index),
+        clear: () => this.search(''),
+      }),
       this.feature('column-menu')
         ? iconButton({
             icon: 'columns',
@@ -1079,14 +1089,16 @@ export class VtTable extends VtBase {
             onClick: () => this.togglePanel('columns'),
           })
         : null,
-      iconButton({
-        icon: 'rows',
-        label: t('tableDensity', {
-          density: t(/** @type {any} */ (`tableDensity_${this.density}`)),
-        }),
-        key: 'density',
-        onClick: () => this.cycleDensity(),
-      }),
+      this.feature('density-toggle')
+        ? iconButton({
+            icon: 'rows',
+            label: t('tableDensity', {
+              density: t(/** @type {any} */ (`tableDensity_${this.density}`)),
+            }),
+            key: 'density',
+            onClick: () => this.cycleDensity(),
+          })
+        : null,
       expandable
         ? iconButton({
             icon: 'expand-all',
@@ -1103,13 +1115,15 @@ export class VtTable extends VtBase {
             onClick: () => this.collapseAll(),
           })
         : null,
-      iconButton({
-        icon: 'keyboard',
-        label: t('tableShortcuts'),
-        key: 'help',
-        pressed: this.panel === 'help',
-        onClick: () => this.togglePanel('help'),
-      }),
+      this.feature('shortcuts')
+        ? iconButton({
+            icon: 'keyboard',
+            label: t('tableShortcuts'),
+            key: 'help',
+            pressed: this.panel === 'help',
+            onClick: () => this.togglePanel('help'),
+          })
+        : null,
       this.fullscreenButton(),
       this.feature('download')
         ? this.downloadButton(
@@ -1214,17 +1228,54 @@ export class VtTable extends VtBase {
     const colgroup = h('colgroup');
     for (const c of controls)
       colgroup.append(sized(h('col', { class: `tb-col-${c.id}` }), 'width', c.width));
-    columns.forEach((c, i) =>
-      colgroup.append(sized(h('col', { attrs: { 'data-key': c.key } }), 'width', widths[i])),
-    );
+    // The last column takes the room left when the columns are narrower than the
+    // table: the others keep their exact width, so resizing one never moves the rest.
+    columns.forEach((c, i) => {
+      const col = h('col', { attrs: { 'data-key': c.key, 'data-w': widths[i] } });
+      colgroup.append(i === columns.length - 1 ? col : sized(col, 'width', widths[i]));
+    });
     this.table = table;
     this.tbody = h('tbody');
     table.append(colgroup, this.renderHead(columns, controls), this.tbody);
     const foot = this.renderFoot(columns, controls);
     if (foot) table.append(foot);
     this.applyPinning(table, columns, controls, widths);
+    this.watchHeadHeight(table);
     if (!this.virtual) this.renderBody();
     return table;
+  }
+
+  /**
+   * Headers wrap between words: the filter row sticks under the header at its real
+   * height (--_head-h), whatever the number of lines.
+   *
+   * @param {HTMLTableElement} table
+   */
+  watchHeadHeight(table) {
+    this.headObserver?.disconnect();
+    const row = table.tHead?.rows[0];
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    this.headObserver = new ResizeObserver(() =>
+      table.style.setProperty('--_head-h', `${row.offsetHeight}px`),
+    );
+    this.headObserver.observe(row);
+  }
+
+  /**
+   * Narrowest width of a column: its header shows every word whole (wrapping
+   * between words, never one letter per line), with the sort icon and menu button.
+   *
+   * @param {Column} column
+   * @returns {number}
+   */
+  minWidthOf(column) {
+    const word = Math.max(
+      1,
+      ...String(column.label)
+        .split(/\s+/)
+        .map((w) => w.length),
+    );
+    return clampWidth(Math.round(word * 8.2 + 64));
   }
 
   /** @returns {{ id: string, width: number }[]} Leading columns: selection, expander, row number. */
@@ -1247,7 +1298,8 @@ export class VtTable extends VtBase {
    * @returns {number}
    */
   widthOf(column) {
-    if (column.width) return clampWidth(column.width);
+    const min = this.minWidthOf(column);
+    if (column.width) return Math.max(min, clampWidth(column.width));
     const rows = this.getDataset().rows;
     // The header also holds the sort icon and the menu button.
     let longest = column.label.length + 7;
@@ -1258,6 +1310,7 @@ export class VtTable extends VtBase {
     }
     const px = Math.round(longest * 7.6 + 34);
     return Math.max(
+      min,
       column.type === 'boolean' ? 72 : 90,
       Math.min(column.type === 'text' ? 340 : 220, px),
     );
@@ -3509,16 +3562,23 @@ export class VtTable extends VtBase {
    * @param {boolean} [commit]
    */
   setWidth(key, width, commit = true) {
-    const w = clampWidth(width);
+    const column = this.allColumns().find((c) => c.key === key);
+    const w = Math.max(column ? this.minWidthOf(column) : MIN_WIDTH, clampWidth(width));
     this.widths.set(key, w);
     const col = /** @type {HTMLElement | null} */ (
       this.table?.querySelector(`col[data-key="${CSS.escape(key)}"]`)
     );
-    if (col) col.style.width = `${w}px`;
+    if (col) {
+      col.dataset.w = String(w);
+      // The last column keeps no width of its own: it takes the room left.
+      if (col.nextElementSibling) col.style.width = `${w}px`;
+    }
     if (this.table) {
       let total = 0;
-      for (const c of this.table.querySelectorAll('col'))
-        total += parseFloat(/** @type {HTMLElement} */ (c).style.width) || 0;
+      for (const c of this.table.querySelectorAll('col')) {
+        const el = /** @type {HTMLElement} */ (c);
+        total += parseFloat(el.dataset.w ?? el.style.width) || 0;
+      }
       this.table.style.width = `max(100%, ${total}px)`;
     }
     if (commit) {

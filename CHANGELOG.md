@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-02
+
 ### Added
+
+- `<vt-table>`: `density-toggle` and `shortcuts` attributes hide the row height and keyboard shortcuts buttons.
 
 - `<vt-table>`: initial state as attributes, without JavaScript: `sort="captures:desc,name"` (or `-captures`), `filter="status:=open; score:>50"` and `hidden-columns="id,created_at"`. The reader's choices, `persist` and the `state` property win over them; changing an attribute applies it again. The docs list every attribute with its values, default and an example, a quick start, and the full `state` format.
 - Feedback components, with a shared light base (themes, interface language, reduced motion) and two new events, `vt-action` and `vt-dismiss`:
@@ -25,6 +29,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `<vt-sbom>`: the toggles of the dependency tree are at least 24 px tall whatever the font (WCAG 2.5.8 target size).
 - `<vt-pcap>`: the packet number buttons are at least 24 × 24 px (WCAG 2.5.8 target size).
+
+### Changed
+
+- `<vt-table>`: header labels are always shown whole, wrapping between words; a column is never narrower than the longest word of its header.
+- `<vt-table>`: resizing a column no longer changes the width of the others; the last column takes the room left.
+- `<vt-table>`: the filter button comes before the search button, and shows as soon as the `filters` attribute is set (`filters="false"` only hides the row at first).
 
 ## [0.15.0] - 2026-12-01
 

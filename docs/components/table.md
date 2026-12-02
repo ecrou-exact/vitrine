@@ -268,6 +268,8 @@ Every parameter below is an attribute: no JavaScript is needed. Boolean attribut
 | `layout`          | `auto`, `table`, `cards`                                                              | `auto`                      | `layout="table"`                    |
 | `card-breakpoint` | Width in pixels under which `auto` shows cards                                        | `560`                       | `card-breakpoint="720"`             |
 | `persist`         | `localStorage` key of the saved layout                                                | none                        | `persist="captures"`                |
+| `density-toggle`  | boolean: the button that cycles the row height                                        | on                          | `density-toggle="false"`            |
+| `shortcuts`       | boolean: the button listing the keyboard shortcuts (they keep working)                | on                          | `shortcuts="false"`                 |
 
 Unknown column keys in `sort`, `filter`, `hidden-columns` and `group-by` are ignored, so the same markup works while the data loads.
 
