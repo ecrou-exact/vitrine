@@ -1,0 +1,5 @@
+/*! Vitrine v0.16.0 | MIT License | https://github.com/ecrou-exact/vitrine
+ * Includes: highlight.js 11.12.0 (BSD-3-Clause), marked 18.1.3 (MIT), DOMPurify 3.4.17 (Apache-2.0 OR MPL-2.0), Lucide 1.52.0 (ISC; icons derived from Feather: MIT).
+ * Full license texts: THIRD_PARTY_NOTICES.md */
+import{a as o,b as a,c as p}from"./chunk-SYVSKV3H.js";import{b as l,d as n}from"./chunk-YRBIHXGU.js";import{e as i,j as s,o as r}from"./chunk-PDGLAGEG.js";var u=["end","below"],b=class extends n{static type="spinner";static componentAttributes=["type","text","text-position"];static styles=[o];draw(t){if(t.classList.toggle("below",i(this.getAttribute("text-position"),u,"end")==="below"),!this.shown){t.replaceChildren(),t.removeAttribute("role"),t.removeAttribute("aria-label");return}let e=s(this.getAttribute("text")),c=i(this.getAttribute("type"),a,"ring");t.setAttribute("role","status"),t.setAttribute("aria-label",s(this.getAttribute("label"))||e||this.labelText()),t.replaceChildren(...l([p(c),e?r("span",{class:"indicator-text",part:"text",text:e,attrs:{"aria-hidden":"true"}}):null]))}};export{b as a};
+//# sourceMappingURL=chunk-6D77YIRT.js.map

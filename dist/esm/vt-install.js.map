@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/entries/vt-install.js"],
+  "sourcesContent": ["// @ts-check\n/**\n * ES module that defines only <vt-install> (dist/esm/vt-install.js). Code shared with other\n * components is split into common chunks and loaded once.\n *\n * @example\n * <script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/ecrou-exact/vitrine@1/dist/esm/vt-install.js\"></script>\n */\nimport { VtInstall } from '../components/install/vt-install.js';\nimport { useAssetsFrom } from './assets.js';\n\nuseAssetsFrom(new URL('../', import.meta.url));\nif (!customElements.get('vt-install')) customElements.define('vt-install', VtInstall);\n\nexport { VtInstall };\nexport * from './api.js';\n"],
+  "mappings": ";;;2QAWAA,EAAc,IAAI,IAAI,MAAO,YAAY,GAAG,CAAC,EACxC,eAAe,IAAI,YAAY,GAAG,eAAe,OAAO,aAAcC,CAAS",
+  "names": ["useAssetsFrom", "VtInstall"]
+}

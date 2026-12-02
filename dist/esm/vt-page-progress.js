@@ -1,0 +1,5 @@
+/*! Vitrine v0.16.0 | MIT License | https://github.com/ecrou-exact/vitrine
+ * Includes: highlight.js 11.12.0 (BSD-3-Clause), marked 18.1.3 (MIT), DOMPurify 3.4.17 (Apache-2.0 OR MPL-2.0), Lucide 1.52.0 (ISC; icons derived from Feather: MIT).
+ * Full license texts: THIRD_PARTY_NOTICES.md */
+import{a as r}from"./chunks/chunk-JHG2DX3T.js";import"./chunks/chunk-YRBIHXGU.js";import{a as e}from"./chunks/chunk-PDGLAGEG.js";import"./chunks/chunk-5CCCCLNY.js";import{h as t,i as o,k as s,n as m,s as p,t as g,u as f,v as i,z as a}from"./chunks/chunk-46AI2FRP.js";e(new URL("../",import.meta.url));customElements.get("vt-page-progress")||customElements.define("vt-page-progress",r);export{p as BUILT_IN_THEMES,s as EVENTS,r as VtPageProgress,o as configure,t as getConfig,i as getTheme,a as listSyntaxThemes,f as listThemes,m as registerLocale,g as registerTheme};
+//# sourceMappingURL=vt-page-progress.js.map
