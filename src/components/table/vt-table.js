@@ -302,6 +302,8 @@ export class VtTable extends VtBase {
     this.resizeObserver = null;
     /** @type {ResizeObserver | null} */
     this.headObserver = null;
+    /** @type {ResizeObserver | null} */
+    this.hscrollObserver = null;
     this.narrow = false;
     this.restored = false;
     this.scrollFrame = 0;
@@ -353,6 +355,8 @@ export class VtTable extends VtBase {
     this.resizeObserver = null;
     this.headObserver?.disconnect();
     this.headObserver = null;
+    this.hscrollObserver?.disconnect();
+    this.hscrollObserver = null;
     cancelAnimationFrame(this.scrollFrame);
     clearTimeout(this.filterTimer);
     super.disconnectedCallback();
@@ -1189,6 +1193,7 @@ export class VtTable extends VtBase {
           ? this.pager(items.length, order.length, win, 'top')
           : null,
         scroller,
+        this.cards ? null : this.stickyScrollbar(scroller),
         position === 'top' ? null : this.pager(items.length, order.length, win, 'bottom'),
         this.renderPanel(),
       ].filter((n) => n !== null),
@@ -1229,11 +1234,13 @@ export class VtTable extends VtBase {
     const colgroup = h('colgroup');
     for (const c of controls)
       colgroup.append(sized(h('col', { class: `tb-col-${c.id}` }), 'width', c.width));
-    // The last column takes the room left when the columns are narrower than the
-    // table: the others keep their exact width, so resizing one never moves the rest.
+    // Before any resize, the columns share the free room (the table fills its box).
+    // Once a column is resized, the widths are fixed and the last column takes the
+    // room left: resizing one column never moves the others.
+    const fixed = this.widths.size > 0;
     columns.forEach((c, i) => {
       const col = h('col', { attrs: { 'data-key': c.key, 'data-w': widths[i] } });
-      colgroup.append(i === columns.length - 1 ? col : sized(col, 'width', widths[i]));
+      colgroup.append(fixed && i === columns.length - 1 ? col : sized(col, 'width', widths[i]));
     });
     this.table = table;
     this.tbody = h('tbody');
@@ -1279,6 +1286,45 @@ export class VtTable extends VtBase {
     // Padding and the sort icon of a sorted column; the sort hint and the menu
     // button float over the header and take no width.
     return clampWidth(Math.round(Math.max(word * 8.2, 30) + 46));
+  }
+
+  /**
+   * A horizontal scrollbar stuck to the bottom of the screen while the table is in
+   * view, when the table is wider than its box: no need to reach the end of the table
+   * to scroll sideways. It mirrors the scroll of the body.
+   *
+   * @param {HTMLElement} scroller
+   * @returns {HTMLElement}
+   */
+  stickyScrollbar(scroller) {
+    const inner = h('div', { class: 'tb-hscroll-inner' });
+    const bar = h(
+      'div',
+      { class: 'tb-hscroll', part: 'hscroll', attrs: { 'aria-hidden': 'true' } },
+      inner,
+    );
+    let syncing = false;
+    const mirror = (/** @type {HTMLElement} */ from, /** @type {HTMLElement} */ to) => {
+      if (syncing) return;
+      syncing = true;
+      to.scrollLeft = from.scrollLeft;
+      requestAnimationFrame(() => (syncing = false));
+    };
+    bar.addEventListener('scroll', () => mirror(bar, scroller), { passive: true });
+    scroller.addEventListener('scroll', () => mirror(scroller, bar), { passive: true });
+    const size = () => {
+      inner.style.width = `${scroller.scrollWidth}px`;
+      bar.hidden = scroller.scrollWidth <= scroller.clientWidth + 1;
+      bar.scrollLeft = scroller.scrollLeft;
+    };
+    this.hscrollObserver?.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      this.hscrollObserver = new ResizeObserver(size);
+      this.hscrollObserver.observe(scroller);
+      if (this.table) this.hscrollObserver.observe(this.table);
+    }
+    requestAnimationFrame(size);
+    return bar;
   }
 
   /** @returns {{ id: string, width: number }[]} Leading columns: selection, expander, row number. */
@@ -3566,6 +3612,7 @@ export class VtTable extends VtBase {
    * @param {boolean} [commit]
    */
   setWidth(key, width, commit = true) {
+    if (this.widths.size === 0 && this.table) this.fixWidths();
     const column = this.allColumns().find((c) => c.key === key);
     const w = Math.max(column ? this.minWidthOf(column) : MIN_WIDTH, clampWidth(width));
     this.widths.set(key, w);
@@ -3592,6 +3639,28 @@ export class VtTable extends VtBase {
         emit(this, EVENTS.COLUMN_CHANGE, { columns: this.state.columns });
       }
     }
+  }
+
+  /**
+   * Keeps the widths the columns have on screen (they shared the free room), so the
+   * first resize does not make the others jump; the last column then takes the room left.
+   */
+  fixWidths() {
+    if (!this.table) return;
+    const cols = /** @type {HTMLElement[]} */ ([...this.table.querySelectorAll('col[data-key]')]);
+    cols.forEach((col, i) => {
+      const th = /** @type {HTMLElement | null} */ (
+        this.table?.querySelector(`th.tb-head[data-key="${CSS.escape(col.dataset.key ?? '')}"]`)
+      );
+      const w = Math.round(
+        th?.getBoundingClientRect().width || parseFloat(col.dataset.w ?? '') || 0,
+      );
+      if (!w || !col.dataset.key) return;
+      this.widths.set(col.dataset.key, w);
+      col.dataset.w = String(w);
+      if (i === cols.length - 1) col.style.removeProperty('width');
+      else col.style.width = `${w}px`;
+    });
   }
 
   /**

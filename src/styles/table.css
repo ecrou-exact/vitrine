@@ -44,6 +44,32 @@
   height: auto;
 }
 
+/* Horizontal scrollbar stuck to the bottom of the screen (stickyScrollbar()) */
+/* clip, not hidden: the frame still cuts its corners but is no scroll box, so
+   the scrollbar sticks to the screen */
+.vt {
+  overflow: clip;
+}
+
+.tb-hscroll {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  height: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 1px solid var(--_border);
+  background: var(--_surface);
+}
+
+.tb-hscroll[hidden] {
+  display: none;
+}
+
+.tb-hscroll-inner {
+  height: 1px;
+}
+
 /* ---------- Grid ---------- */
 
 .tb-grid {
