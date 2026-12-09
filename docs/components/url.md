@@ -30,7 +30,7 @@ From JSON (`data`, `json`, `json-src`): a URL, a list of URLs (strings, or objec
 - **The verdict**: Dangerous (a finding of the danger level), Suspicious (a warning) or No finding.
 - **The URL**, each part in its own color: scheme, credentials (struck through), subdomain (muted), the registered domain in bold, port, path, query and fragment. The host is shown as a reader sees it, in Unicode.
 - **The findings**, most severe first.
-- **The parts**: scheme, user, password (its length only), host in Unicode and as sent (punycode), registered domain, subdomain, public suffix, port, decoded path and fragment; then the parameters with their decoded values, tracking parameters marked. `parts="false"` hides them.
+- **The parts**: scheme, user, password (its length only), host in Unicode and as sent (punycode), registered domain, subdomain, public suffix, port, decoded path and fragment; then the parameters with their decoded values, tracking parameters marked. `parts="false"` hides them. Each row has a copy button right after it for its value, shown on hover or focus (part `row-copy`, with the `copy` feature).
 - **The URLs hidden in it**, each taken apart and checked the same way, up to three levels deep: in a parameter (`?url=`, `?q=`, `?next=`…), in the fragment (`#/route?to=`), encoded twice, in base64 or in Proofpoint URL Defense's encoding.
 
 The registered domain uses the common public suffixes (`co.uk`, `com.au`, `github.io`…), not the whole Public Suffix List: a rare suffix is treated as a domain.

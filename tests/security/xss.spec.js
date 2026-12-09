@@ -830,6 +830,24 @@ const MODES = [
     wrap: (p) => JSON.stringify({ Answer: [{ name: p, type: 16, TTL: 1, data: p }] }),
   },
   {
+    tag: 'vt-whois',
+    attrs: { variant: 'full' },
+    wrap: (p) =>
+      `# whois.${p}\nDomain Name: ${p}\nRegistrar: ${p}\nCreation Date: ${p}\nDomain Status: ${p} https://${p}\nName Server: ${p} ${p}\nDNSSEC: ${p}\nRegistrant Name: ${p}\nRegistrant Country: ${p}\n${p}: ${p}\n[${p}]\n  ${p}\n% ${p}\n${p}`,
+  },
+  {
+    tag: 'vt-whois',
+    attrs: { view: 'terminal' },
+    wrap: (p) => `${p}: ${p}\n% ${p}\n${p}`,
+  },
+  {
+    tag: 'vt-whois',
+    attrs: { variant: 'full' },
+    data: true,
+    wrap: (p) =>
+      JSON.stringify({ objectClassName: 'domain', ldhName: p, status: [p], events: [{ eventAction: 'registration', eventDate: p }], nameservers: [{ ldhName: p }], entities: [{ roles: ['registrant'], vcardArray: ['vcard', [['fn', {}, 'text', p], ['adr', { cc: p }, 'text', ['', '', p, p, p, p, p]]]] }], notices: [{ title: p, description: [p] }] }), // prettier-ignore
+  },
+  {
     tag: 'vt-nmap',
     attrs: { variant: 'full', all: '' },
     wrap: (p) =>
@@ -978,6 +996,32 @@ ${p}`,
       }),
   },
   {
+    tag: 'vt-domains',
+    attrs: { variant: 'full', site: 'x.example' },
+    wrap: (p) =>
+      `https://x.example/ 10.0.0.1\n${p}\njavascript:${p}\nhttps://${encodeURIComponent(p)}.example/`,
+  },
+  {
+    tag: 'vt-domains',
+    attrs: { variant: 'full', defang: '' },
+    wrap: (p) =>
+      JSON.stringify({
+        site: p,
+        requests: [{ url: `https://a.example/${p}`, ip: p, type: p, size: p }, p],
+      }),
+  },
+  {
+    tag: 'vt-screenshot',
+    attrs: { variant: 'full' },
+    wrap: (p) =>
+      JSON.stringify({ image: p, before: `javascript:${p}`, url: p, title: p, alt: p, date: p }),
+  },
+  {
+    tag: 'vt-screenshot',
+    attrs: { variant: 'full', blur: '' },
+    wrap: (p) => JSON.stringify({ image: `data:image/svg+xml,${encodeURIComponent(p)}`, url: p }),
+  },
+  {
     tag: 'vt-redirects',
     attrs: { variant: 'full' },
     wrap: (p) =>
@@ -992,6 +1036,24 @@ ${p}`,
     attrs: { variant: 'full' },
     wrap: (p) =>
       `$ curl -sIL https://x.dev/\nHTTP/1.1 301 ${p}\nLocation: ${p.replace(/\s/g, '')}\n\nHTTP/1.1 200 OK`,
+  },
+  {
+    tag: 'vt-flowtime',
+    attrs: { variant: 'full' },
+    wrap: (p) =>
+      JSON.stringify({
+        events: [
+          {
+            id: p,
+            start: '2024-03-01T09:00:00Z',
+            title: p,
+            description: p,
+            group: p,
+            metadata: { [p]: p },
+          },
+        ],
+        groups: [{ id: p, label: p, color: p, icon: p }],
+      }),
   },
   {
     tag: 'vt-map',
@@ -1128,6 +1190,10 @@ test.describe('XSS payloads', () => {
       'vt-typing': ['name', 'text'],
       'vt-loading-button': ['loading-text', 'label'],
       'vt-loading-message': ['messages', 'slow-text'],
+      'vt-empty-state': ['heading', 'text', 'action', 'secondary-action', 'action-href', 'icon'],
+      'vt-alert': ['heading', 'text', 'action', 'action-href', 'type'],
+      'vt-banner': ['heading', 'text', 'action', 'action-href', 'type'],
+      'vt-toast': ['label', 'position'],
     };
     for (const payload of PAYLOADS.slice(0, 30)) {
       for (const [tag, names] of Object.entries(TEXT)) {
@@ -1146,6 +1212,27 @@ test.describe('XSS payloads', () => {
         expect(problems, `${tag}, payload: ${payload}`).toEqual([]);
       }
     }
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.__xss), 'a payload executed').toBeUndefined();
+  });
+
+  test('toast options are rendered as text', async ({ page }) => {
+    await mount(page, 'vt-toast', { inline: '', max: '50', duration: '0' });
+    for (const payload of PAYLOADS.slice(0, 30)) {
+      await page.evaluate(
+        (p) =>
+          /** @type {any} */ (document.getElementById('el')).show({
+            id: p,
+            type: p,
+            heading: p,
+            message: p,
+            action: p,
+            href: p,
+          }),
+        payload,
+      );
+    }
+    expect(await page.evaluate(audit)).toEqual([]);
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.__xss), 'a payload executed').toBeUndefined();
   });

@@ -61,6 +61,62 @@ const SELECTION = /** @type {const} */ (['none', 'single', 'multiple']);
 const FORMATS = /** @type {const} */ (['auto', 'json', 'csv']);
 const PAGE_SIZES = [10, 25, 50, 100, 250, 500, 0];
 const PAGINATIONS = /** @type {const} */ (['pages', 'simple', 'more', 'none']);
+/** @param {string} value */
+const splitList = (value) =>
+  value
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+
+/**
+ * Parses the `sort` attribute: `captures:desc,name`, `-captures`.
+ * @param {string | null} value
+ * @returns {SortSpec[]}
+ */
+export function parseSortAttr(value) {
+  if (!value) return [];
+  return splitList(value).flatMap((part) => {
+    let key = part;
+    /** @type {"ascending" | "descending"} */
+    let direction = 'ascending';
+    if (key.startsWith('-')) {
+      key = key.slice(1);
+      direction = 'descending';
+    } else {
+      const colon = key.lastIndexOf(':');
+      if (colon > 0) {
+        const dir = key
+          .slice(colon + 1)
+          .trim()
+          .toLowerCase();
+        if (dir === 'desc' || dir === 'descending') direction = 'descending';
+        else if (dir !== 'asc' && dir !== 'ascending') return [];
+        key = key.slice(0, colon);
+      }
+    }
+    key = key.trim();
+    return key ? [{ key, direction }] : [];
+  });
+}
+
+/**
+ * Parses the `filter` attribute: `status:=open; score:>50`.
+ * @param {string | null} value
+ * @returns {Map<string, string>}
+ */
+export function parseFilterAttr(value) {
+  /** @type {Map<string, string>} */
+  const map = new Map();
+  for (const part of (value ?? '').split(';')) {
+    const colon = part.indexOf(':');
+    if (colon <= 0) continue;
+    const key = part.slice(0, colon).trim();
+    const filter = part.slice(colon + 1).trim();
+    if (key && filter) map.set(key, filter);
+  }
+  return map;
+}
+
 /** Rows rendered beyond the visible window when virtual scrolling. */
 const OVERSCAN = 8;
 const MIN_WIDTH = 56;
@@ -88,6 +144,9 @@ const CARD_LIMIT = 200;
  * @attr {boolean} resizable - Column widths can be dragged. Default on.
  * @attr {boolean} reorderable - Columns can be dragged or moved with Alt+arrows. Full variant: on.
  * @attr {string} group-by - Column key to group the rows by.
+ * @attr {string} sort - Initial sort: `key[:asc|desc]` or `-key` (descending), comma-separated for several columns, e.g. `captures:desc,name`.
+ * @attr {string} hidden-columns - Comma-separated keys of the columns hidden at first, e.g. `id,created_at`.
+ * @attr {string} filter - Initial column filters, `key:filter` separated by `;`, e.g. `status:=open; score:>50`.
  * @attr {boolean} expandable - Rows open to show all their fields. Full variant: on.
  * @attr {boolean} editable - Cells of columns marked `editable` can be edited (all columns when no column is marked).
  * @attr {boolean} footer - Footer with aggregates (sums of number columns by default).
@@ -99,6 +158,9 @@ const CARD_LIMIT = 200;
  * @attr {boolean} row-numbers - Row numbers. Full variant: on.
  * @attr {boolean} wrap - Long cell text wraps instead of being cut.
  * @attr {string} row-key - Property identifying each row (default: its position).
+ * @attr {boolean} density-toggle - Button that cycles the row height. Default on.
+ * @attr {boolean} column-chooser - `false` hides the columns button of the toolbar (the header menus stay).
+ * @attr {boolean} shortcuts - Button that lists the keyboard shortcuts (they still work). Default on.
  * @attr {string} persist - Key under which the layout (columns, sort, density) is saved in `localStorage`.
  *
  * @prop {Row[]} data - The rows. Setting it takes precedence over the text content; `null` goes back to it.
@@ -143,16 +205,19 @@ export class VtTable extends VtBase {
     'group-by', 'expandable', 'editable', 'footer', 'density', 'layout', 'card-breakpoint',
     'page-size', 'pinned', 'row-numbers', 'wrap', 'row-key', 'persist', 'columns', 'pagination',
     'pager-position', 'page-sizes', 'select-all', 'select-menu', 'select-on-click', 'bulk-bar',
-    'query-bar', 'sticky-header',
+    'query-bar', 'sticky-header', 'sort', 'hidden-columns', 'filter', 'density-toggle', 'shortcuts', 'column-chooser',
   ]); // prettier-ignore
 
   static presets = {
-    simple: { sortable: true, resizable: true, 'bulk-bar': true, 'select-menu': true, 'sticky-header': true },
+    simple: {
+      sortable: true, resizable: true, 'bulk-bar': true, 'select-menu': true, 'sticky-header': true,
+      'density-toggle': true, shortcuts: true,
+    },
     full: {
       header: true, dot: true, copy: true, search: true, download: true, fullscreen: true,
       sortable: true, filters: true, 'column-menu': true, resizable: true, reorderable: true,
       expandable: true, 'row-numbers': true, 'bulk-bar': true, 'select-menu': true,
-      'query-bar': true, 'sticky-header': true,
+      'query-bar': true, 'sticky-header': true, 'density-toggle': true, shortcuts: true,
     },
   }; // prettier-ignore
 
@@ -235,6 +300,10 @@ export class VtTable extends VtBase {
     this.tbody = null;
     /** @type {ResizeObserver | null} */
     this.resizeObserver = null;
+    /** @type {ResizeObserver | null} */
+    this.headObserver = null;
+    /** @type {ResizeObserver | null} */
+    this.hscrollObserver = null;
     this.narrow = false;
     this.restored = false;
     this.scrollFrame = 0;
@@ -284,6 +353,10 @@ export class VtTable extends VtBase {
     this.root.removeEventListener('pointerdown', /** @type {EventListener} */ (this.onOutside));
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
+    this.headObserver?.disconnect();
+    this.headObserver = null;
+    this.hscrollObserver?.disconnect();
+    this.hscrollObserver = null;
     cancelAnimationFrame(this.scrollFrame);
     clearTimeout(this.filterTimer);
     super.disconnectedCallback();
@@ -299,6 +372,12 @@ export class VtTable extends VtBase {
     if (name === 'density') this.densityState = null;
     if (name === 'page-size') this.pageSizeState = null;
     if (name === 'pinned') this.pinnedState = null;
+    if (name === 'sort') this.sortState = null;
+    if (name === 'hidden-columns') {
+      this.hiddenKeys.clear();
+      this.shown.clear();
+    }
+    if (name === 'filter') this.filterValues = parseFilterAttr(newValue);
     if (name === 'format' || name === 'row-key' || name === 'columns') this.invalidateData();
     else this.invalidateView();
     super.attributeChangedCallback(name, oldValue, newValue);
@@ -571,11 +650,21 @@ export class VtTable extends VtBase {
   }
 
   get sortSpecs() {
-    return (this.sortState ?? []).filter((s) => this.allColumns().some((c) => c.key === s.key));
+    return (this.sortState ?? parseSortAttr(this.getAttribute('sort'))).filter((s) =>
+      this.allColumns().some((c) => c.key === s.key),
+    );
   }
 
   get showFilters() {
     return this.filtersOpen ?? this.feature('filters');
+  }
+
+  /**
+   * With the query bar and an explicit `filters` attribute, the filter button opens
+   * the query bar (conditions with column suggestions) instead of the filter row.
+   */
+  get filterByQuery() {
+    return this.feature('query-bar') && this.hasAttribute('filters');
   }
 
   /** Virtual scrolling: every row in one scroll area, only the visible ones rendered. */
@@ -722,6 +811,8 @@ export class VtTable extends VtBase {
   isHidden(column) {
     if (this.hiddenKeys.has(column.key)) return true;
     if (this.shown.has(column.key)) return false;
+    const attr = this.getAttribute('hidden-columns');
+    if (attr !== null) return splitList(attr).includes(column.key);
     return column.hidden;
   }
 
@@ -984,12 +1075,10 @@ export class VtTable extends VtBase {
     this.frame.toggleAttribute('data-wrap', this.feature('wrap'));
     const expandable = this.feature('expandable') || Boolean(this.groupKey);
     const actions = [
-      this.searchButton({
-        run: (query) => this.search(query),
-        go: (index) => this.goToResult(index),
-        clear: () => this.search(''),
-      }),
-      this.feature('column-menu') || this.feature('filters')
+      // The filter button, left of the search; `filters="false"` only hides the row at first
+      // (no button when the query bar is always shown: no header)
+      (this.feature('column-menu') || this.feature('filters') || this.hasAttribute('filters')) &&
+      !(this.filterByQuery && !this.feature('header'))
         ? iconButton({
             icon: 'filter',
             label: t(this.showFilters ? 'tableHideFilters' : 'tableShowFilters'),
@@ -998,10 +1087,19 @@ export class VtTable extends VtBase {
             onClick: () => {
               this.filtersOpen = !this.showFilters;
               this.render();
+              if (this.filtersOpen && this.filterByQuery)
+                /** @type {HTMLInputElement | null} */ (
+                  this.root.querySelector('.tb-query-input')
+                )?.focus();
             },
           })
         : null,
-      this.feature('column-menu')
+      this.searchButton({
+        run: (query) => this.search(query),
+        go: (index) => this.goToResult(index),
+        clear: () => this.search(''),
+      }),
+      this.feature('column-menu') && this.getAttribute('column-chooser') !== 'false'
         ? iconButton({
             icon: 'columns',
             label: t('tableColumns'),
@@ -1010,14 +1108,16 @@ export class VtTable extends VtBase {
             onClick: () => this.togglePanel('columns'),
           })
         : null,
-      iconButton({
-        icon: 'rows',
-        label: t('tableDensity', {
-          density: t(/** @type {any} */ (`tableDensity_${this.density}`)),
-        }),
-        key: 'density',
-        onClick: () => this.cycleDensity(),
-      }),
+      this.feature('density-toggle')
+        ? iconButton({
+            icon: 'rows',
+            label: t('tableDensity', {
+              density: t(/** @type {any} */ (`tableDensity_${this.density}`)),
+            }),
+            key: 'density',
+            onClick: () => this.cycleDensity(),
+          })
+        : null,
       expandable
         ? iconButton({
             icon: 'expand-all',
@@ -1034,13 +1134,15 @@ export class VtTable extends VtBase {
             onClick: () => this.collapseAll(),
           })
         : null,
-      iconButton({
-        icon: 'keyboard',
-        label: t('tableShortcuts'),
-        key: 'help',
-        pressed: this.panel === 'help',
-        onClick: () => this.togglePanel('help'),
-      }),
+      this.feature('shortcuts')
+        ? iconButton({
+            icon: 'keyboard',
+            label: t('tableShortcuts'),
+            key: 'help',
+            pressed: this.panel === 'help',
+            onClick: () => this.togglePanel('help'),
+          })
+        : null,
       this.fullscreenButton(),
       this.feature('download')
         ? this.downloadButton(
@@ -1054,12 +1156,21 @@ export class VtTable extends VtBase {
         : null,
     ];
     for (const button of actions) button?.setAttribute('data-popover-anchor', '');
+    /** @type {HTMLElement[]} */
+    this.stateActions = this.feature('header')
+      ? []
+      : /** @type {HTMLElement[]} */ (actions.filter((a) => a !== null));
     const notices = [];
     if (data.error) notices.push(noticeView(t('tableInvalid', { message: data.error })));
     if (data.truncated) notices.push(noticeView(t('tableTruncated')));
     this.host = h('div', { class: 'tb', part: 'table-host' });
     frame.append(
-      ...this.chrome({ badge: this.cards ? '' : t('table'), actions }),
+      // Without a header, the buttons go on the line of the chips (Grouped by…)
+      // rather than floating over the top of the table
+      ...this.chrome({
+        badge: this.cards ? '' : t('table'),
+        actions: this.feature('header') ? actions : [],
+      }),
       ...notices,
       this.host,
     );
@@ -1104,7 +1215,8 @@ export class VtTable extends VtBase {
         position === 'top' || position === 'both'
           ? this.pager(items.length, order.length, win, 'top')
           : null,
-        scroller,
+        this.cards ? scroller : this.withMoreIndicator(scroller),
+        this.cards ? null : this.stickyScrollbar(scroller),
         position === 'top' ? null : this.pager(items.length, order.length, win, 'bottom'),
         this.renderPanel(),
       ].filter((n) => n !== null),
@@ -1145,17 +1257,156 @@ export class VtTable extends VtBase {
     const colgroup = h('colgroup');
     for (const c of controls)
       colgroup.append(sized(h('col', { class: `tb-col-${c.id}` }), 'width', c.width));
-    columns.forEach((c, i) =>
-      colgroup.append(sized(h('col', { attrs: { 'data-key': c.key } }), 'width', widths[i])),
-    );
+    // Before any resize, the columns share the free room (the table fills its box).
+    // Once a column is resized, the widths are fixed and the last column takes the
+    // room left: resizing one column never moves the others.
+    const fixed = this.widths.size > 0;
+    columns.forEach((c, i) => {
+      const col = h('col', { attrs: { 'data-key': c.key, 'data-w': widths[i] } });
+      colgroup.append(fixed && i === columns.length - 1 ? col : sized(col, 'width', widths[i]));
+    });
     this.table = table;
     this.tbody = h('tbody');
     table.append(colgroup, this.renderHead(columns, controls), this.tbody);
     const foot = this.renderFoot(columns, controls);
     if (foot) table.append(foot);
     this.applyPinning(table, columns, controls, widths);
+    this.watchHeadHeight(table);
     if (!this.virtual) this.renderBody();
     return table;
+  }
+
+  /**
+   * Headers wrap between words: the filter row sticks under the header at its real
+   * height (--_head-h), whatever the number of lines.
+   *
+   * @param {HTMLTableElement} table
+   */
+  watchHeadHeight(table) {
+    this.headObserver?.disconnect();
+    const row = /** @type {HTMLElement | null} */ (table.querySelector('thead tr'));
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    this.headObserver = new ResizeObserver(() =>
+      table.style.setProperty('--_head-h', `${row.offsetHeight}px`),
+    );
+    this.headObserver.observe(row);
+  }
+
+  /**
+   * Narrowest width of a column: its header shows every word whole (wrapping
+   * between words, never one letter per line), with the sort icon and menu button.
+   *
+   * @param {Column} column
+   * @returns {number}
+   */
+  minWidthOf(column) {
+    const word = Math.max(
+      1,
+      ...String(column.label)
+        .split(/\s+/)
+        .map((w) => w.length),
+    );
+    // Padding and the sort icon of a sorted column; the sort hint and the menu
+    // button float over the header and take no width.
+    return clampWidth(Math.round(Math.max(word * 8.2, 30) + 46));
+  }
+
+  /**
+   * The body with an indicator on its right edge while columns are hidden on the
+   * right. A click fires vt-table-fit (`{ missing, width }`); unless it is cancelled
+   * (a page that can widen the table's box), the columns shrink to fit the box.
+   *
+   * @param {HTMLElement} scroller
+   * @returns {HTMLElement}
+   */
+  withMoreIndicator(scroller) {
+    const more = h(
+      'button',
+      {
+        class: 'tb-overflow',
+        part: 'more-indicator',
+        attrs: { type: 'button', title: this.t('tableMore'), 'aria-label': this.t('tableMore') },
+        on: {
+          click: () => {
+            const width = scroller.scrollWidth;
+            const missing = width - scroller.clientWidth;
+            if (emit(this, EVENTS.TABLE_FIT, { missing, width }))
+              this.fitToBox(scroller.clientWidth);
+          },
+        },
+      },
+      icon('chevron-right'),
+    );
+    const update = () => {
+      more.hidden = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+    };
+    scroller.addEventListener('scroll', update, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(update).observe(scroller);
+    requestAnimationFrame(update);
+    return h('div', { class: 'tb-scroll-wrap' }, scroller, more);
+  }
+
+  /**
+   * Shrinks the columns so the table fits `room` pixels, each one down to the width
+   * its header needs at least.
+   *
+   * @param {number} room
+   */
+  fitToBox(room) {
+    const columns = this.visibleColumns();
+    const controls = this.controlColumns().reduce((a, c) => a + c.width, 0);
+    const widths = columns.map((c) => this.widthOf(c));
+    const mins = columns.map((c) => this.minWidthOf(c));
+    let free = room - controls - mins.reduce((a, b) => a + b, 0);
+    const extra = widths.map((w, i) => w - mins[i]);
+    const total = extra.reduce((a, b) => a + b, 0);
+    free = Math.max(0, free);
+    columns.forEach((c, i) =>
+      this.widths.set(
+        c.key,
+        Math.floor(mins[i] + (total ? (extra[i] * Math.min(free, total)) / total : 0)),
+      ),
+    );
+    this.columnsChanged();
+  }
+
+  /**
+   * A horizontal scrollbar stuck to the bottom of the screen while the table is in
+   * view, when the table is wider than its box: no need to reach the end of the table
+   * to scroll sideways. It mirrors the scroll of the body.
+   *
+   * @param {HTMLElement} scroller
+   * @returns {HTMLElement}
+   */
+  stickyScrollbar(scroller) {
+    const inner = h('div', { class: 'tb-hscroll-inner' });
+    const bar = h(
+      'div',
+      { class: 'tb-hscroll', part: 'hscroll', attrs: { 'aria-hidden': 'true' } },
+      inner,
+    );
+    let syncing = false;
+    const mirror = (/** @type {HTMLElement} */ from, /** @type {HTMLElement} */ to) => {
+      if (syncing) return;
+      syncing = true;
+      to.scrollLeft = from.scrollLeft;
+      requestAnimationFrame(() => (syncing = false));
+    };
+    bar.addEventListener('scroll', () => mirror(bar, scroller), { passive: true });
+    scroller.addEventListener('scroll', () => mirror(scroller, bar), { passive: true });
+    const size = () => {
+      inner.style.width = `${scroller.scrollWidth}px`;
+      bar.hidden = scroller.scrollWidth <= scroller.clientWidth + 1;
+      bar.scrollLeft = scroller.scrollLeft;
+    };
+    this.hscrollObserver?.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      this.hscrollObserver = new ResizeObserver(size);
+      this.hscrollObserver.observe(scroller);
+      if (this.table) this.hscrollObserver.observe(this.table);
+    }
+    requestAnimationFrame(size);
+    return bar;
   }
 
   /** @returns {{ id: string, width: number }[]} Leading columns: selection, expander, row number. */
@@ -1178,10 +1429,12 @@ export class VtTable extends VtBase {
    * @returns {number}
    */
   widthOf(column) {
-    if (column.width) return clampWidth(column.width);
+    const min = this.minWidthOf(column);
+    if (column.width) return Math.max(min, clampWidth(column.width));
     const rows = this.getDataset().rows;
-    // The header also holds the sort icon and the menu button.
-    let longest = column.label.length + 7;
+    // The header is covered by minWidthOf(): only the values count here, so a column
+    // of small numbers stays narrow.
+    let longest = 0;
     const step = Math.max(1, Math.floor(rows.length / 200));
     for (let i = 0; i < rows.length; i += step) {
       const length = this.displayText(column, rows[i]).length;
@@ -1189,7 +1442,8 @@ export class VtTable extends VtBase {
     }
     const px = Math.round(longest * 7.6 + 34);
     return Math.max(
-      column.type === 'boolean' ? 72 : 90,
+      min,
+      column.type === 'boolean' || column.type === 'number' ? 64 : 90,
       Math.min(column.type === 'text' ? 340 : 220, px),
     );
   }
@@ -1345,7 +1599,7 @@ export class VtTable extends VtBase {
       head.append(th);
     });
     const thead = h('thead', {}, head);
-    if (this.showFilters) thead.append(this.filterRow(columns, controls));
+    if (this.showFilters && !this.filterByQuery) thead.append(this.filterRow(columns, controls));
     return thead;
   }
 
@@ -2121,7 +2375,8 @@ export class VtTable extends VtBase {
           () => this.setSort([]),
         ),
       );
-    if (!chips.length) return null;
+    const actions = this.stateActions ?? [];
+    if (!chips.length && !actions.length) return null;
     return h(
       'div',
       { class: 'tb-state' },
@@ -2129,6 +2384,7 @@ export class VtTable extends VtBase {
       chips.length > 1
         ? this.textButton(t('tableClearAll'), 'clear-all', () => this.clearQuery())
         : null,
+      actions.length ? h('span', { class: 'tb-state-actions' }, ...actions) : null,
     );
   }
 
@@ -2499,6 +2755,15 @@ export class VtTable extends VtBase {
    */
   queryBar() {
     if (!this.feature('query-bar')) return null;
+    // Opened by the filter button (filterByQuery); kept while it holds conditions
+    // (without a header there is no filter button: the bar is always there)
+    if (
+      this.filterByQuery &&
+      this.feature('header') &&
+      !this.showFilters &&
+      !this.conditions.length
+    )
+      return null;
     const t = this.t;
     const bar = h('div', { class: 'tb-query', part: 'query-bar' });
     const field = h('div', { class: 'tb-query-field' });
@@ -3028,6 +3293,17 @@ export class VtTable extends VtBase {
           this.filtersOpen = true;
           this.panel = null;
           this.render();
+          if (this.filterByQuery) {
+            // No filter row: "column:" in the query bar, its suggestions open
+            const input = /** @type {HTMLInputElement | null} */ (
+              this.root.querySelector('.tb-query-input')
+            );
+            if (!input) return;
+            input.value = `${key}:`;
+            input.focus();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            return;
+          }
           /** @type {HTMLElement | null} */ (
             this.root.querySelector(`[data-focus-key="filter-${CSS.escape(key)}"]`)
           )?.focus();
@@ -3332,12 +3608,16 @@ export class VtTable extends VtBase {
     const query = this.queryBar();
     const position = this.getAttribute('pager-position');
     if (position === 'top' || position === 'both')
-      this.scroller?.before(this.pager(items.length, order.length, win, 'top'));
+      (this.scroller?.closest('.tb-scroll-wrap') ?? this.scroller)?.before(
+        this.pager(items.length, order.length, win, 'top'),
+      );
     if (state) this.host.prepend(state);
     if (bulk) this.host.prepend(bulk);
     if (query) this.host.prepend(query);
     if (position !== 'top')
-      this.scroller?.after(this.pager(items.length, order.length, win, 'bottom'));
+      (this.scroller?.closest('.tb-scroll-wrap') ?? this.scroller)?.after(
+        this.pager(items.length, order.length, win, 'bottom'),
+      );
     this.restoreQueryFocus();
   }
 
@@ -3440,16 +3720,24 @@ export class VtTable extends VtBase {
    * @param {boolean} [commit]
    */
   setWidth(key, width, commit = true) {
-    const w = clampWidth(width);
+    if (this.widths.size === 0 && this.table) this.fixWidths();
+    const column = this.allColumns().find((c) => c.key === key);
+    const w = Math.max(column ? this.minWidthOf(column) : MIN_WIDTH, clampWidth(width));
     this.widths.set(key, w);
     const col = /** @type {HTMLElement | null} */ (
       this.table?.querySelector(`col[data-key="${CSS.escape(key)}"]`)
     );
-    if (col) col.style.width = `${w}px`;
+    if (col) {
+      col.dataset.w = String(w);
+      // The last column keeps no width of its own: it takes the room left.
+      if (col.nextElementSibling) col.style.width = `${w}px`;
+    }
     if (this.table) {
       let total = 0;
-      for (const c of this.table.querySelectorAll('col'))
-        total += parseFloat(/** @type {HTMLElement} */ (c).style.width) || 0;
+      for (const c of this.table.querySelectorAll('col')) {
+        const el = /** @type {HTMLElement} */ (c);
+        total += parseFloat(el.dataset.w ?? el.style.width) || 0;
+      }
       this.table.style.width = `max(100%, ${total}px)`;
     }
     if (commit) {
@@ -3459,6 +3747,28 @@ export class VtTable extends VtBase {
         emit(this, EVENTS.COLUMN_CHANGE, { columns: this.state.columns });
       }
     }
+  }
+
+  /**
+   * Keeps the widths the columns have on screen (they shared the free room), so the
+   * first resize does not make the others jump; the last column then takes the room left.
+   */
+  fixWidths() {
+    if (!this.table) return;
+    const cols = /** @type {HTMLElement[]} */ ([...this.table.querySelectorAll('col[data-key]')]);
+    cols.forEach((col, i) => {
+      const th = /** @type {HTMLElement | null} */ (
+        this.table?.querySelector(`th.tb-head[data-key="${CSS.escape(col.dataset.key ?? '')}"]`)
+      );
+      const w = Math.round(
+        th?.getBoundingClientRect().width || parseFloat(col.dataset.w ?? '') || 0,
+      );
+      if (!w || !col.dataset.key) return;
+      this.widths.set(col.dataset.key, w);
+      col.dataset.w = String(w);
+      if (i === cols.length - 1) col.style.removeProperty('width');
+      else col.style.width = `${w}px`;
+    });
   }
 
   /**

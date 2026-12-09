@@ -13,7 +13,7 @@ Load the Vitrine bundle, loader, or the `vitrine/flowtime-element` component ent
 
 With a bundler, `import 'vitrine/flowtime-element'` registers the component.
 
-Use an event array or `{ "events": [...], "groups": [...] }` as JSON in `src`, `content`, `data`, or an inline `<script type="application/json">`. Dates, labels and notes are plain text. Shared Vitrine loading, size limits, theme and `lang-ui` settings apply. `simple` shows the workspace; `full` adds the Vitrine header and fullscreen button.
+Use an event array or `{ "events": [...], "groups": [...] }` as JSON in `src`, `content`, `data`, or an inline `<template>`. Dates, labels and notes are plain text. Shared Vitrine loading, size limits, theme and `lang-ui` settings apply. `simple` shows the workspace; `full` adds the Vitrine header and fullscreen button.
 
 ```js
 const element = document.querySelector('vt-flowtime');

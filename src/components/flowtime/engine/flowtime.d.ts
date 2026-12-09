@@ -96,6 +96,8 @@ export interface FlowtimeOptions extends FlowtimeActions {
   locale?: string;
   timeZone?: string;
   label?: string;
+  /** Interface text translator; English when omitted. */
+  t?: (key: string, params?: Record<string, string>) => string;
   animationDuration?: number;
   /** Timeline/combined text size multiplier from 0.5 to 1.5. Default: 1. */
   textScale?: number;

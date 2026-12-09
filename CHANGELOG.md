@@ -10,8 +10,81 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Flowtime can export filtered Timeline, Combined timeline and Chronological feed views as standalone SVG images.
-- `<vt-flowtime>`: Flowtime investigation workspace, with source lanes, combined timeline, chronological feed, activity filtering, inspector actions, custom views and timeline-only text sizing. The standalone `vitrine/flowtime` API supports existing framework integrations without a shadow root.
 
+## [0.16.4] - 2026-12-02
+
+### Fixed
+
+- `<vt-table>`: "Filter" in a header menu, when the query bar replaces the filter row, writes `column:` in the query bar and opens its suggestions.
+
+## [0.16.3] - 2026-12-02
+
+### Fixed
+
+- `<vt-table>`: no floating filter button when the query bar is always shown (`header="false"`); without a header, the other buttons (expand / collapse the groups…) are on the line of the chips (Grouped by…), not floating over the table.
+
+## [0.16.2] - 2026-12-02
+
+### Changed
+
+- `<vt-table>`: with `query-bar` and an explicit `filters` attribute, the filter button opens the query bar (conditions with column suggestions) instead of the filter row; with `header="false"` the query bar is always shown.
+
+### Fixed
+
+- `<vt-table>`: the pager was added again under the table at each filter (two "0 rows · filtered from N").
+
+## [0.16.1] - 2026-12-02
+
+### Added
+
+- `<vt-table>`: `column-chooser="false"` hides the columns button of the toolbar, the header menus stay.
+- `search-open` attribute (every component with a search): the search bar is always open, at the start of the header, before the buttons.
+
+### Changed
+
+- `<vt-table>`: an indicator on the right edge while columns are hidden on the right; a click fires `vt-table-fit` (`{ missing, width }`, cancelable) and, unless cancelled, shrinks the columns to fit the box.
+- `<vt-table>`: when the table is wider than its box, a horizontal scrollbar stays at the bottom of the screen while the table is in view.
+- `<vt-table>`: the table fills its box when it opens (the columns share the free room); from the first resize, the widths are kept and only the last column takes the room left.
+- `<vt-table>`: a column is as wide as its values (a column of small numbers stays narrow); the sort hint and menu button of a header float over its end on hover instead of widening the column, so headers stay on one line and aligned.
+
+## [0.16.0] - 2026-12-02
+
+### Added
+
+- `<vt-table>`: `density-toggle` and `shortcuts` attributes hide the row height and keyboard shortcuts buttons.
+
+- `<vt-table>`: initial state as attributes, without JavaScript: `sort="captures:desc,name"` (or `-captures`), `filter="status:=open; score:>50"` and `hidden-columns="id,created_at"`. The reader's choices, `persist` and the `state` property win over them; changing an attribute applies it again. The docs list every attribute with its values, default and an example, a quick start, and the full `state` format.
+- Feedback components, with a shared light base (themes, interface language, reduced motion) and two new events, `vt-action` and `vt-dismiss`:
+  - `<vt-empty-state>`: what to show when there is nothing yet: an icon, a heading, a text (inside the element, with your own markup) and up to two actions, as buttons or links; `full` draws a dashed panel.
+  - `<vt-alert>`: an inline message (information, success, warning, error) with a heading, an action and a close button (`vt-dismiss` is cancelable); errors and warnings are announced at once, the others politely, and the type is said in words.
+  - `<vt-banner>`: the same message edge to edge across the page, sticky at the top with `position="sticky"`.
+  - `<vt-toast>`: notifications that stack in a corner, from `show()` or `VtToast.show()`: a type, an action ("Undo"), a timeout paused on hover, on focus and while the page is hidden, at most `max` on screen, and announcements through live regions.
+- The budget of the full bundles is 745 KB with the feedback components.
+- `<vt-domains>`: the domains and IP addresses a page contacted, from a HAR file, a list of URLs (with an optional IP each) or JSON: grouped by registered domain, the site apart from third parties, with requests, data, IPs and resource kinds; plain HTTP marked; filter, party buttons, `defang`, copy of the hosts and a spreadsheet-safe CSV.
+- `<vt-screenshot>`: a page capture (Lookyloo, Playwright, browsers) from an address, raw base64 or JSON with its page address and date: zoom from fit to width to 400 % (buttons, Ctrl + wheel, keys), panning, a blur that hides harmful or sensitive captures until the reader shows them, and a before / after comparison with a slider or side by side. SVG and unsafe addresses are refused; the page address is text, never a link.
+- The budget of the full bundles is 755 KB with `<vt-screenshot>` and `<vt-domains>`.
+- `<vt-http>`: when a capture has the server certificate as PEM (`pem`, `certificate`, `certificates` or `chain` next to the TLS details), the Connection tab opens it in `<vt-cert>` (or as PEM text when the page has no `<vt-cert>`).
+
+### Fixed
+
+- `<vt-sbom>`: the toggles of the dependency tree are at least 24 px tall whatever the font (WCAG 2.5.8 target size).
+- `<vt-pcap>`: the packet number buttons are at least 24 × 24 px (WCAG 2.5.8 target size).
+
+### Changed
+
+- `<vt-table>`: header labels are always shown whole, wrapping between words; a column is never narrower than the longest word of its header.
+- `<vt-table>`: resizing a column no longer changes the width of the others; the last column takes the room left.
+- `<vt-table>`: the filter button comes before the search button, and shows as soon as the `filters` attribute is set (`filters="false"` only hides the row at first).
+
+## [0.15.0] - 2026-12-01
+
+### Added
+
+- The budget of the full bundles is 740 KB with `<vt-whois>`.
+- `<vt-whois>`: WHOIS answers in two views. **Terminal** shows the answer as `whois` printed it (line numbers, keys, comments, each server's answer). **Details** lays it out: the domain, network or AS; registrar with its IANA ID; dates in the interface language with time to expiry and a registration period bar; EPP and RIR statuses explained; name servers with addresses and DNSSEC; contacts (registrant, admin, tech, billing, abuse, RPSL persons and roles) with country flags and redacted values marked; RPSL objects whole; findings (expired, expiring, very young, recent, on hold, being deleted, no transfer lock, unsigned, not found). No line is lost: unused fields are listed with their line number, comments and terms under Notices. Reads the ICANN format, ccTLD formats, RIPE / ARIN / APNIC / LACNIC / AFRINIC objects, referral chains, and RDAP JSON (`whoisFromData`). Markdown fences `whois` and `rdap`.
+- `<vt-flowtime>`: Flowtime investigation workspace, with source lanes, combined timeline, chronological feed, activity filtering, inspector actions, custom views and timeline-only text sizing. The standalone `vitrine/flowtime` API supports existing framework integrations without a shadow root.
+- `<vt-http>`, `<vt-headers>`, `<vt-url>`, `<vt-cookies>`: a copy button at the end of each row of name / value pairs (headers, parameters, form fields, connection, URL parts, cookie values), right after the value, shown when the pointer is over the row or the row has the focus, always on touch screens (`VtBase.rowCopy()`, part `row-copy`, with the `copy` feature).
+- `<vt-http>`: copy and download buttons on each text body (request and response, part `body-actions`), as shown and masked.
 - `<vt-map>`: a world map. Places from coordinates in any common notation (decimal degrees, degrees-minutes-seconds with hemispheres, `geo:` URIs, Google Maps and OpenStreetMap links), 170 built-in cities in English and French, or addresses through a geocoder the page chooses (`nominatim`, `photon`, `ban` or a URL template; off by default). Countries by ISO code or name in English or the interface language, highlighted with a color or shaded by a value with a legend; routes along great circles with their distance; GeoJSON and JSON. Twelve d3-geo projections, from Natural Earth and Mercator to a 3D globe that turns, and eight styles: light, dark, political, seen from the sky (land colored by climate, stars and atmosphere), night, blueprint, vintage, monochrome. Drag, wheel, pinch, double-click and keyboard to move and zoom; a search field flies to a place; `pick` drops a pin and gives its coordinates; tooltips with flags, the coordinates under the pointer, and a list of every item in words. Copy as text, download as GeoJSON. The library and the Natural Earth 1:110m shapes are in `dist/vendor/geo.js` (139 KB), loaded only when a map is drawn. Markdown fences `map` and `geojson`. A film mode (`movie`, `track()`, or `track Paris` in the search field): the globe tracks a target with stage-by-stage zooms under a surveillance screen until TARGET LOCATED shows in red.
 - A new family, loading and feedback: ten light elements (15 to 22 KB gzip each) sharing `delay` (fast loads show nothing), `min-duration` (no flicker), `size`, `tone`, `speed`, `motion` (reduced motion turns movement into a fade), `label`, `start()` / `stop()` and the events `vt-loading-start`, `vt-loading-end`, `vt-progress`, `vt-complete` and `vt-cancel`. Their text takes the page's color, so they read on any background. Guide: `docs/loading.md`.
   - `<vt-spinner>`: seven CSS-only shapes (ring, arc, dual ring, dots, bars, pulse, orbit) with an optional text.
@@ -104,7 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Flowtime is listed in the docs sidebar and component indexes. The site build now checks that every component reference is reachable through the docs router.
-
+- `<vt-http>`: a body in a language not loaded yet (HTML, JavaScript, CSS, YAML) is coloured as soon as the language loads, not only after switching tabs.
 - Integrations navigation has a visible horizontal scrollbar and keyboard access so every section link is reachable.
 - Docs: the rows of `<vt-treemap>`, `<vt-describe>` and `<vt-compare>` were at the top of `README.md`, `docs/README.md`, `docs/editing.md` and `docs/security.md` instead of in their tables, and the start of `README.md` was written a second time inside the `<vt-math>` item.
 

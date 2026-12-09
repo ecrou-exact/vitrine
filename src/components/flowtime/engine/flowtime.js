@@ -4,6 +4,7 @@
 import { normalizeViews, CustomViewHost } from './views.js';
 import { ActivityFilter } from './activity.js';
 import { renderSvg } from './svg.js';
+import { english } from '../strings.js';
 import {
   DEFAULT_GROUPS,
   normalizeEvents,
@@ -32,11 +33,12 @@ function el(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-function button(label, className, handler, title = label) {
+// `named` false: the visible content names the button, the title is only a tooltip.
+function button(label, className, handler, title = label, named = true) {
   const node = el('button', className, label);
   node.type = 'button';
   node.title = title;
-  node.setAttribute('aria-label', title);
+  if (named) node.setAttribute('aria-label', title);
   node.addEventListener('click', handler);
   return node;
 }
@@ -79,6 +81,15 @@ function actionFlag(value, context, fallback) {
 
 /** A locally scoped, dependency-free timeline. All event content is rendered as text. */
 export class Flowtime {
+  /**
+   * Interface text: the host translator when given, English otherwise.
+   * @param {string} key
+   * @param {Record<string, string>} [params]
+   */
+  s(key, params) {
+    return (this.options?.t ?? english)(key, params);
+  }
+
   constructor(container, options = {}) {
     this.container = typeof container === 'string' ? document.querySelector(container) : container;
     if (!this.container) throw new TypeError('Flowtime needs a valid container.');
@@ -90,6 +101,8 @@ export class Flowtime {
       showTextScaleControl: true,
       ...options,
     };
+    if (this.options.t != null && typeof this.options.t !== 'function')
+      throw new TypeError('t must be a function.');
     validateTextScale(this.options.textScale);
     if (typeof this.options.showTextScaleControl !== 'boolean')
       throw new TypeError('showTextScaleControl must be a boolean.');
@@ -138,6 +151,7 @@ export class Flowtime {
     this.customViewHost = new CustomViewHost(
       () => this.getActionContext(),
       (detail) => this.emit('viewerror', detail),
+      (key, params) => this.s(key, params),
     );
     [this.from, this.to] = extent(this.events);
     this.abort = new AbortController();
@@ -168,11 +182,11 @@ export class Flowtime {
 
   mount() {
     this.root = el('section', 'ft');
-    this.root.setAttribute('aria-label', this.options.label || 'Event timeline');
+    this.root.setAttribute('aria-label', this.options.label || this.s('flowtimeLabel'));
     this.root.dataset.theme = this.options.theme || 'light';
     this.toolbar = el('div', 'ft-toolbar');
     const switcher = el('div', 'ft-switch');
-    switcher.setAttribute('aria-label', 'View');
+    switcher.setAttribute('aria-label', this.s('flowtimeViews'));
     this.timelineButton = button('⌁  Timeline', '', () => this.setView('timeline'));
     this.combinedButton = button('⌁  Combined timeline', '', () => this.setView('combined'));
     this.feedButton = button('☷  Chronological feed', '', () => this.setView('feed'));
@@ -187,14 +201,14 @@ export class Flowtime {
     }
     this.search = el('input', 'ft-search');
     this.search.type = 'search';
-    this.search.placeholder = 'Search events…';
-    this.search.setAttribute('aria-label', 'Search events');
+    this.search.placeholder = this.s('flowtimeSearch');
+    this.search.setAttribute('aria-label', this.s('flowtimeSearchLabel'));
     this.search.addEventListener('input', () => this.setFilter({ query: this.search.value }));
     this.toolbar.append(switcher, this.search);
     this.actionBar = el('div', 'ft-actions-bar');
     this.actionButtons = el('div', 'ft-toolbar-actions');
     this.actionButtons.setAttribute('role', 'group');
-    this.actionButtons.setAttribute('aria-label', 'Timeline actions');
+    this.actionButtons.setAttribute('aria-label', this.s('flowtimeActions'));
     this.exportButton = button('Export SVG', 'ft-custom-action', () => {
       this.toolbarActionError = this.toolbarError.textContent = '';
       try {
@@ -209,6 +223,7 @@ export class Flowtime {
     this.toolbarError.setAttribute('role', 'alert');
     this.actionBar.append(this.actionButtons, this.toolbarError);
     this.activityFilter = new ActivityFilter({
+      s: (key, params) => this.s(key, params),
       onChange: (range) => this.setDateRange(range),
       formatDate: (time) => this.formatDate(time),
       formatTime: (time) => this.formatTime(time),
@@ -227,6 +242,7 @@ export class Flowtime {
           this.setFilter({ groups: [...groups] });
         },
         `Filter ${group.label}`,
+        false,
       );
       node.style.setProperty('--ft-group', this.safeColor(group.color));
       node.append(el('span', 'ft-dot'), el('span', '', group.label), el('span', 'ft-filter-count'));
@@ -239,28 +255,28 @@ export class Flowtime {
     this.workspace = el('div', 'ft-workspace');
     this.content = el('div', 'ft-content');
     this.details = el('aside', 'ft-details');
-    this.details.setAttribute('aria-label', 'Event details');
+    this.details.setAttribute('aria-label', this.s('flowtimeDetails'));
     this.content.tabIndex = -1;
     this.workspace.append(this.content, this.details);
     this.syncInspectorVisibility();
     this.footer = el('div', 'ft-footer');
     this.rangeLabel = el('span', 'ft-range');
     const controls = el('div', 'ft-zoom');
-    this.panLeftButton = button('←', '', () => this.pan(-0.3), 'Earlier');
-    this.zoomOutButton = button('−', '', () => this.zoom(0.65), 'Zoom out');
-    this.zoomInButton = button('+', '', () => this.zoom(1.55), 'Zoom in');
-    this.panRightButton = button('→', '', () => this.pan(0.3), 'Later');
+    this.panLeftButton = button('←', '', () => this.pan(-0.3), this.s('flowtimeEarlier'));
+    this.zoomOutButton = button('−', '', () => this.zoom(0.65), this.s('flowtimeZoomOut'));
+    this.zoomInButton = button('+', '', () => this.zoom(1.55), this.s('flowtimeZoomIn'));
+    this.panRightButton = button('→', '', () => this.pan(0.3), this.s('flowtimeLater'));
     controls.append(
       this.panLeftButton,
       this.zoomOutButton,
-      button('Fit events', 'ft-fit', () => this.fit()),
+      button(this.s('flowtimeFit'), 'ft-fit', () => this.fit()),
       this.zoomInButton,
       this.panRightButton,
     );
     this.textScaleControl = el('label', 'ft-text-size');
-    this.textScaleControl.append(el('span', '', 'Text size'));
+    this.textScaleControl.append(el('span', '', this.s('flowtimeTextSize')));
     this.textScaleSelect = el('select');
-    this.textScaleSelect.setAttribute('aria-label', 'Text size');
+    this.textScaleSelect.setAttribute('aria-label', this.s('flowtimeTextSize'));
     this.textScaleSelect.addEventListener('change', () =>
       this.setTextScale(Number(this.textScaleSelect.value)),
     );
@@ -403,7 +419,7 @@ export class Flowtime {
       const empty = el('div', 'ft-empty');
       empty.append(
         el('span', 'ft-empty-icon', '⌁'),
-        el('h3', '', this.events.length ? 'No matching events' : 'Your timeline starts here'),
+        el('h3', '', this.events.length ? this.s('flowtimeNoMatch') : this.s('flowtimeEmpty')),
         el(
           'p',
           '',
@@ -444,7 +460,7 @@ export class Flowtime {
       events: visible,
     };
     const lanes = combined
-      ? [{ label: 'All events', icon: '⌁', events: visible }]
+      ? [{ label: this.s('flowtimeAllEvents'), icon: '⌁', events: visible }]
       : this.groups
           .filter((group) => this.activeGroups.has(group.id))
           .map((group) => ({
@@ -495,8 +511,8 @@ export class Flowtime {
     }
     scene.outside = el('div', 'ft-outside');
     scene.outside.append(
-      el('span', '', 'Events are outside this time range.'),
-      button('Fit events', '', () => this.fit()),
+      el('span', '', this.s('flowtimeOutside')),
+      button(this.s('flowtimeFit'), '', () => this.fit()),
     );
     scroll.append(scene.outside);
     this.content.append(scroll);
@@ -776,7 +792,7 @@ export class Flowtime {
   }
 
   eventButton(event, className) {
-    const node = button('', className, () => this.select(event.id), event.title);
+    const node = button('', className, () => this.select(event.id), event.title, false);
     node.dataset.eventId = event.id;
     node.dataset.selected = String(event.id === this.selectedId);
     node.setAttribute('aria-pressed', String(event.id === this.selectedId));
@@ -851,7 +867,7 @@ export class Flowtime {
     const header = el('div', 'ft-detail-header');
     header.append(
       el('div', 'ft-detail-kicker', 'EVENT INSPECTOR'),
-      button('×', 'ft-close-inspector', () => this.clearSelection(), 'Close event inspector'),
+      button('×', 'ft-close-inspector', () => this.clearSelection(), this.s('flowtimeClose')),
     );
     this.details.append(header);
     const group = this.groupFor(event);
@@ -869,13 +885,19 @@ export class Flowtime {
     );
     if (event.end !== null)
       date.append(
-        el('small', '', `Until ${this.formatDate(event.end)} · ${this.formatTime(event.end)}`),
+        el(
+          'small',
+          '',
+          this.s('flowtimeUntil', {
+            date: `${this.formatDate(event.end)} · ${this.formatTime(event.end)}`,
+          }),
+        ),
       );
     this.details.append(date);
     const actions = el('div', 'ft-detail-actions');
     for (const [kind, label] of [
-      ['Edit', 'Edit event'],
-      ['Delete', 'Delete event'],
+      ['Edit', this.s('flowtimeEdit')],
+      ['Delete', this.s('flowtimeDelete')],
     ]) {
       if (typeof this.options[`on${kind}`] !== 'function') continue;
       const action = button(label, kind === 'Delete' ? 'ft-action-danger' : '', () =>
@@ -893,12 +915,12 @@ export class Flowtime {
     this.actionError.setAttribute('role', 'alert');
     this.details.append(this.actionError);
     this.details.append(
-      el('h4', '', 'Notes'),
-      el('p', 'ft-detail-description', event.description || 'No additional notes for this event.'),
+      el('h4', '', this.s('flowtimeNotes')),
+      el('p', 'ft-detail-description', event.description || this.s('flowtimeNoNotes')),
     );
     if (event.metadata && typeof event.metadata === 'object') {
       const entries = Object.entries(event.metadata).filter(([, value]) => value != null);
-      if (entries.length) this.details.append(el('h4', '', 'Context'));
+      if (entries.length) this.details.append(el('h4', '', this.s('flowtimeContext')));
       const list = el('dl', 'ft-metadata');
       for (const [key, value] of entries)
         list.append(

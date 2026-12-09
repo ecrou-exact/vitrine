@@ -1,0 +1,77 @@
+/* <vt-empty-state>: a centered column, icon, heading, text and actions. */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--_space-3);
+  padding: var(--_space-6, 32px) var(--_space-4);
+  text-align: center;
+}
+
+.empty-state[data-variant='full'] {
+  border: 1px dashed var(--_border-strong, var(--_border));
+  border-radius: var(--_radius-lg, 12px);
+  background: var(--_surface);
+}
+
+.empty-state[data-size='compact'] {
+  gap: var(--_space-2);
+  padding: var(--_space-4) var(--_space-3);
+}
+
+.empty-state[data-size='large'] {
+  gap: var(--_space-4);
+  padding: 64px var(--_space-5);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--_accent-soft);
+  color: var(--_accent-fg);
+}
+
+.art .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.empty-state[data-size='compact'] .art {
+  width: 40px;
+  height: 40px;
+}
+
+.empty-state[data-size='compact'] .art .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.empty-state[data-size='large'] .art {
+  width: 80px;
+  height: 80px;
+}
+
+.empty-state[data-size='large'] .art .icon {
+  width: 40px;
+  height: 40px;
+}
+
+.heading {
+  font-size: 1.1em;
+}
+
+.empty-state[data-size='large'] .heading {
+  font-size: 1.3em;
+}
+
+.body {
+  max-width: 48ch;
+  color: var(--_fg-muted);
+}
+
+.actions {
+  justify-content: center;
+  margin-top: var(--_space-1);
+}

@@ -22,7 +22,7 @@ test('Flowtime views, inspector and timeline-only text size work under strict CS
   );
   const el = page.locator('#el');
   await expect(el.locator('.ft-details')).toBeHidden();
-  await el.getByRole('button', { name: 'Identity alert', exact: true }).click();
+  await el.getByRole('button', { name: 'Identity alert' }).click();
   await expect(el.getByRole('heading', { name: 'Identity alert' })).toBeVisible();
   await el.getByRole('button', { name: '☷ Chronological feed', exact: true }).click();
   await expect(el.getByRole('combobox', { name: 'Text size' })).toBeHidden();
@@ -42,7 +42,7 @@ test('native Flowtime follows themes, keeps host actions and tears down custom v
   const errors = collectErrors(page);
   await page.goto('/tests/e2e/fixtures/flowtime.html');
   const el = page.locator('#el');
-  await expect(el.getByRole('button', { name: 'Suspicious sign-in', exact: true })).toBeVisible();
+  await expect(el.getByRole('button', { name: 'Suspicious sign-in' })).toBeVisible();
   await page.getByRole('button', { name: 'Dark theme', exact: true }).click();
   await expect(el.locator('.ft')).toHaveCSS('background-color', 'rgb(23, 28, 37)');
   await page.getByRole('button', { name: 'Light theme', exact: true }).click();

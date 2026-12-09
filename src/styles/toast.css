@@ -1,0 +1,112 @@
+/* <vt-toast>: a stack fixed in a corner (or inline), each toast a card with a colored edge. */
+:host {
+  display: contents;
+}
+
+:host([inline]) {
+  display: block;
+}
+
+.toast {
+  position: fixed;
+  z-index: 2147483000;
+  width: min(380px, calc(100vw - 32px));
+  margin: var(--_space-4);
+  pointer-events: none;
+}
+
+.toast[data-inline='true'] {
+  position: static;
+  width: auto;
+  max-width: 380px;
+  margin: 0;
+}
+
+.toast[data-position^='top'] {
+  top: 0;
+}
+
+.toast[data-position^='bottom'] {
+  bottom: 0;
+}
+
+.toast[data-position$='start'] {
+  left: 0;
+}
+
+.toast[data-position$='end'] {
+  right: 0;
+}
+
+.toast[data-position$='center'] {
+  left: 50%;
+  transform: translateX(-50%);
+  margin-inline: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* New toasts come in nearest the edge of the screen they sit on. */
+.toast[data-position^='bottom'] .list {
+  flex-direction: column-reverse;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_space-3);
+  padding: var(--_space-3);
+  border: 1px solid var(--_border);
+  border-left: 4px solid var(--_tone);
+  border-radius: var(--_radius, 8px);
+  background: var(--_surface-raised, var(--_surface));
+  box-shadow: var(--_shadow, 0 8px 24px rgb(0 0 0 / 15%));
+  pointer-events: auto;
+  animation: vt-toast-in 0.2s ease-out;
+}
+
+@keyframes vt-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.toast[data-motion='reduce'] .item {
+  animation: none;
+}
+
+.type-icon {
+  padding-top: 2px;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  align-self: center;
+  min-height: 28px;
+  border-color: var(--_border-strong, var(--_border));
+  background: transparent;
+  color: var(--_accent-fg);
+}
+
+.action:hover {
+  background: var(--_accent-soft);
+}
+
+.close {
+  margin: -4px -4px -4px 0;
+}

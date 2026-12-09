@@ -72,6 +72,7 @@
  *   | keyof typeof import('../components/headers/strings.js').en
  *   | keyof typeof import('../components/email/strings.js').en
  *   | keyof typeof import('../components/dns/strings.js').en
+ *   | keyof typeof import('../components/whois/strings.js').en
  *   | keyof typeof import('../components/nmap/strings.js').en
  *   | keyof typeof import('../components/url/strings.js').en
  *   | keyof typeof import('../components/hash/strings.js').en
@@ -87,8 +88,12 @@
  *   | keyof typeof import('../components/a11y/strings.js').en
  *   | keyof typeof import('../components/cookies/strings.js').en
  *   | keyof typeof import('../components/redirects/strings.js').en
+ *   | keyof typeof import('../components/screenshot/strings.js').en
+ *   | keyof typeof import('../components/domains/strings.js').en
  *   | keyof typeof import('../components/map/strings.js').en
- *   | keyof typeof import('../components/loading/strings.js').en} StringKey
+ *   | keyof typeof import('../components/flowtime/strings.js').en
+ *   | keyof typeof import('../components/loading/strings.js').en
+ *   | keyof typeof import('../components/feedback/strings.js').en} StringKey
  */
 /** @typedef {Readonly<Record<StringKey, string>>} Strings */
 
@@ -207,6 +212,8 @@ const en = Object.freeze({
   httpTlsValidFrom: 'Valid from',
   httpTlsValidTo: 'Valid to',
   httpTlsExpired: 'expired',
+  httpShowCertificate: 'Show the certificate',
+  httpHideCertificate: 'Hide the certificate',
   httpBinary: 'Binary content ({type})',
   httpImage: 'Response image ({type})',
   copyUrl: 'Copy URL',
@@ -427,6 +434,8 @@ const fr = Object.freeze({
   httpTlsValidFrom: 'Valide à partir du',
   httpTlsValidTo: 'Valide jusqu’au',
   httpTlsExpired: 'expiré',
+  httpShowCertificate: 'Afficher le certificat',
+  httpHideCertificate: 'Masquer le certificat',
   httpBinary: 'Contenu binaire ({type})',
   httpImage: 'Image de la réponse ({type})',
   copyUrl: "Copier l'URL",

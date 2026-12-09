@@ -179,6 +179,10 @@ const MORE = {
     'example.com. 300 IN TXT "v=spf1 +all"\n_dmarc.example.com. 300 IN TXT "v=DMARC1; p=none"\nexample.com. 300 IN MX 10 mail.example.com.',
     { variant: 'full' },
   ],
+  'vt-whois': [
+    'Domain Name: EXAMPLE.COM\nRegistrar: Example Registrar\nCreation Date: 2026-11-20T00:00:00Z\nRegistry Expiry Date: 2027-11-20T00:00:00Z\nDomain Status: clientHold https://icann.org/epp#clientHold\nName Server: NS1.EXAMPLE.NET\nDNSSEC: unsigned\nRegistrant Country: FR\nRegistrant Email: REDACTED FOR PRIVACY\nUnknown Field: kept\n% a notice',
+    { variant: 'full' },
+  ],
   'vt-nmap': [
     'Nmap scan report for a.example (203.0.113.10)\nHost is up (0.01s latency).\nPORT STATE SERVICE VERSION\n22/tcp open ssh OpenSSH 9\n| ssh-hostkey:\n|_  256 aa (ED25519)\n3389/tcp open ms-wbt-server\n25/tcp filtered smtp',
     { variant: 'full', all: '' },
@@ -250,6 +254,41 @@ const MORE = {
   'vt-typing': ['', { name: 'Ada', 'show-text': '' }],
   'vt-loading-button': ['', { loading: '', 'loading-text': 'Saving…' }],
   'vt-loading-message': ['Connecting…\nFetching…', { elapsed: '', 'slow-after': '1ms' }],
+  'vt-empty-state': [
+    '',
+    {
+      heading: 'No invoices yet',
+      text: 'Invoices appear here.',
+      action: 'Create an invoice',
+      'secondary-action': 'Import',
+      variant: 'full',
+    },
+  ],
+  'vt-alert': [
+    '',
+    {
+      type: 'warning',
+      heading: 'Card expiring',
+      text: 'Update it to keep your plan.',
+      action: 'Update',
+      dismissible: '',
+    },
+  ],
+  'vt-banner': [
+    '',
+    {
+      type: 'error',
+      variant: 'full',
+      text: 'Payments are down.',
+      action: 'Status',
+      'action-href': '#',
+      dismissible: '',
+    },
+  ],
+  'vt-flowtime': [
+    '[{"id":"a","start":"2024-03-01T09:00:00Z","title":"Login","group":"events","metadata":{"ip":"10.0.0.1"}},{"id":"b","start":"2024-03-02T10:00:00Z","title":"Exfiltration","group":"notes"}]',
+    { variant: 'full' },
+  ],
   'vt-map': [
     'Paris\nOffice: 35.6762, 139.6503\nBrazil 213\nParis -> New York',
     { variant: 'full' },
@@ -257,6 +296,14 @@ const MORE = {
   'vt-redirects': [
     '301 http://a.example/\n302 https://a.example/?utm_source=x\n302 http://b.example.net/ (js)\n404 https://b.example.net/x',
     { variant: 'full' },
+  ],
+  'vt-domains': [
+    'https://shop.example/ 203.0.113.10\nhttp://img.shop.example/a.png\nhttps://www.googletagmanager.com/gtm.js 142.250.0.1',
+    { variant: 'full' },
+  ],
+  'vt-screenshot': [
+    '{"image":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","before":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==","url":"https://login.example.net/","date":"2026-11-28T10:00:00Z"}',
+    { variant: 'full', blur: '' },
   ],
 };
 
@@ -293,6 +340,16 @@ test.describe('Accessibility (axe-core, WCAG 2.2 AA)', () => {
           { variant: 'full', theme, label: `${tag} sample`, ...extra },
           content,
         );
+        // Let entrance animations end: mid-fade text fails contrast checks.
+        await page.evaluate(() =>
+          Promise.allSettled(
+            document
+              .getElementById('el')
+              .shadowRoot.getAnimations({ subtree: true })
+              .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+              .map((a) => a.finished),
+          ),
+        );
         const results = await new AxeBuilder({ page })
           .include('#el')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -304,6 +361,27 @@ test.describe('Accessibility (axe-core, WCAG 2.2 AA)', () => {
         ).toEqual([]);
       });
     }
+  }
+
+  for (const theme of ['light', 'dark']) {
+    test(`vt-toast with every type, ${theme} theme`, async ({ page }) => {
+      await page.goto(STRICT);
+      await mount(page, 'vt-toast', { theme, inline: '', duration: '0', motion: 'reduce' });
+      await page.evaluate(() => {
+        const el = /** @type {any} */ (document.getElementById('el'));
+        for (const type of ['info', 'success', 'warning', 'error'])
+          el.show({ type, heading: type, message: `A ${type} message`, action: 'Undo' });
+      });
+      const results = await new AxeBuilder({ page })
+        .include('#el')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        results.violations.map(
+          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+        ),
+      ).toEqual([]);
+    });
   }
 
   for (const theme of ['light', 'dark']) {

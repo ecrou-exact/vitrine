@@ -1,0 +1,503 @@
+/*
+ * WHOIS: the details view (summary, findings, dates with the registration period, statuses,
+ * name servers, contacts, RPSL objects, other fields, notices) and the terminal view.
+ */
+.whois-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_space-4);
+  padding: var(--_space-4);
+  background: var(--_surface);
+  font-family: var(--_font-ui);
+  font-size: var(--_font-size-ui);
+}
+
+.whois-body code,
+.whois-mono {
+  font-family: var(--_font-mono);
+  overflow-wrap: anywhere;
+}
+
+.whois-muted {
+  color: var(--_fg-muted);
+}
+
+.whois-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- summary */
+
+.whois-summary {
+  display: grid;
+  gap: var(--_space-3);
+  padding-bottom: var(--_space-4);
+  border-bottom: 1px solid var(--_border);
+}
+
+.whois-title {
+  display: grid;
+  gap: var(--_space-1);
+}
+
+.whois-kind {
+  justify-self: start;
+  padding: 0 var(--_space-2);
+  border-radius: var(--_radius-full);
+  background: var(--_accent-soft);
+  color: var(--_accent-fg);
+  font-size: var(--_font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.whois-object {
+  margin: 0;
+  color: var(--_fg);
+  font-family: var(--_font-mono);
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.whois-facts,
+.whois-dates,
+.whois-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--_space-3) var(--_space-5);
+  margin: 0;
+}
+
+.whois-facts dt,
+.whois-dates dt,
+.whois-grid dt,
+.whois-contact dt {
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+}
+
+.whois-facts dd,
+.whois-dates dd,
+.whois-grid dd,
+.whois-contact dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+}
+
+.whois-abuse {
+  display: grid;
+}
+
+.whois-country {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-2);
+}
+
+.whois-flag {
+  font-family:
+    'Twemoji Mozilla', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.whois-redacted {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-1);
+  color: var(--_fg-muted);
+  font-style: italic;
+}
+
+.whois-redacted svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------------------------------------------------------------- sections */
+
+.whois-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_space-2);
+  min-width: 0;
+}
+
+.whois-h {
+  margin: 0;
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.whois-findings {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm);
+  list-style: none;
+}
+
+.whois-finding {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) 1fr;
+  gap: var(--_space-3);
+  padding: var(--_space-2) var(--_space-3);
+  border-bottom: 1px solid var(--_border);
+}
+
+.whois-finding:last-child {
+  border-bottom: 0;
+}
+
+.whois-level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-1);
+  font-weight: 600;
+}
+
+.whois-level svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.whois-finding.bad .whois-level {
+  color: var(--_danger);
+}
+
+.whois-finding.warn .whois-level {
+  color: var(--_warning);
+}
+
+.whois-finding.info .whois-level {
+  color: var(--_fg-muted);
+}
+
+.whois-date {
+  display: grid;
+}
+
+.whois-expiry time {
+  font-weight: 600;
+}
+
+.whois-life {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--_radius-full);
+  background: var(--_surface-sunken);
+}
+
+.whois-life-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--_success);
+}
+
+.whois-life.warn .whois-life-fill {
+  background: var(--_warning);
+}
+
+.whois-life.bad .whois-life-fill {
+  background: var(--_danger);
+}
+
+.whois-statuses,
+.whois-ns,
+.whois-sources {
+  display: grid;
+  gap: var(--_space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whois-status {
+  display: grid;
+  grid-template-columns: minmax(14rem, max-content) 1fr;
+  gap: var(--_space-3);
+  align-items: baseline;
+}
+
+.whois-chip {
+  justify-self: start;
+  padding: 1px var(--_space-2);
+  border: 1px solid var(--_border-strong);
+  border-radius: var(--_radius-full);
+  color: var(--_fg);
+  font-family: var(--_font-mono);
+  font-size: var(--_font-size-small);
+  white-space: nowrap;
+}
+
+.whois-status.lock .whois-chip {
+  border-color: var(--_success);
+  color: var(--_success);
+}
+
+.whois-status.warn .whois-chip {
+  border-color: var(--_warning);
+  color: var(--_warning);
+}
+
+.whois-status.bad .whois-chip {
+  border-color: var(--_danger);
+  color: var(--_danger);
+  font-weight: 600;
+}
+
+.whois-status > span {
+  color: var(--_fg-muted);
+}
+
+.whois-ns {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.whois-ns li,
+.whois-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_space-2);
+  align-items: baseline;
+}
+
+.whois-dnssec {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_space-2);
+  margin: 0;
+}
+
+.whois-dnssec svg {
+  width: 16px;
+  height: 16px;
+}
+
+.whois-dnssec.on svg {
+  color: var(--_success);
+}
+
+.whois-dnssec.off svg {
+  color: var(--_warning);
+}
+
+/* ---------------------------------------------------------------- contacts and objects */
+
+.whois-contacts,
+.whois-objects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--_space-3);
+}
+
+.whois-contact,
+.whois-object-card {
+  display: grid;
+  align-content: start;
+  gap: var(--_space-2);
+  min-width: 0;
+  padding: var(--_space-3);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm);
+  background: var(--_surface-raised);
+}
+
+.whois-contact.is-redacted {
+  border-style: dashed;
+}
+
+.whois-contact h4,
+.whois-object-card h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_space-2);
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.whois-contact h4 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--_fg-muted);
+}
+
+.whois-contact dl {
+  display: grid;
+  gap: var(--_space-2);
+  margin: 0;
+}
+
+.whois-address {
+  display: grid;
+}
+
+/* ---------------------------------------------------------------- tables */
+
+.whois-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm);
+}
+
+.whois-object-card .whois-scroll {
+  border: 0;
+}
+
+.whois-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.whois-table th,
+.whois-table td {
+  padding: 4px var(--_space-3);
+  border-bottom: 1px solid var(--_border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.whois-object-card .whois-table th,
+.whois-object-card .whois-table td {
+  padding-inline: 0 var(--_space-3);
+}
+
+.whois-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.whois-table thead th {
+  background: var(--_surface-sunken);
+  font-weight: 600;
+}
+
+.whois-table tbody th {
+  color: var(--_fg-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.whois-table td {
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- notices */
+
+.whois-notices summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-2);
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.whois-notices summary:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+.whois-count {
+  padding: 0 6px;
+  border-radius: var(--_radius-full);
+  background: var(--_surface-sunken);
+  letter-spacing: 0;
+}
+
+.whois-notices ol {
+  display: grid;
+  gap: var(--_space-1);
+  margin: var(--_space-2) 0 0;
+  padding-inline-start: 4ch;
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+}
+
+.whois-notices li::marker {
+  font-family: var(--_font-mono);
+}
+
+/* ---------------------------------------------------------------- terminal */
+
+.whois-terminal {
+  margin: calc(-1 * var(--_space-4));
+  padding: var(--_space-3) var(--_space-4);
+  overflow: auto;
+  background: var(--_code-bg);
+  color: var(--_code-fg);
+  font-family: var(--_font-mono);
+  font-size: var(--_font-size);
+  line-height: var(--_line-height);
+  tab-size: var(--_tab-size, 8);
+}
+
+.whois-row {
+  display: block;
+  min-height: 1lh;
+  white-space: pre;
+}
+
+.whois-ln {
+  display: inline-block;
+  min-width: 4ch;
+  margin-inline-end: var(--_space-3);
+  color: var(--_code-gutter);
+  text-align: end;
+  user-select: none;
+}
+
+.whois-k {
+  color: var(--_syntax-attr);
+}
+
+.whois-c,
+.whois-t {
+  color: var(--_syntax-comment);
+}
+
+.whois-s {
+  color: var(--_syntax-keyword);
+  font-weight: 600;
+}
+
+.whois-v.whois-redacted {
+  display: inline;
+  color: var(--_syntax-comment);
+}
+
+.whois-edit > .editor-body {
+  max-height: min(35vh, 280px);
+  border-bottom: 1px solid var(--_border);
+}
+
+@media (max-width: 560px) {
+  .whois-finding,
+  .whois-status {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -268,6 +268,31 @@ const SCRIPTS = {
     target.replaceChildren(button);
   },
 
+  toastDemo(target) {
+    let toasts = document.querySelector('vt-toast:not([inline])');
+    if (!toasts) {
+      toasts = document.createElement('vt-toast');
+      document.body.append(toasts);
+    }
+    const samples = {
+      info: { heading: 'Export started', message: 'You will get an e-mail when it is ready.' },
+      success: { heading: 'Invoice sent', message: 'To ada@example.org', action: 'Undo' },
+      warning: { message: 'You are offline. Changes are saved on this device.' },
+      error: { heading: 'Upload failed', message: 'report.pdf is over 10 MB.', action: 'Retry' },
+    };
+    const row = document.createElement('div');
+    row.className = 'demo-row';
+    for (const [type, options] of Object.entries(samples)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-secondary';
+      button.textContent = `Show ${type}`;
+      button.addEventListener('click', () => toasts.show({ type, ...options }));
+      row.append(button);
+    }
+    target.replaceChildren(row);
+  },
+
   loadingOverlayToggle(target) {
     const overlay = document.createElement('vt-loading-overlay');
     overlay.setAttribute('active', 'false');

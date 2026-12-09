@@ -1,6 +1,7 @@
 // @ts-nocheck
 // Migrated Flowtime engine. The public contract is typed in flowtime.d.ts;
 // behavior is covered by tests/flowtime and the vt-flowtime integration tests.
+import { english } from '../strings.js';
 const BUILTIN_VIEWS = new Set(['timeline', 'combined', 'feed']);
 
 export function normalizeViews(views) {
@@ -41,7 +42,8 @@ function instance(value) {
 
 /** Keeps host renderers stable across filter/selection/size updates and owns teardown. */
 export class CustomViewHost {
-  constructor(getContext, onError) {
+  constructor(getContext, onError, s = english) {
+    this.s = s;
     this.getContext = getContext;
     this.onError = onError;
   }
@@ -159,8 +161,8 @@ export class CustomViewHost {
     this.dispose(session, session.instance);
     session.instance = null;
     session.container.setAttribute('aria-busy', 'false');
-    const message = el('p', '', `Unable to open ${session.definition.label}. Please try again.`);
-    const retry = el('button', 'ft-view-retry', 'Retry');
+    const message = el('p', '', this.s('flowtimeViewFailed', { view: session.definition.label }));
+    const retry = el('button', 'ft-view-retry', this.s('flowtimeRetry'));
     retry.type = 'button';
     retry.addEventListener('click', () => {
       if (this.session !== session) return;

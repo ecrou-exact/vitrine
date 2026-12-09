@@ -122,6 +122,8 @@ const SAMPLES = {
   email:
     'Authentication-Results: mx.example.org; spf=softfail smtp.mailfrom=bulk-sender.xyz; dkim=none; dmarc=fail\nReceived: from unknown ([203.0.113.66]) by mx.example.org with SMTP; Tue, 17 Nov 2026 10:00:02 +0100\nFrom: "service@paypal.com" <security@paypa1-support.xyz>\nReply-To: help@other-domain.example\nTo: alice@example.org\nSubject: Action required on your account\nDate: Tue, 17 Nov 2026 09:59:58 +0100\nContent-Type: text/html; charset=utf-8\n\n<p>Please confirm your account:</p>\n<a href="https://paypa1-support.xyz/login">https://www.paypal.com/signin</a>\n',
   dns: 'example.com.\t300\tIN\tTXT\t"v=spf1 ip4:192.0.2.0/24 include:_spf.google.com ~all"\n_dmarc.example.com.\t300\tIN\tTXT\t"v=DMARC1; p=none"\nexample.com.\t86400\tIN\tCAA\t0 issue "letsencrypt.org"\nexample.com.\t3600\tIN\tMX\t10 mail.example.com.\n',
+  whois:
+    'Domain Name: VITRINE-DEMO.COM\nRegistrar: Example Registrar, LLC\nRegistrar IANA ID: 9999\nCreation Date: 2019-06-11T16:40:05Z\nRegistry Expiry Date: 2027-06-11T16:40:05Z\nDomain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\nName Server: NS1.EXAMPLE-DNS.NET\nName Server: NS2.EXAMPLE-DNS.NET\nDNSSEC: signedDelegation\nRegistrant Organization: Vitrine Demo SARL\nRegistrant Country: LU\nRegistrant Email: REDACTED FOR PRIVACY\nTech Name: Ops Team\nTech Country: DE\nRegistrar Abuse Contact Email: abuse@example-registrar.net\n>>> Last update of whois database: 2026-11-30T08:00:00Z <<<\n',
   nmap: 'Nmap scan report for shop.example.com (203.0.113.10)\nHost is up (0.012s latency).\nPORT     STATE    SERVICE VERSION\n22/tcp   open     ssh     OpenSSH 8.9p1\n| ssh-hostkey:\n|_  256 aa:bb (ED25519)\n443/tcp  open     ssl/http nginx 1.18.0\n3306/tcp open     mysql   MySQL 8.0.35\n6379/tcp filtered redis\n',
   url: 'https://www.paypal.com@evil.example/login?next=https://evil.example/x&utm_source=mail\nhttps://xn--80ak6aa92e.com/\n',
   hash: 'Hello, Vitrine',
@@ -193,9 +195,16 @@ const SAMPLES = {
   a11y: '{\n  "testEngine": {\n    "name": "axe-core",\n    "version": "4.10.2"\n  },\n  "timestamp": "2026-11-17T10:00:00.000Z",\n  "url": "https://shop.example/checkout",\n  "violations": [\n    {\n      "id": "color-contrast",\n      "impact": "serious",\n      "tags": [\n        "cat.color",\n        "wcag2aa",\n        "wcag143",\n        "TTv5",\n        "EN-301-549"\n      ],\n      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",\n      "help": "Elements must meet minimum color contrast ratio thresholds",\n      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",\n      "nodes": [\n        {\n          "impact": "serious",\n          "html": "<a class=\\"muted\\" href=\\"/terms\\">Terms</a>",\n          "target": [\n            "footer > a.muted"\n          ],\n          "failureSummary": "Fix any of the following:\\n  Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"\n        },\n        {\n          "impact": "serious",\n          "html": "<span class=\\"hint\\">Optional</span>",\n          "target": [\n            "#email-hint"\n          ],\n          "failureSummary": "Fix any of the following:\\n  Element has insufficient color contrast of 3.1"\n        }\n      ]\n    },\n    {\n      "id": "label",\n      "impact": "critical",\n      "tags": [\n        "cat.forms",\n        "wcag2a",\n        "wcag412",\n        "wcag131"\n      ],\n      "description": "Ensure every form element has a label",\n      "help": "Form elements must have labels",\n      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=axeAPI",\n      "nodes": [\n        {\n          "impact": "critical",\n          "html": "<input type=\\"text\\" name=\\"zip\\">",\n          "target": [\n            [\n              "#payment-frame",\n              "input[name=\\"zip\\"]"\n            ]\n          ],\n          "failureSummary": "Fix any of the following:\\n  Form element does not have an implicit (wrapped) <label>\\n  Form element does not have an explicit <label>\\n  Element has no title attribute"\n        }\n      ]\n    },\n    {\n      "id": "region",\n      "impact": "moderate",\n      "tags": [\n        "cat.keyboard",\n        "best-practice"\n      ],\n      "description": "Ensure all page content is contained by landmarks",\n      "help": "All page content should be contained by landmarks",\n      "helpUrl": "javascript:alert(1)",\n      "nodes": [\n        {\n          "impact": "moderate",\n          "html": "<div class=\\"promo\\">Free shipping</div>",\n          "target": [\n            ".promo"\n          ],\n          "failureSummary": "Fix all of the following:\\n  Some page content is not contained by landmarks"\n        }\n      ]\n    }\n  ],\n  "incomplete": [\n    {\n      "id": "color-contrast",\n      "impact": "serious",\n      "tags": [\n        "wcag2aa",\n        "wcag143"\n      ],\n      "help": "Elements must meet minimum color contrast ratio thresholds",\n      "nodes": [\n        {\n          "html": "<h1 class=\\"over-image\\">Sale</h1>",\n          "target": [\n            "h1.over-image"\n          ],\n          "failureSummary": "Fix any of the following:\\n  Element\'s background color could not be determined due to a background image"\n        }\n      ]\n    }\n  ],\n  "passes": [\n    {\n      "id": "document-title"\n    },\n    {\n      "id": "html-has-lang"\n    },\n    {\n      "id": "image-alt"\n    }\n  ],\n  "inapplicable": [\n    {\n      "id": "video-caption"\n    }\n  ]\n}',
   'loading-steps':
     'done Build image (42s)\ndone Run tests — 214 passed (1m 3s)\nrunning Push to registry — layer 3 of 7\npending Migrate database\npending Roll out\n',
+  alert: 'Your card ends in March. Update it to keep your plan.',
+  banner: 'Scheduled maintenance on Sunday from 02:00 to 04:00 UTC.',
+  'empty-state': 'Invoices you create or import appear here.',
   'loading-message': 'Connecting to the server…\nCollecting your invoices…\nGenerating the PDF…\n',
   cookies:
     'Set-Cookie: __Host-sid=4f2a9c1e7b; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: cart=3; Path=/; Max-Age=86400\nSet-Cookie: _ga=GA1.2.1234567.1700000000; Domain=example.com; Path=/; Max-Age=63072000\nSet-Cookie: track=1; SameSite=None\n',
+  domains:
+    'https://shop.example/ 203.0.113.10\nhttps://cdn.shop.example/app.js 203.0.113.20\nhttp://img.shop.example/pixel.gif 203.0.113.30\nhttps://www.googletagmanager.com/gtm.js 142.250.74.200\nhttps://collect.tracker.example/c 198.51.100.7\n',
+  screenshot:
+    '{\n  "image": "brand/social-preview.png",\n  "before": "brand/icon-512.png",\n  "url": "https://login.example.net/secure",\n  "title": "Sign in",\n  "date": "2026-11-28T10:00:00Z"\n}',
   redirects:
     '301 http://example.com/promo\n302 https://example.com/promo\n302 https://go.example.net/r?id=7&utm_source=mail&gclid=abc\n200 https://shop.example.com/offer?id=7&utm_source=mail\n',
 };
@@ -991,6 +1000,11 @@ const SCHEMA = {
     flags: ['explain', 'checks', 'filters'],
     fields: [],
   },
+  whois: {
+    tag: 'vt-whois',
+    flags: ['checks', 'notices', 'tabs'],
+    fields: [{ name: 'view', type: 'select', options: ['', 'details', 'terminal'] }],
+  },
   nmap: {
     tag: 'vt-nmap',
     flags: ['all', 'down', 'scripts', 'risky'],
@@ -1094,6 +1108,49 @@ const SCHEMA = {
       { name: 'speed', type: 'text', placeholder: 'slow normal fast or 800ms' },
       { name: 'delay', type: 'text', placeholder: '200ms' },
       { name: 'motion', type: 'select', options: ['', 'auto', 'full', 'reduce'] },
+    ],
+  },
+  alert: {
+    tag: 'vt-alert',
+    indicator: true,
+    content: true,
+    flags: ['dismissible', 'icon'],
+    fields: [
+      { name: 'type', type: 'select', options: ['', 'info', 'success', 'warning', 'error'] },
+      { name: 'heading', type: 'text', placeholder: 'Card expiring' },
+      { name: 'action', type: 'text', placeholder: 'Update' },
+      { name: 'action-href', type: 'text', placeholder: '/billing' },
+      { name: 'variant', type: 'select', options: ['', 'simple', 'full'] },
+      { name: 'live', type: 'select', options: ['', 'auto', 'polite', 'assertive', 'off'] },
+    ],
+  },
+  banner: {
+    tag: 'vt-banner',
+    indicator: true,
+    content: true,
+    flags: ['dismissible', 'icon'],
+    fields: [
+      { name: 'type', type: 'select', options: ['', 'info', 'success', 'warning', 'error'] },
+      { name: 'heading', type: 'text', placeholder: 'Card expiring' },
+      { name: 'action', type: 'text', placeholder: 'Update' },
+      { name: 'action-href', type: 'text', placeholder: '/billing' },
+      { name: 'variant', type: 'select', options: ['', 'simple', 'full'] },
+      { name: 'position', type: 'select', options: ['', 'static', 'sticky'] },
+      { name: 'live', type: 'select', options: ['', 'auto', 'polite', 'assertive', 'off'] },
+    ],
+  },
+  'empty-state': {
+    tag: 'vt-empty-state',
+    indicator: true,
+    content: true,
+    flags: [],
+    fields: [
+      { name: 'heading', type: 'text', placeholder: 'No invoices yet' },
+      { name: 'icon', type: 'text', placeholder: 'inbox search folder none' },
+      { name: 'action', type: 'text', placeholder: 'Create an invoice' },
+      { name: 'secondary-action', type: 'text', placeholder: 'Import' },
+      { name: 'variant', type: 'select', options: ['', 'simple', 'full'] },
+      { name: 'size', type: 'select', options: ['', 'compact', 'normal', 'large'] },
     ],
   },
   'loading-message': {
@@ -1320,6 +1377,23 @@ const SCHEMA = {
     fields: [
       { name: 'url', type: 'text', placeholder: 'https://shop.example.com/' },
       { name: 'site', type: 'text', placeholder: 'example.com' },
+    ],
+  },
+  domains: {
+    tag: 'vt-domains',
+    flags: ['defang', 'filters'],
+    fields: [
+      { name: 'site', type: 'text', placeholder: 'shop.example' },
+      { name: 'party', type: 'select', options: ['', 'all', 'first', 'third'] },
+    ],
+  },
+  screenshot: {
+    tag: 'vt-screenshot',
+    flags: ['blur'],
+    fields: [
+      { name: 'compare', type: 'select', options: ['', 'slider', 'side'] },
+      { name: 'zoom', type: 'text', placeholder: 'fit 1 2' },
+      { name: 'images', type: 'select', options: ['', 'allow', 'same-origin'] },
     ],
   },
   redirects: {
@@ -1587,6 +1661,7 @@ function switchType(type) {
     headers: 'shop.example.com',
     email: 'suspicious.eml',
     dns: 'dig example.com',
+    whois: 'whois vitrine-demo.com',
     nmap: 'nmap -sV',
     url: 'Suspicious links',
     hash: 'Checksum',
@@ -1603,6 +1678,8 @@ function switchType(type) {
     cookies: 'shop.example.com',
     'loading-steps': '',
     redirects: 'Redirects',
+    screenshot: 'Capture',
+    domains: 'shop.example',
   }[type];
   buildControls();
   render();

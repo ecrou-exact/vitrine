@@ -1,0 +1,190 @@
+/*
+ * <vt-screenshot>: a toolbar, a scrollable stage (zoom and pan), an optional comparison and a
+ * veil over a blurred capture.
+ */
+.screenshot-body {
+  display: grid;
+  gap: var(--_space-2);
+}
+
+.screenshot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_space-1);
+}
+
+.zoom-value {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.screenshot-toolbar .text-btn[aria-pressed='true'] {
+  border-color: var(--_accent);
+  color: var(--_accent-fg);
+}
+
+.compare-modes {
+  display: inline-flex;
+  gap: var(--_space-1);
+  margin-left: auto;
+}
+
+.screenshot-view {
+  position: relative;
+  display: grid;
+  gap: var(--_space-2);
+}
+
+.screenshot-stage {
+  max-height: var(--_max-height, 70vh);
+  overflow: auto;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm);
+  background: repeating-conic-gradient(var(--_surface-sunken) 0 25%, var(--_surface) 0 50%) 0 0 /
+    16px 16px;
+}
+
+.screenshot-stage:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+}
+
+.canvas[data-zoom='fixed'] {
+  width: var(--_width, 100%);
+}
+
+.canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.canvas img.failed {
+  min-height: 80px;
+  padding: var(--_space-4);
+  color: var(--_fg-muted);
+}
+
+.canvas.slider .overlay {
+  position: absolute;
+  inset: 0 auto auto 0;
+  clip-path: inset(0 calc(100% - var(--_position, 50%)) 0 0);
+}
+
+.canvas.slider::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--_position, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--_accent);
+  pointer-events: none;
+}
+
+.canvas.side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--_space-2);
+}
+
+.canvas.side[data-zoom='fixed'] {
+  width: calc(var(--_width, 50%) * 2 + var(--_space-2));
+}
+
+.canvas.side figure {
+  display: grid;
+  gap: var(--_space-1);
+  margin: 0;
+}
+
+.canvas.side figcaption {
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+}
+
+.compare-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--_space-2);
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+}
+
+.compare-range {
+  flex: 1;
+  min-height: 24px;
+  accent-color: var(--_accent);
+}
+
+.screenshot-stage.blurred .canvas {
+  filter: blur(18px);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--_space-2);
+  padding: var(--_space-4);
+  text-align: center;
+  pointer-events: none;
+}
+
+.veil p {
+  max-width: 40ch;
+  margin: 0;
+  padding: var(--_space-2) var(--_space-3);
+  border-radius: var(--_radius-sm);
+  background: var(--_surface);
+  color: var(--_fg);
+}
+
+.veil .reveal {
+  min-height: 32px;
+  padding: 0 var(--_space-3);
+  border: 0;
+  border-radius: var(--_radius-sm);
+  background: var(--_accent);
+  color: var(--_on-accent, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.veil .reveal:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+.screenshot-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--_space-1) var(--_space-3);
+  color: var(--_fg-muted);
+  font-size: var(--_font-size-small);
+}
+
+.shot-title {
+  color: var(--_fg);
+}
+
+.shot-url {
+  overflow-wrap: anywhere;
+  font-family: var(--_font-mono);
+}
+
+.shot-size:empty {
+  display: none;
+}

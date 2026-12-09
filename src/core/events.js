@@ -59,6 +59,8 @@ export const EVENTS = Object.freeze({
   CELL_EDIT: 'vt-cell-edit',
   /** Table: columns shown, moved, resized or pinned. Detail: `{ columns }`. */
   COLUMN_CHANGE: 'vt-column-change',
+  /** Table: the "more columns" indicator was clicked (cancelable: the default fits the columns to the box). Detail: `{ missing, width }` in pixels. */
+  TABLE_FIT: 'vt-table-fit',
   /** Table: Enter or double-click on a row. Detail: `{ key, row }`. */
   ROW_ACTIVATE: 'vt-row-activate',
   /** Status: the overall state changed. Detail: `{ status, previous }`. */
@@ -117,6 +119,10 @@ export const EVENTS = Object.freeze({
   COMPLETE: 'vt-complete',
   /** Loading overlay or task list: the reader asked to cancel. Detail: `{}`. */
   CANCEL: 'vt-cancel',
+  /** Empty state, alert, banner or toast: its action was chosen. Detail: `{ action, id }`. */
+  ACTION: 'vt-action',
+  /** Alert, banner or toast: closed (cancelable for alerts and banners). Detail: `{ id, reason }`. */
+  DISMISS: 'vt-dismiss',
   /** Content could not be loaded or displayed. Detail: `{ message, cause }`. */
   ERROR: 'vt-error',
 });

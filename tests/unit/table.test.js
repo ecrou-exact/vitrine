@@ -12,7 +12,7 @@ import {
   sortIndexes,
   sortKeys,
 } from '../../src/components/table/model.js';
-import { VtTable } from '../../src/components/table/vt-table.js';
+import { VtTable, parseFilterAttr, parseSortAttr } from '../../src/components/table/vt-table.js';
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -250,6 +250,66 @@ describe('<vt-table>', () => {
     expect(other.visibleColumns()[1].width).toBe(300);
     el.remove();
     other.remove();
+  });
+
+  it('parses the sort and filter attributes', () => {
+    expect(parseSortAttr('captures:desc, name ,-age,x:asc,bad:sideways')).toEqual([
+      { key: 'captures', direction: 'descending' },
+      { key: 'name', direction: 'ascending' },
+      { key: 'age', direction: 'descending' },
+      { key: 'x', direction: 'ascending' },
+    ]);
+    expect(parseSortAttr(null)).toEqual([]);
+    expect([...parseFilterAttr('team:=blue; score:>90;nope; :x; empty:')]).toEqual([
+      ['team', '=blue'],
+      ['score', '>90'],
+    ]);
+  });
+
+  it('takes its initial state from sort, hidden-columns and filter', () => {
+    const el = mount({
+      'row-key': 'id',
+      'page-size': '500',
+      sort: 'score:desc,unknown',
+      'hidden-columns': 'team, unknown',
+      filter: 'team:=blue; unknown:x',
+    });
+    el.data = people();
+    el.render();
+    expect(el.state.sort).toEqual([{ key: 'score', direction: 'descending' }]);
+    expect(el.getRows()[0].score).toBe(99);
+    expect(el.visibleColumns().map((c) => c.key)).not.toContain('team');
+    expect(el.getRows()).toHaveLength(40);
+    el.setAttribute('sort', '-id');
+    expect(el.getRows()[0].id).toBe(Math.max(...el.getRows().map((r) => Number(r.id))));
+    el.remove();
+  });
+
+  it('lets clicks, state and persist win over the attributes', () => {
+    localStorage.setItem(
+      'vitrine-table:attr-test',
+      JSON.stringify({ sort: [{ key: 'name', direction: 'ascending' }] }),
+    );
+    const saved = mount({ sort: 'score:desc', persist: 'attr-test' });
+    saved.data = people();
+    saved.render();
+    expect(saved.state.sort).toEqual([{ key: 'name', direction: 'ascending' }]);
+    saved.remove();
+    localStorage.removeItem('vitrine-table:attr-test');
+
+    const el = mount({ sort: 'score:desc', 'hidden-columns': 'team' });
+    el.data = people();
+    el.render();
+    el.cycleSort('id', false);
+    expect(el.state.sort).toEqual([{ key: 'id', direction: 'ascending' }]);
+    el.setHidden('team', false);
+    expect(el.visibleColumns().map((c) => c.key)).toContain('team');
+    el.state = { sort: [] };
+    expect(el.state.sort).toEqual([]);
+    // Changing the attribute takes over again.
+    el.setAttribute('sort', 'name');
+    expect(el.state.sort).toEqual([{ key: 'name', direction: 'ascending' }]);
+    el.remove();
   });
 
   it('edits a cell and lets listeners cancel it', () => {

@@ -1,0 +1,32 @@
+% This is the RIPE Database query service.
+% The objects are in RPSL format.
+
+% Information related to '192.0.2.0 - 192.0.2.255'
+
+% Abuse contact for '192.0.2.0 - 192.0.2.255' is 'abuse@demo-hosting.example'
+
+inetnum:        192.0.2.0 - 192.0.2.255
+netname:        DEMO-HOSTING-NET
+descr:          Demo Hosting customer range
+country:        NL
+admin-c:        DH123-RIPE
+tech-c:         DH123-RIPE
+status:         ASSIGNED PA
+mnt-by:         DEMO-MNT
+created:        2020-01-15T10:00:00Z
+last-modified:  2025-08-01T12:30:00Z
+source:         RIPE
+
+role:           Demo Hosting NOC
+address:        Keizersgracht 1
+address:        Amsterdam
+abuse-mailbox:  abuse@demo-hosting.example
+nic-hdl:        DH123-RIPE
+mnt-by:         DEMO-MNT
+source:         RIPE
+
+route:          192.0.2.0/24
+descr:          Demo Hosting
+origin:         AS64500
+mnt-by:         DEMO-MNT
+source:         RIPE

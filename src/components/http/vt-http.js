@@ -7,6 +7,7 @@ import { VtBase } from '../../core/base-element.js';
 import { buildCodeView, revealMatch } from '../../core/code-view.js';
 import { getConfig } from '../../core/config.js';
 import { h, uid } from '../../core/dom.js';
+import { isLanguageLoaded, loadLanguage } from '../../core/highlighter.js';
 import { CodeEditor } from '../../core/editor.js';
 import { EVENTS, emit } from '../../core/events.js';
 import { formatNumber } from '../../core/i18n.js';
@@ -613,8 +614,18 @@ export class VtHttp extends VtBase {
       h(
         'tbody',
         {},
-        ...rows.map(([name, value]) =>
-          h('tr', {}, h('th', { attrs: { scope: 'row' }, text: name }), h('td', { text: value })),
+        ...rows.map(([name, value], index) =>
+          h(
+            'tr',
+            {},
+            h('th', { attrs: { scope: 'row' }, text: name }),
+            h(
+              'td',
+              {},
+              value,
+              this.rowCopy(() => value, `row-copy-${label}-${index}`),
+            ),
+          ),
         ),
       ),
     );
@@ -665,7 +676,47 @@ export class VtHttp extends VtBase {
       row?.classList.add('expired');
       row?.lastElementChild?.append(h('span', { class: 'badge', text: ` ${t('httpTlsExpired')}` }));
     }
-    return table;
+    if (!tls?.pem) return table;
+    return h('div', { class: 'connection-wrap' }, table, this.certificateSection(tls.pem));
+  }
+
+  /**
+   * A button that opens the full certificate below the Connection table: in `<vt-cert>` when
+   * the page has it, otherwise as PEM text.
+   *
+   * @param {string} pem
+   * @returns {HTMLElement}
+   */
+  certificateSection(pem) {
+    const t = this.t;
+    const id = uid('cert');
+    const panel = h('div', { class: 'certificate', part: 'certificate', attrs: { id, hidden: true } }); // prettier-ignore
+    const button = h('button', {
+      class: 'text-btn',
+      text: t('httpShowCertificate'),
+      attrs: { type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'data-focus-key': 'certificate' }, // prettier-ignore
+      on: {
+        click: () => {
+          const open = panel.hidden;
+          if (open && !panel.firstChild) {
+            if (customElements.get('vt-cert')) {
+              const cert = document.createElement('vt-cert');
+              cert.setAttribute('variant', 'full');
+              for (const name of ['theme', 'lang-ui']) {
+                const value = this.getAttribute(name);
+                if (value) cert.setAttribute(name, value);
+              }
+              /** @type {any} */ (cert).content = pem;
+              panel.append(cert);
+            } else panel.append(h('pre', { class: 'pem', text: pem }));
+          }
+          panel.hidden = !open;
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? t('httpHideCertificate') : t('httpShowCertificate');
+        },
+      },
+    });
+    return h('div', { class: 'certificate-section' }, button, panel);
   }
 
   /**
@@ -736,15 +787,37 @@ export class VtHttp extends VtBase {
     else if (/javascript|ecmascript/.test(type)) language = 'javascript';
     else if (/yaml/.test(type)) language = 'yaml';
     else if (/\bcss\b/.test(type)) language = 'css';
+    // A language not loaded yet: plain text now, the colours once it is loaded
+    let shown = language;
+    if (language !== 'plaintext' && !isLanguageLoaded(language)) {
+      loadLanguage(language).then((ok) => ok && this.requestRender());
+      shown = 'plaintext';
+    }
     const view = buildCodeView(text, {
-      language,
+      language: shown,
       lineNumbers: false,
       startLine: 1,
       highlightRanges: [],
       diff: false,
       highlightLimit: getConfig().highlightLimit,
     });
-    return h('div', { class: 'message-body', part: 'message-body' }, view.element);
+    const extension =
+      {
+        json: 'json',
+        xml: /html/.test(type) ? 'html' : 'xml',
+        javascript: 'js',
+        yaml: 'yaml',
+        css: 'css',
+      }[language] ?? 'txt';
+    const actions = h(
+      'div',
+      { class: 'body-actions', part: 'body-actions' },
+      this.feature('download')
+        ? this.downloadButton(() => text, this.downloadName(`body.${extension}`), 'text/plain')
+        : null,
+      this.feature('copy') ? this.copyButton(() => text, this.t('copy'), 'copy-body') : null,
+    );
+    return h('div', { class: 'message-body', part: 'message-body' }, actions, view.element);
   }
 
   /**

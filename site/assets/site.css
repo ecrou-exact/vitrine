@@ -687,6 +687,11 @@ kbd {
   align-self: start;
 }
 
+/* A workspace needs the whole row to show its timeline. */
+.component-wide {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 960px) {
   .components {
     grid-template-columns: minmax(0, 1fr);
@@ -2181,6 +2186,10 @@ kbd {
   mask-image: linear-gradient(#000 82%, transparent);
 }
 
+.components .component-wide .preview {
+  max-height: 560px;
+}
+
 .install-tabs {
   display: grid;
   gap: var(--space-4);
@@ -2814,4 +2823,10 @@ h3 {
   .backdrop {
     display: none;
   }
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

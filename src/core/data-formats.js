@@ -556,3 +556,159 @@ export function hashFromData(value) {
     attributes: { expected: 'expected', hash: 'expected', sha256: 'expected', sha512: 'expected', algorithms: 'algorithms' }, // prettier-ignore
   });
 }
+
+// ---------------------------------------------------------------- WHOIS and RDAP
+
+/** RDAP event actions as WHOIS keys. */
+const RDAP_EVENTS = /** @type {Record<string, string>} */ ({
+  registration: 'Creation Date',
+  expiration: 'Registry Expiry Date',
+  'last changed': 'Updated Date',
+  'last update of rdap database': 'Last update of RDAP database',
+  transfer: 'Transfer Date',
+  reregistration: 'Re-registration Date',
+  reinstantiation: 'Reinstantiation Date',
+  deletion: 'Deletion Date',
+});
+
+/** vCard properties (RFC 7095) as the end of WHOIS contact keys. */
+const VCARD = /** @type {Record<string, string>} */ ({
+  fn: 'Name', org: 'Organization', email: 'Email', tel: 'Phone', kind: 'Kind', title: 'Title',
+  role: 'Role', url: 'URL', lang: 'Language', note: 'Note', version: '',
+}); // prettier-ignore
+
+/**
+ * RDAP JSON (RFC 9083: a domain, an IP network, an autonomous system or an entity) as WHOIS
+ * lines, so both views of `<vt-whois>` read it; or a WHOIS answer given as a string or as
+ * `{ whois }`, `{ raw }`, `{ text }`. Every RDAP member is written out: the ones without a
+ * WHOIS key keep their JSON name.
+ *
+ * @param {unknown} value
+ * @returns {DataResult}
+ */
+export function whoisFromData(value) {
+  if (typeof value === 'string') return { content: value };
+  if (!isObject(value)) return { content: '' };
+  for (const key of ['whois', 'raw', 'text', 'content']) if (typeof value[key] === 'string') return { content: /** @type {string} */ (value[key]) }; // prettier-ignore
+  /** @type {string[]} */
+  const lines = [];
+  /** @type {string[]} */
+  const notices = [];
+  /** @param {string} key @param {unknown} v */
+  const put = (key, v) => {
+    const text = plain(v)
+      .replace(/[\r\n]+/g, ' ')
+      .trim();
+    if (text) lines.push(`${key}: ${text}`);
+  };
+  /** @param {unknown} list @param {string} prefix */
+  const remarks = (list, prefix) => {
+    for (const item of listIn(list, []) ?? []) {
+      if (!isObject(item)) continue;
+      const title = plain(item.title);
+      const description = listIn(item.description, []) ?? [];
+      notices.push(`% ${prefix}${title ? `${title}: ` : ''}${description.map(plain).join(' ')}`.trim()); // prettier-ignore
+      for (const link of listIn(item.links, []) ?? []) if (isObject(link) && link.href) notices.push(`% ${plain(link.href)}`); // prettier-ignore
+    }
+  };
+  /**
+   * @param {Record<string, unknown>} entity
+   * @param {string} [role]
+   */
+  const writeEntity = (entity, role) => {
+    const roles = (listIn(entity.roles, []) ?? []).map(plain);
+    const names = role ? [role] : roles.length ? roles : ['entity'];
+    for (const r of names) {
+      const prefix = r === 'registrar' ? 'Registrar' : r === 'abuse' ? 'Abuse' : r === 'administrative' ? 'Admin' : r === 'technical' ? 'Tech' : r[0].toUpperCase() + r.slice(1); // prettier-ignore
+      if (r === 'registrar') {
+        const vcard = isObject(entity) && Array.isArray(entity.vcardArray) ? entity.vcardArray[1] : null; // prettier-ignore
+        const fn = Array.isArray(vcard) ? vcard.find((p) => Array.isArray(p) && p[0] === 'fn')?.[3] : ''; // prettier-ignore
+        put('Registrar', fn || entity.handle);
+        for (const id of listIn(entity.publicIds, []) ?? []) if (isObject(id)) put(`Registrar ${plain(id.type)}`.replace(/IANA Registrar ID$/i, 'IANA ID'), id.identifier); // prettier-ignore
+      } else put(`${prefix} Handle`, entity.handle);
+      const vcard = Array.isArray(entity.vcardArray) ? entity.vcardArray[1] : null;
+      if (Array.isArray(vcard)) {
+        for (const prop of vcard) {
+          if (!Array.isArray(prop)) continue;
+          const [name, params, , ...values] = prop;
+          if (r === 'registrar' && name === 'fn') continue;
+          if (name === 'adr') {
+            const adr = Array.isArray(values[0]) ? values[0] : values;
+            const label = isObject(params) && params.label ? plain(params.label) : '';
+            if (label) for (const l of label.split(/\n/)) put(`${prefix} Street`, l);
+            else {
+              const [pobox, ext, street, city, region, postal, country] = adr;
+              for (const s of [pobox, ext, ...(Array.isArray(street) ? street : [street])]) put(`${prefix} Street`, s); // prettier-ignore
+              put(`${prefix} City`, city);
+              put(`${prefix} State/Province`, region);
+              put(`${prefix} Postal Code`, postal);
+              put(`${prefix} Country`, (isObject(params) && params.cc) || country);
+            }
+            continue;
+          }
+          const key = name in VCARD ? VCARD[name] : name;
+          if (!key) continue;
+          const type = isObject(params) && params.type ? plain(params.type) : '';
+          put(`${prefix} ${key === 'Phone' && /fax/.test(type) ? 'Fax' : key}`, values.map((v) => plain(v).replace(/^tel:/, '')).join(' ')); // prettier-ignore
+        }
+      }
+      for (const e of listIn(entity.events, []) ?? []) if (isObject(e)) put(`${prefix} ${plain(e.eventAction)}`, e.eventDate); // prettier-ignore
+      remarks(entity.remarks, `${prefix}: `);
+    }
+    for (const inner of listIn(entity.entities, []) ?? []) if (isObject(inner)) writeEntity(inner); // prettier-ignore
+  };
+
+  const cls = plain(value.objectClassName);
+  if (cls === 'domain' || value.ldhName) {
+    put('Domain Name', value.ldhName ?? value.unicodeName);
+    if (value.unicodeName && value.unicodeName !== value.ldhName) put('Domain Name (Unicode)', value.unicodeName); // prettier-ignore
+  } else if (cls === 'ip network' || value.startAddress) {
+    put('inetnum', value.startAddress && value.endAddress ? `${plain(value.startAddress)} - ${plain(value.endAddress)}` : value.handle); // prettier-ignore
+    put('netname', value.name);
+    put('status', value.type);
+    put('country', value.country);
+    put('parent', value.parentHandle);
+    for (const c of listIn(value.cidr0_cidrs, []) ?? []) if (isObject(c)) put('cidr', `${plain(c.v4prefix ?? c.v6prefix)}/${plain(c.length)}`); // prettier-ignore
+  } else if (cls === 'autnum' || value.startAutnum) {
+    put('aut-num', `AS${plain(value.startAutnum)}${value.endAutnum && value.endAutnum !== value.startAutnum ? ` - AS${plain(value.endAutnum)}` : ''}`); // prettier-ignore
+    put('as-name', value.name);
+    put('country', value.country);
+  } else if (cls === 'entity') {
+    writeEntity(value);
+  }
+  if (cls !== 'entity')
+    put(cls === 'domain' || value.ldhName ? 'Registry Domain ID' : 'handle', value.handle);
+  for (const s of listIn(value.status, []) ?? []) put(cls === 'domain' || value.ldhName ? 'Domain Status' : 'rdap-status', s); // prettier-ignore
+  for (const e of listIn(value.events, []) ?? []) {
+    if (!isObject(e)) continue;
+    const action = plain(e.eventAction).toLowerCase();
+    put(RDAP_EVENTS[action] ?? `Event ${action}`, e.eventDate);
+  }
+  for (const ns of listIn(value.nameservers, []) ?? []) {
+    if (!isObject(ns)) continue;
+    const ips = isObject(ns.ipAddresses) ? [...(listIn(ns.ipAddresses.v4, []) ?? []), ...(listIn(ns.ipAddresses.v6, []) ?? [])].map(plain) : []; // prettier-ignore
+    put('Name Server', [plain(ns.ldhName), ...ips].join(' '));
+  }
+  if (isObject(value.secureDNS)) {
+    const sd = value.secureDNS;
+    put(
+      'DNSSEC',
+      sd.delegationSigned === true
+        ? 'signedDelegation'
+        : sd.delegationSigned === false
+          ? 'unsigned'
+          : '',
+    );
+    for (const ds of listIn(sd.dsData, []) ?? []) if (isObject(ds)) put('DS Record', [ds.keyTag, ds.algorithm, ds.digestType, ds.digest].map(plain).join(' ')); // prettier-ignore
+  }
+  put('Port 43 WHOIS Server', value.port43);
+  for (const link of listIn(value.links, []) ?? []) if (isObject(link) && link.rel === 'self') put('RDAP URL', link.href); // prettier-ignore
+  // Contacts after a blank line: an RPSL object (`inetnum`, `aut-num`) ends there, so they
+  // are read as contacts, not as fields of the object.
+  const entities = cls === 'entity' ? [] : (listIn(value.entities, []) ?? []).filter(isObject);
+  if (entities.length) lines.push('');
+  for (const entity of entities) writeEntity(/** @type {Record<string, unknown>} */ (entity));
+  remarks(value.remarks, '');
+  remarks(value.notices, '');
+  return { content: [...lines, ...(notices.length ? ['', ...notices] : [])].join('\n') };
+}

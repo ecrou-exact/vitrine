@@ -377,7 +377,7 @@
   font:
     calc(12px * var(--ft-text-scale))/1.2 ui-monospace,
     monospace;
-  color: var(--ft-group);
+  color: var(--ft-muted);
 }
 .ft-event strong {
   font-size: calc(14px * var(--ft-text-scale));

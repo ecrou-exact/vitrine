@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { STRICT, collectErrors, events, mount, recordEvents } from './helpers.js';
 
@@ -276,6 +277,27 @@ test.describe('<vt-http>', () => {
     await expect(table).toContainText('192.0.2.10');
     await expect(table).toContainText('static.example.org');
     await expect(table.locator('tr.expired')).toContainText('expired');
+  });
+
+  test('opens the certificate of the capture in vt-cert', async ({ page }) => {
+    const pem = readFileSync(new URL('../unit/fixtures/cert/leaf.pem', import.meta.url), 'utf8');
+    const entry = JSON.parse(harEntry({ content: { mimeType: 'text/css', size: 1, text: 'a' } }));
+    entry._securityDetails.certificate = pem;
+    await mount(page, 'vt-http', { variant: 'full' }, JSON.stringify(entry));
+    const el = page.locator('#el');
+    await el.getByRole('tab', { name: 'Connection' }).click();
+    const button = el.getByRole('button', { name: 'Show the certificate' });
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await expect(el.getByRole('button', { name: 'Hide the certificate' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    const cert = el.locator('vt-cert');
+    await expect(cert).toBeVisible();
+    await expect
+      .poll(() => cert.evaluate((node) => node.shadowRoot?.textContent ?? ''))
+      .toContain('shop.example.com');
   });
 
   test('shows images and icons, and sums up other binary bodies', async ({ page }) => {

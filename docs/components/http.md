@@ -97,6 +97,8 @@ At most 5,000 entries are listed.
 
 From a HAR entry, Vitrine also reads the server address (`serverIPAddress`), the HTTP version, the sizes (`bodySize`, `content.size`, `_transferSize`; `-1` means unknown) and the TLS details recorded by Chromium and Playwright (`_securityDetails`: `protocol`, `cipher`, `subjectName`, `sanList`, `issuer`, `validFrom`, `validTo` as Unix seconds or ISO dates). They appear in a **Connection** tab of the response, and the TLS protocol next to the status. An expired certificate is marked. Nothing is verified: these are the values recorded in the file.
 
+When the capture also has the certificate as PEM (`pem`, `certificate`, `certificates` or `chain` next to the TLS details: a string or an array of strings, as Lookyloo can record it), the Connection tab has a **Show the certificate** button. It opens the full certificate, or the chain, below the table in [`<vt-cert>`](cert.md) when the page has it, otherwise as PEM text. Only `CERTIFICATE` blocks are kept.
+
 In plain JSON, the same details go in a `connection` object:
 
 ```json
@@ -177,7 +179,7 @@ Masking is a display feature for documentation, not a security boundary: the rea
 
 ## Copy and download
 
-The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL.
+The header copy button and the download button produce the exchange as raw HTTP, as displayed (masked or not). The Code tab has its own copy button for the current language, and the request line has one for the absolute URL. Each text body (request and response) has its own copy and download buttons, top right of the body (`copy` and `download` features): they give the body as shown, JSON indented, credentials masked or not; the file is named `body.<extension>` from its type (`html`, `xml`, `json`, `js`, `css`, `yaml`, `txt`). Each row of the headers, parameters, form fields and connection tables has a copy button right after it, shown when the pointer is over the row or the row has the focus (always shown on touch screens); it copies the value as shown (part `row-copy`, with the `copy` feature).
 
 ## Editing
 
@@ -234,6 +236,7 @@ In addition to the [shared parts](../common-attributes.md#shared-css-parts):
 | `headers`        | A table of headers, query parameters or form fields    |
 | `message-body`   | A formatted body                                       |
 | `body-image`     | An image body                                          |
+| `body-actions`   | The copy and download buttons of a body                |
 | `entries`        | The bar to pick an entry of a HAR file                 |
 | `connection`     | The Connection table                                   |
 | `snippet`        | The generated code                                     |

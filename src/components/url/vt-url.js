@@ -302,7 +302,7 @@ export class VtUrl extends VtBase {
         {},
         ...rows
           .filter(([, value]) => value)
-          .map(([key, value]) => h('tr', {}, h('th', { attrs: { scope: 'row' }, text: t(key) }), h('td', {}, h('code', { text: value })))), // prettier-ignore
+          .map(([key, value]) => h('tr', {}, h('th', { attrs: { scope: 'row' }, text: t(key) }), h('td', {}, h('code', { text: value }), this.rowCopy(() => value, `row-copy-part-${key}`)))), // prettier-ignore
       ),
     );
     if (!parts.query.length) return table;
@@ -320,12 +320,17 @@ export class VtUrl extends VtBase {
           h(
             'tbody',
             {},
-            ...parts.query.map((p) =>
+            ...parts.query.map((p, index) =>
               h(
                 'tr',
                 { class: p.tracking ? 'tracking' : '' },
                 h('th', { attrs: { scope: 'row' } }, h('code', { text: p.name }), p.tracking ? h('span', { class: 'url-tag', text: t('urlTracking') }) : null), // prettier-ignore
-                h('td', {}, h('code', { text: p.value })),
+                h(
+                  'td',
+                  {},
+                  h('code', { text: p.value }),
+                  this.rowCopy(() => p.value, `row-copy-param-${index}`),
+                ),
               ),
             ),
           ),

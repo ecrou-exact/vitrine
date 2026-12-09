@@ -197,6 +197,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Copy and download of a body: top right, above the code */
+.message-body {
+  position: relative;
+}
+
+.body-actions {
+  position: absolute;
+  top: var(--_space-1);
+  right: var(--_space-1);
+  z-index: 1;
+  display: flex;
+  gap: var(--_space-1);
+}
+
+.body-actions:empty {
+  display: none;
+}
+
 /* ---------- Code view ---------- */
 
 .code-head {
@@ -309,4 +327,26 @@
 .entries .btn:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.certificate-section {
+  display: grid;
+  justify-items: start;
+  gap: var(--_space-2);
+  margin-top: var(--_space-3);
+}
+
+.certificate-section .certificate {
+  justify-self: stretch;
+}
+
+.certificate .pem {
+  margin: 0;
+  padding: var(--_space-3);
+  overflow: auto;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm, 6px);
+  background: var(--_surface-sunken);
+  font-family: var(--_font-mono);
+  font-size: var(--_font-size-small);
 }

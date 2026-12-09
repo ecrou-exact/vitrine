@@ -134,6 +134,7 @@
             <option value="cvss">CVSS score</option>
             <option value="dns">DNS records</option>
             <option value="dockerfile">Dockerfile</option>
+            <option value="domains">Domains contacted</option>
             <option value="email">E-mail analysis</option>
             <option value="hash">Hashes</option>
             <option value="http">HTTP</option>
@@ -147,12 +148,14 @@
             <option value="openapi">OpenAPI</option>
             <option value="pcap">Packet capture</option>
             <option value="redirects">Redirect chain</option>
+            <option value="screenshot">Screenshot</option>
             <option value="headers">Security headers</option>
             <option value="sigma">Sigma rules</option>
             <option value="status">Status</option>
             <option value="test-report">Test report</option>
             <option value="trace">Trace</option>
             <option value="url">URL analysis</option>
+            <option value="whois">WHOIS lookup</option>
             <option value="workflow">Workflow run</option>
             <option value="yara">YARA rules</option>
           </optgroup>
@@ -173,6 +176,9 @@
             <option value="semver">Version ranges</option>
           </optgroup>
           <optgroup label="Loading &amp; feedback">
+            <option value="alert">Alert</option>
+            <option value="banner">Banner</option>
+            <option value="empty-state">Empty state</option>
             <option value="loading-button">Loading button</option>
             <option value="loading-message">Loading message</option>
             <option value="loading-overlay">Loading overlay</option>
@@ -182,6 +188,7 @@
             <option value="skeleton">Skeleton</option>
             <option value="spinner">Spinner</option>
             <option value="loading-steps">Task steps</option>
+            <option value="toast">Toast</option>
             <option value="typing">Typing indicator</option>
           </optgroup>
           <optgroup label="Customize &amp; integrate">
@@ -1942,9 +1949,9 @@ Helsinki;656000;FI</template>
           <p>Switch views without losing the filters or selected event. Use Export SVG to save the matching events as a vector image.</p>
           <template>
             <vt-flowtime label="Investigation workspace" view="combined" lang-ui="en">
-              <script type="application/json">
+              <template>
                 {"groups":[{"id":"notes","label":"Notes","color":"#6575d7","icon":"✎"},{"id":"evidence","label":"Evidence","color":"#249790","icon":"◇"}],"events":[{"id":"alert","start":"2026-11-24T08:15:00Z","title":"Suspicious sign-in","description":"An unfamiliar device triggered an identity alert.","group":"notes"},{"id":"logs","start":"2026-11-24T08:32:00Z","title":"Logs preserved","description":"Identity provider logs were collected as evidence.","group":"evidence"},{"id":"case","start":"2026-11-24T09:20:00Z","title":"Investigation opened","group":"notes"},{"id":"isolate","start":"2026-11-24T10:24:00Z","title":"Endpoint isolated","description":"Active sessions were revoked.","group":"notes"}]}
-              </script>
+              </template>
             </vt-flowtime>
           </template>
         </div>
@@ -3567,6 +3574,29 @@ _sip._tcp IN SRV 10 60 5060 sip</template>
         </article>
       </section>
 
+      <section class="example-group" id="domains" aria-labelledby="domains-title">
+        <h3 id="domains-title">&lt;vt-domains&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>What a phishing page contacted</h4>
+            <p>URLs with the IP each one resolved to: the site apart from third parties, hosts grouped by registered domain, plain HTTP marked. <code>defang</code> keeps host names from turning into links when copied.</p>
+          </div>
+          <template>
+            <vt-domains variant="full" label="login.example.net capture" defang>
+https://login.example.net/ 203.0.113.10
+https://login.example.net/app.js 203.0.113.10
+https://cdn.example.net/style.css 203.0.113.20
+http://img.example.net/pixel.gif 203.0.113.30
+https://www.googletagmanager.com/gtm.js 142.250.74.200
+https://fonts.gstatic.com/s/inter.woff2 142.250.74.227
+https://collect.tracker.example/c?id=1 198.51.100.7
+https://collect.tracker.example/c?id=2 198.51.100.7
+            </vt-domains>
+          </template>
+        </article>
+      </section>
+
       <section class="example-group" id="email" aria-labelledby="email-title">
         <h3 id="email-title">&lt;vt-email&gt;</h3>
 
@@ -4765,6 +4795,30 @@ content-type: text/html; charset=utf-8</template>
         </article>
       </section>
 
+      <section class="example-group" id="screenshot" aria-labelledby="screenshot-title">
+        <h3 id="screenshot-title">&lt;vt-screenshot&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A capture, blurred until shown</h4>
+            <p><code>blur</code> hides a capture that may show harmful content until the reader chooses to see it. Zoom with the buttons, Ctrl and the wheel, or + and −.</p>
+          </div>
+          <template>
+            <vt-screenshot variant="full" label="login.example.net" blur>{"image": "brand/social-preview.png", "url": "https://login.example.net/secure/verify", "title": "Sign in to your account", "date": "2026-11-28T10:00:00Z"}</vt-screenshot>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Before and after</h4>
+            <p>With a <code>before</code> image, a slider compares the two captures; <code>compare="side"</code> puts them side by side.</p>
+          </div>
+          <template>
+            <vt-screenshot variant="full" label="Brand refresh">{"image": "brand/social-preview.png", "before": "brand/icon-512.png", "url": "https://shop.example/"}</vt-screenshot>
+          </template>
+        </article>
+      </section>
+
       <section class="example-group" id="headers" aria-labelledby="headers-title">
         <h3 id="headers-title">&lt;vt-headers&gt;</h3>
 
@@ -5157,6 +5211,152 @@ AssertionError: assert 404 == 200</failure>
                 https://shop.example/offer
               </template>
             </vt-url>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="whois" aria-labelledby="whois-title">
+        <h3 id="whois-title">&lt;vt-whois&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A domain, registry then registrar</h4>
+            <p>The output of <code>whois</code> following a referral: dates with time to expiry, EPP statuses explained, contacts with their flag, hidden values marked, and the Terminal tab for the answer as printed. Every line stays visible: an unknown field is under “Other fields”.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois vitrine-demo.com">
+              <template>
+# whois.verisign-grs.com
+
+   Domain Name: VITRINE-DEMO.COM
+   Registry Domain ID: 2938475610_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.example-registrar.net
+   Registrar URL: http://www.example-registrar.net
+   Updated Date: 2026-03-02T09:14:22Z
+   Creation Date: 2019-06-11T16:40:05Z
+   Registry Expiry Date: 2027-06-11T16:40:05Z
+   Registrar: Example Registrar, LLC
+   Registrar IANA ID: 9999
+   Registrar Abuse Contact Email: abuse@example-registrar.net
+   Registrar Abuse Contact Phone: +1.5555550100
+   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS1.EXAMPLE-DNS.NET
+   Name Server: NS2.EXAMPLE-DNS.NET
+   DNSSEC: signedDelegation
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+&gt;&gt;&gt; Last update of whois database: 2026-11-30T08:00:00Z &lt;&lt;&lt;
+
+NOTICE: The expiration date displayed in this record is the date the registrar's sponsorship of the domain name registration in the registry is currently set to expire.
+
+# whois.example-registrar.net
+
+Domain Name: vitrine-demo.com
+Registrar: Example Registrar, LLC
+Registrant Name: REDACTED FOR PRIVACY
+Registrant Organization: Vitrine Demo SARL
+Registrant Street: 12 rue de l'Exemple
+Registrant City: Luxembourg
+Registrant State/Province:
+Registrant Postal Code: L-1234
+Registrant Country: LU
+Registrant Phone: REDACTED FOR PRIVACY
+Registrant Email: Please query the RDDS service of the Registrar of Record identified in this output for information on how to contact the Registrant
+Admin Name: Jane Example
+Admin Organization: Vitrine Demo SARL
+Admin Country: FR
+Admin Email: hostmaster@vitrine-demo.com
+Tech Name: Ops Team
+Tech Country: DE
+Tech Email: ops@vitrine-demo.com
+Tech Phone: +49.3012345678
+Tech Phone Ext: 42
+Custom Reseller: Demo Reseller GmbH</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A suspicious domain</h4>
+            <p>Registered a few days ago, on hold, unsigned, behind a privacy service: the findings come first.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois secure-login-update.example">
+              <template>
+Domain Name: SECURE-LOGIN-UPDATE.EXAMPLE
+Registry Domain ID: D-FAKE-0001
+Registrar: Cheap Names Demo Inc.
+Registrar IANA ID: 9998
+Creation Date: 2026-11-24T22:41:07Z
+Updated Date: 2026-11-24T22:41:09Z
+Registry Expiry Date: 2027-11-24T22:41:07Z
+Domain Status: ok https://icann.org/epp#ok
+Domain Status: clientHold https://icann.org/epp#clientHold
+Name Server: NS1.FREE-DNS-DEMO.EXAMPLE
+Name Server: NS2.FREE-DNS-DEMO.EXAMPLE
+DNSSEC: unsigned
+Registrant Organization: Privacy Protect Demo
+Registrant Country: IS
+Registrant Email: REDACTED FOR PRIVACY
+Registrar Abuse Contact Email: abuse@cheap-names-demo.example</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>An IP network at a RIR</h4>
+            <p>RIPE objects: the network, its route and origin AS, the abuse contact from the role object, each object whole.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="whois 192.0.2.10">
+              <template>
+% This is the RIPE Database query service.
+% The objects are in RPSL format.
+
+% Information related to '192.0.2.0 - 192.0.2.255'
+
+% Abuse contact for '192.0.2.0 - 192.0.2.255' is 'abuse@demo-hosting.example'
+
+inetnum:        192.0.2.0 - 192.0.2.255
+netname:        DEMO-HOSTING-NET
+descr:          Demo Hosting customer range
+country:        NL
+admin-c:        DH123-RIPE
+tech-c:         DH123-RIPE
+status:         ASSIGNED PA
+mnt-by:         DEMO-MNT
+created:        2020-01-15T10:00:00Z
+last-modified:  2025-08-01T12:30:00Z
+source:         RIPE
+
+role:           Demo Hosting NOC
+address:        Keizersgracht 1
+address:        Amsterdam
+abuse-mailbox:  abuse@demo-hosting.example
+nic-hdl:        DH123-RIPE
+mnt-by:         DEMO-MNT
+source:         RIPE
+
+route:          192.0.2.0/24
+descr:          Demo Hosting
+origin:         AS64500
+mnt-by:         DEMO-MNT
+source:         RIPE</template>
+            </vt-whois>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>RDAP JSON</h4>
+            <p>An RDAP answer is written out as WHOIS lines: both views read it, and every member is kept.</p>
+          </div>
+          <template>
+            <vt-whois variant="full" label="rdap 198.51.100.7">
+              <template data-json>{"objectClassName":"ip network","handle":"NET-198-51-100-0-1","startAddress":"198.51.100.0","endAddress":"198.51.100.255","name":"DEMO-CLOUD","type":"DIRECT ALLOCATION","country":"US","parentHandle":"NET-198-0-0-0-0","cidr0_cidrs":[{"v4prefix":"198.51.100.0","length":24}],"status":["active"],"events":[{"eventAction":"registration","eventDate":"2018-04-02T09:00:00-04:00"},{"eventAction":"last changed","eventDate":"2025-10-11T14:12:30-04:00"}],"entities":[{"handle":"DCLOUD-ARIN","roles":["registrant"],"vcardArray":["vcard",[["version",{},"text","4.0"],["fn",{},"text","Demo Cloud, Inc."],["adr",{"label":"100 Example Avenue\nSeattle\nWA\n98101\nUnited States"},"text",["","","","","","",""]],["kind",{},"text","org"]]],"entities":[{"handle":"ABUSE-DC-ARIN","roles":["abuse"],"vcardArray":["vcard",[["version",{},"text","4.0"],["fn",{},"text","Demo Cloud Abuse"],["email",{},"text","abuse@democloud.example"],["tel",{"type":["work","voice"]},"text","+1-206-555-0199"]]]}]}],"remarks":[{"title":"Registration Comments","description":["Demo data for Vitrine: no real network."]}],"notices":[{"title":"Terms of Service","description":["By using the ARIN RDAP/Whois service, you are agreeing to the RDAP/Whois Terms of Use"]}]}</template>
+            </vt-whois>
           </template>
         </article>
       </section>
@@ -7187,6 +7387,81 @@ AssertionError: assert 404 == 200</failure>
           <p>Show that something is happening: spinners, progress, skeletons, overlays, steps and busy buttons.</p>
         </header>
 
+      <section class="example-group" id="alert" aria-labelledby="alert-title">
+        <h3 id="alert-title">&lt;vt-alert&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Four types</h4>
+            <p><code>type</code> sets the color, the icon and how screen readers announce it.</p>
+          </div>
+          <template>
+            <vt-alert type="info" heading="Heads up">Imports run every night at 02:00 UTC.</vt-alert>
+            <vt-alert type="success" live="off">Your profile was saved.</vt-alert>
+            <vt-alert type="warning" heading="Card expiring" live="off">Your card ends in March. Update it to keep your plan.</vt-alert>
+            <vt-alert type="error" heading="Payment failed" live="off">The card was declined by the bank.</vt-alert>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Action and close button</h4>
+            <p><code>action</code> adds a button, <code>dismissible</code> a close button; <code>variant="full"</code> makes it bolder.</p>
+          </div>
+          <template>
+            <vt-alert type="error" variant="full" heading="Payment failed" action="Retry" dismissible live="off">The card was declined. Try again or use another card.</vt-alert>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="banner" aria-labelledby="banner-title">
+        <h3 id="banner-title">&lt;vt-banner&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Maintenance notice</h4>
+            <p>Edge to edge with the text centered, a link and a close button.</p>
+          </div>
+          <template>
+            <vt-banner type="warning" heading="Maintenance" action="Status page" action-href="#banner" dismissible live="off">Sunday from 02:00 to 04:00 UTC.</vt-banner>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A new version</h4>
+            <p><code>variant="full"</code>: a stronger tint and bold text. <code>position="sticky"</code> keeps it at the top on scroll.</p>
+          </div>
+          <template>
+            <vt-banner type="info" variant="full" dismissible live="off">Version 2 is out: dark mode, exports and a faster search.</vt-banner>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="empty-state" aria-labelledby="empty-state-title">
+        <h3 id="empty-state-title">&lt;vt-empty-state&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>An empty list</h4>
+            <p>A heading, the text written inside, and two actions.</p>
+          </div>
+          <template>
+            <vt-empty-state variant="full" heading="No invoices yet" action="Create an invoice" secondary-action="Import">Invoices you create or import appear here.</vt-empty-state>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>No search results</h4>
+            <p><code>icon="search"</code> and <code>size="compact"</code>, for a panel or a menu.</p>
+          </div>
+          <template>
+            <vt-empty-state icon="search" size="compact" heading="No results for “invoce”" action="Clear the search">Check the spelling or try fewer words.</vt-empty-state>
+          </template>
+        </article>
+      </section>
+
       <section class="example-group" id="loading-button" aria-labelledby="loading-button-title">
         <h3 id="loading-button-title">&lt;vt-loading-button&gt;</h3>
 
@@ -7441,6 +7716,30 @@ AssertionError: assert 404 == 200</failure>
               </template>
             </vt-loading-steps>
           </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="toast" aria-labelledby="toast-title">
+        <h3 id="toast-title">&lt;vt-toast&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Flash messages</h4>
+            <p>Children with <code>data-toast</code> become toasts. <code>inline</code> keeps the stack in place here; <code>duration="0"</code> keeps them until closed.</p>
+          </div>
+          <template>
+            <vt-toast inline duration="0">
+              <p data-toast data-type="success" data-heading="Invoice sent" data-action="Undo">To ada@example.org</p>
+              <p data-toast data-type="error" data-heading="Upload failed">report.pdf is over 10 MB.</p>
+            </vt-toast>
+          </template>
+        </article>
+
+        <article class="example" data-script="toastDemo">
+          <div class="example-text">
+            <h4>Notifications on demand</h4>
+            <p>Each button calls <code>show()</code>. Hover the stack or tab into it: the timeout pauses. "Undo" fires <code>vt-action</code>.</p>
+          </div>
         </article>
       </section>
 

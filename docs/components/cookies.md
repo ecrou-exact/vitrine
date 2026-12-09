@@ -65,6 +65,8 @@ The shared attributes (`variant`, `theme`, `src`, `label`, `copy`, `mode`…) ar
 
 ## Copy
 
+Each value in the table has a copy button right after it, shown when the pointer is over the row or the row has the focus (part `row-copy`, with the `copy` feature). It copies the value as it is, and is not shown while the values are masked.
+
 | Button                  | Output                                                                                                  |
 | ----------------------- | ------------------------------------------------------------------------------------------------------- |
 | JSON                    | The cookies as JSON (`name`, `value`, `domain`, `hostOnly`, `path`, `expires`, flags), read back as is. |

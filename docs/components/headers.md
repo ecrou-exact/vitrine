@@ -97,6 +97,10 @@ The shared attributes (`variant`, `theme`, `src`, `json`, `label`, `copy`, `mode
 | `vt-copy`  | `{ text }`            | The report is copied.                |
 | `vt-error` | `{ message, cause }`  | Loading failed or content too large. |
 
+## Copy a value
+
+Each row of the table of all the headers has a copy button right after it for the value, shown when the pointer is over the row or the row has the focus (part `row-copy`, with the `copy` feature).
+
 ## CSS parts
 
 | Part       | Element                            |

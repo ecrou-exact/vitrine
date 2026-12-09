@@ -301,6 +301,15 @@
 
 /* ---------- Search ---------- */
 
+/* search-open: the bar in the header, taking the room before the buttons */
+.search.inline {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 .search {
   display: flex;
   align-items: center;
@@ -579,4 +588,39 @@ mark.match.current {
 .vt[data-fullscreen] .panel.split > .body {
   height: auto;
   min-height: 0;
+}
+
+/* Copy button of a row (VtBase.rowCopy): right after the end of the value, shown on
+   hover or focus of the row; always shown on touch screens (no hover) */
+.row-copy {
+  display: inline-grid;
+  vertical-align: middle;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: var(--_space-2);
+  opacity: 0;
+  transition: opacity var(--_duration-fast) var(--_easing);
+}
+tr:hover .row-copy,
+tr:focus-within .row-copy,
+li:hover > .row-copy,
+li:focus-within > .row-copy,
+.row-copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .row-copy {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-copy {
+    transition: none;
+  }
+}
+@media (pointer: coarse) {
+  .row-copy {
+    width: 44px;
+    height: 44px;
+  }
 }

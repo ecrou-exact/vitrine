@@ -3,9 +3,13 @@ import { VtBase } from '../../core/base-element.js';
 import { h } from '../../core/dom.js';
 import { EVENTS, emit } from '../../core/events.js';
 import { parseBoolean } from '../../core/attributes.js';
+import { defineStrings } from '../../core/i18n.js';
+import { en as strings, fr as stringsFr } from './strings.js';
 import { Flowtime } from './engine/flowtime.js';
 import flowtimeCss from './engine/flowtime.css?raw';
 import componentCss from '../../styles/flowtime.css?raw';
+
+defineStrings({ en: strings, fr: stringsFr });
 
 /** @typedef {import('./engine/flowtime.js').FlowtimeOptions} FlowtimeOptions */
 /** @typedef {import('./engine/flowtime.js').TimelineEvent} TimelineEvent */
@@ -157,7 +161,8 @@ export class VtFlowtime extends VtBase {
       events: Array.isArray(input) ? input : input.events,
       ...(Array.isArray(input.groups) ? { groups: input.groups } : {}),
       locale: this.locale,
-      label: this.heading || 'Investigation timeline',
+      label: this.heading || this.t('flowtimeLabel'),
+      t: (key, params) => this.t(/** @type {any} */ (key), params),
       ...this._options,
       ...(view ? { view } : {}),
       ...(this.hasAttribute('time-zone')

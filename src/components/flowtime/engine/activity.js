@@ -2,6 +2,7 @@
 // Migrated Flowtime engine. The public contract is typed in flowtime.d.ts;
 // behavior is covered by tests/flowtime and the vt-flowtime integration tests.
 import { activityHistogram, filterEvents, timeTicks } from './model.js';
+import { english } from '../strings.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -24,8 +25,9 @@ function periodLabel(step) {
 
 /** The activity overview owns only its gesture preview; Flowtime owns the filter. */
 export class ActivityFilter {
-  constructor({ onChange, formatDate, formatTime, timeZone, colorFor, signal }) {
+  constructor({ onChange, formatDate, formatTime, timeZone, colorFor, signal, s = english }) {
     Object.assign(this, {
+      s,
       onChange,
       formatDate,
       formatTime,
@@ -35,19 +37,19 @@ export class ActivityFilter {
     this.range = {};
     this.buttons = [];
     this.root = el('section', 'ft-activity');
-    this.root.setAttribute('aria-label', 'Filter events by activity');
+    this.root.setAttribute('aria-label', this.s('flowtimeActivityLabel'));
     const header = el('div', 'ft-activity-header');
     const heading = el('div', 'ft-activity-heading');
-    this.title = el('strong', 'ft-activity-title', 'Event activity');
-    this.summary = el('span', 'ft-activity-summary', 'All dates');
+    this.title = el('strong', 'ft-activity-title', this.s('flowtimeActivity'));
+    this.summary = el('span', 'ft-activity-summary', this.s('flowtimeAllDates'));
     heading.append(this.title, this.summary);
-    this.reset = el('button', 'ft-activity-reset', 'Show all dates');
+    this.reset = el('button', 'ft-activity-reset', this.s('flowtimeShowAllDates'));
     this.reset.type = 'button';
     this.reset.addEventListener('click', () => this.onChange({}), { signal });
     header.append(heading, this.reset);
     this.plot = el('div', 'ft-activity-bars');
     this.plot.setAttribute('role', 'group');
-    this.plot.setAttribute('aria-label', 'Event activity periods');
+    this.plot.setAttribute('aria-label', this.s('flowtimeActivityPeriods'));
     this.axis = el('div', 'ft-activity-axis');
     this.axis.setAttribute('aria-hidden', 'true');
     const hint = el(
@@ -168,8 +170,8 @@ export class ActivityFilter {
     const active = range.start != null || range.end != null;
     this.reset.disabled = !active;
     this.summary.textContent = active
-      ? `${range.start == null ? 'Any date' : this.label(range.start)} — ${range.end == null ? 'Any date' : this.label(range.end)}`
-      : 'All dates';
+      ? `${range.start == null ? this.s('flowtimeAnyDate') : this.label(range.start)} — ${range.end == null ? this.s('flowtimeAnyDate') : this.label(range.end)}`
+      : this.s('flowtimeAllDates');
     this.root.dataset.filtered = String(active);
     this.buttons.forEach((bar, index) => {
       const bucket = this.data.buckets[index];

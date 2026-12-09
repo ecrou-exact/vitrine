@@ -44,6 +44,105 @@
   height: auto;
 }
 
+/* "More columns on the right" (withMoreIndicator()) */
+.tb-scroll-wrap {
+  position: relative;
+}
+
+.vt .tb-overflow {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 28px;
+  padding: 12px 0 0;
+  border: 0;
+  background: var(--_accent);
+  box-shadow: -8px 0 12px -4px color-mix(in srgb, var(--_fg) 35%, transparent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.vt .tb-overflow[hidden] {
+  display: none;
+}
+
+.vt .tb-overflow:hover,
+.vt .tb-overflow:focus-visible {
+  background: color-mix(in srgb, var(--_accent) 80%, #000);
+}
+
+.vt .tb-overflow .icon {
+  position: sticky;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+}
+
+/* Buttons of a table without header, on the line of the chips */
+.tb-state-actions {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+/* Horizontal scrollbar stuck to the bottom of the screen (stickyScrollbar()) */
+/* clip, not hidden: the frame still cuts its corners but is no scroll box, so
+   the scrollbar sticks to the screen */
+.vt {
+  overflow: clip;
+}
+
+/* It replaces the body's own horizontal scrollbar (a virtual body keeps its
+   scrollbars: it also scrolls up and down) */
+.tb-scroll-wrap:has(~ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual) {
+  scrollbar-width: none;
+}
+
+.tb-scroll-wrap:has(~ .tb-hscroll:not([hidden])) > .tb-body:not(.virtual)::-webkit-scrollbar {
+  display: none;
+}
+
+.tb-hscroll {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  height: 20px;
+  scrollbar-width: auto;
+  scrollbar-color: var(--_fg-muted) var(--_surface-sunken);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 1px solid var(--_border);
+  background: var(--_surface);
+}
+
+.tb-hscroll[hidden] {
+  display: none;
+}
+
+.tb-hscroll::-webkit-scrollbar {
+  height: 16px;
+}
+
+.tb-hscroll::-webkit-scrollbar-track {
+  background: var(--_surface-sunken);
+}
+
+.tb-hscroll::-webkit-scrollbar-thumb {
+  border: 3px solid var(--_surface-sunken);
+  border-radius: 8px;
+  background: var(--_fg-muted);
+}
+
+.tb-hscroll-inner {
+  height: 1px;
+}
+
 /* ---------- Grid ---------- */
 
 .tb-grid {
@@ -82,8 +181,15 @@
   font-weight: 600;
 }
 
+.tb-grid thead tr:first-child th {
+  height: auto;
+  min-height: var(--_row-h);
+  padding-block: 6px;
+  white-space: normal;
+}
+
 .tb-grid thead .tb-filters th {
-  top: var(--_row-h);
+  top: var(--_head-h, var(--_row-h));
   height: auto;
   padding-block: 4px;
   font-weight: 400;
@@ -213,10 +319,14 @@
   flex-direction: row-reverse;
 }
 
+/* Header labels are always shown whole: they wrap between words, never inside one
+   (a column is never narrower than its longest word, minWidthOf()). */
 .tb-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .tb-head .icon {
@@ -224,6 +334,35 @@
   width: 14px;
   height: 14px;
   color: var(--_accent-fg);
+}
+
+/* The sort hint and the menu button float over the end of the header, shown on
+   hover: they take no width, so a header keeps one line for its label and every
+   header stays aligned. Only the sort icon of a sorted column is in the line. */
+.tb-sort-hint,
+.tb-menu-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  inset-inline-end: 4px;
+  z-index: 1;
+  background: var(--_surface-sunken);
+  box-shadow: -6px 0 6px var(--_surface-sunken);
+}
+
+.tb-sort-hint {
+  inset-inline-end: 28px;
+}
+
+.tb-head.type-number .tb-sort-hint,
+.tb-head.align-end .tb-sort-hint {
+  inset-inline: 28px auto;
+}
+
+.tb-head.type-number .tb-menu-btn,
+.tb-head.align-end .tb-menu-btn {
+  inset-inline: 4px auto;
+  box-shadow: 6px 0 6px var(--_surface-sunken);
 }
 
 .tb-sort-hint {
@@ -258,19 +397,12 @@
   flex: none;
   width: 22px;
   height: 22px;
-  margin-inline-start: auto;
   padding: 0;
   border: 0;
   border-radius: var(--_radius-sm);
-  background: none;
   color: var(--_fg-muted);
   cursor: pointer;
   opacity: 0;
-}
-
-.tb-head.type-number .tb-menu-btn,
-.tb-head.align-end .tb-menu-btn {
-  margin-inline: 0 auto;
 }
 
 .tb-head:hover .tb-menu-btn,

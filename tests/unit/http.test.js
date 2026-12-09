@@ -3,6 +3,7 @@ import {
   HttpParseError,
   absoluteUrl,
   parseExchange,
+  readPem,
   queryParams,
   shellWords,
   toRawHttp,
@@ -216,6 +217,22 @@ describe('parseExchange: HAR connection details', () => {
     });
     expect(connection.tls.validFrom.getTime()).toBe(1790000000 * 1000);
     expect(connection.tls.validTo.toISOString()).toBe('2026-12-25T23:43:32.000Z');
+  });
+
+  it('keeps only certificate blocks of a PEM, from a string or a chain', () => {
+    const block =
+      '-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIUTEST\n-----END CERTIFICATE-----';
+    const key = '-----BEGIN PRIVATE KEY-----\nSECRET\n-----END PRIVATE KEY-----';
+    expect(readPem(`${key}\n${block}`)).toBe(`${block}\n`);
+    expect(readPem([block, 42, block])).toBe(`${block}\n${block}\n`);
+    expect(readPem('<script>alert(1)</script>')).toBeNull();
+    expect(readPem(undefined)).toBeNull();
+    const withPem = {
+      ...entry,
+      _securityDetails: { ...entry._securityDetails, certificate: block },
+    };
+    expect(parseExchange(JSON.stringify(withPem)).connection.tls.pem).toBe(`${block}\n`);
+    expect(parseExchange(JSON.stringify(entry)).connection.tls.pem).toBeNull();
   });
 
   it('keeps base64 bodies marked as such, and treats -1 sizes as unknown', () => {
