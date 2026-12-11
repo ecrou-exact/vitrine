@@ -3,6 +3,7 @@
 // behavior is covered by tests/flowtime and the vt-flowtime integration tests.
 import { normalizeViews, CustomViewHost } from './views.js';
 import { ActivityFilter } from './activity.js';
+import { renderSvg } from './svg.js';
 import { english } from '../strings.js';
 import {
   DEFAULT_GROUPS,
@@ -208,6 +209,16 @@ export class Flowtime {
     this.actionButtons = el('div', 'ft-toolbar-actions');
     this.actionButtons.setAttribute('role', 'group');
     this.actionButtons.setAttribute('aria-label', this.s('flowtimeActions'));
+    this.exportButton = button('Export SVG', 'ft-custom-action', () => {
+      this.toolbarActionError = this.toolbarError.textContent = '';
+      try {
+        this.downloadSvg();
+      } catch (error) {
+        this.toolbarActionError = this.toolbarError.textContent =
+          'Unable to export SVG. Please try again.';
+        this.emit('exporterror', { error });
+      }
+    });
     this.toolbarError = el('p', 'ft-toolbar-action-error');
     this.toolbarError.setAttribute('role', 'alert');
     this.actionBar.append(this.actionButtons, this.toolbarError);
@@ -1049,6 +1060,10 @@ export class Flowtime {
     for (const action of this.options.actions ?? [])
       if (actionFlag(action.visible, context, true))
         this.actionButtons.append(this.customActionButton(action, 'toolbar', context));
+    if (this.exportButton && !this.customView()) {
+      this.exportButton.disabled = !context.visibleEvents.length;
+      this.actionButtons.append(this.exportButton);
+    }
     this.toolbarError.textContent = this.toolbarActionError;
     this.actionBar.hidden = !this.actionButtons.childElementCount && !this.toolbarActionError;
   }
@@ -1209,6 +1224,37 @@ export class Flowtime {
   }
   getEvents() {
     return this.events.map((event) => ({ ...event }));
+  }
+  toSvg() {
+    if (this.customView()) throw new TypeError('SVG export is available for built-in views.');
+    return renderSvg(this.root.ownerDocument, {
+      view: this.view,
+      events: this.visibleEvents,
+      groups: this.groups,
+      dateRange: this.dateRange,
+      label: this.root.getAttribute('aria-label'),
+      timeZone: this.options.timeZone,
+      formatDate: (time) => this.formatDate(time),
+      formatTime: (time) => this.formatTime(time),
+      formatSeconds: (time) => this.secondFormat.format(time),
+    });
+  }
+  downloadSvg(filename = 'flowtime.svg') {
+    const doc = this.root.ownerDocument;
+    const url = URL.createObjectURL(
+      new Blob([this.toSvg()], { type: 'image/svg+xml;charset=utf-8' }),
+    );
+    const link = doc.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    try {
+      doc.body.append(link);
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
   }
   destroy() {
     this.destroyed = true;
