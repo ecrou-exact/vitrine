@@ -254,6 +254,7 @@ const MORE = {
   'vt-typing': ['', { name: 'Ada', 'show-text': '' }],
   'vt-loading-button': ['', { loading: '', 'loading-text': 'Saving…' }],
   'vt-loading-message': ['Connecting…\nFetching…', { elapsed: '', 'slow-after': '1ms' }],
+  'vt-pagination': ['', { total: '243', 'page-size': '20', page: '6', variant: 'full' }],
   'vt-empty-state': [
     '',
     {

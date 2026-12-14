@@ -1153,6 +1153,33 @@ const SCHEMA = {
       { name: 'size', type: 'select', options: ['', 'compact', 'normal', 'large'] },
     ],
   },
+  pagination: {
+    tag: 'vt-pagination',
+    indicator: true,
+    flags: ['first-last', 'prev-next', 'labels', 'jump', 'show-range', 'loop', 'disabled'],
+    fields: [
+      { name: 'total', type: 'text', placeholder: '243' },
+      { name: 'pages', type: 'text', placeholder: '12' },
+      { name: 'page', type: 'text', placeholder: '1' },
+      { name: 'page-size', type: 'text', placeholder: '10' },
+      { name: 'page-sizes', type: 'text', placeholder: '10, 25, 50' },
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['', 'numbers', 'simple', 'compact', 'dots', 'more', 'bar', 'full'],
+      },
+      { name: 'shape', type: 'select', options: ['', 'rounded', 'pill', 'square', 'circle'] },
+      {
+        name: 'appearance',
+        type: 'select',
+        options: ['', 'outline', 'ghost', 'solid', 'underline'],
+      },
+      { name: 'size', type: 'select', options: ['', 'small', 'medium', 'large'] },
+      { name: 'align', type: 'select', options: ['', 'start', 'center', 'end', 'between'] },
+      { name: 'siblings', type: 'text', placeholder: '1' },
+      { name: 'href', type: 'text', placeholder: '?page={page}' },
+    ],
+  },
   'loading-message': {
     tag: 'vt-loading-message',
     indicator: true,

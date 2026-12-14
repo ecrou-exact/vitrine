@@ -1,0 +1,330 @@
+/* <vt-pagination>: a row of page controls, in seven variants. */
+.pagination {
+  --_gap: var(--vt-pagination-gap, var(--_space-1));
+  --_size: var(--vt-pagination-size, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_space-2) var(--_space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination[data-align='start'] {
+  justify-content: flex-start;
+}
+
+.pagination[data-align='end'] {
+  justify-content: flex-end;
+}
+
+.pagination[data-align='between'] {
+  justify-content: space-between;
+}
+
+.pagination[data-size='small'] {
+  --_size: var(--vt-pagination-size, 28px);
+  font-size: var(--_font-size-small);
+}
+
+.pagination[data-size='large'] {
+  --_size: var(--vt-pagination-size, 44px);
+  font-size: 1.05em;
+}
+
+.nav {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_space-1);
+  min-width: var(--_size);
+  height: var(--_size);
+  padding: 0 calc(var(--_size) / 4);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm, 6px);
+  background: var(--_surface);
+  color: var(--_fg);
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--_duration-fast) var(--_easing),
+    border-color var(--_duration-fast) var(--_easing),
+    color var(--_duration-fast) var(--_easing);
+}
+
+.btn:hover:not([disabled], .current) {
+  border-color: var(--_border-strong, var(--_border));
+  background: var(--_surface-sunken);
+}
+
+.btn.current {
+  border-color: var(--_accent);
+  background: var(--_accent);
+  color: var(--_on-accent, #fff);
+  font-weight: 650;
+  cursor: default;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.gap {
+  border-color: transparent;
+  background: transparent;
+  color: var(--_fg);
+  letter-spacing: 0.1em;
+}
+
+.chevron {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn.with-text {
+  padding: 0 var(--_space-3);
+}
+
+:is(.btn, .dot, .page-input, .size-select, .slider):focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+/* Shapes. */
+[data-shape='pill'] .btn {
+  border-radius: var(--_radius-full, 999px);
+}
+
+[data-shape='square'] .btn {
+  border-radius: 0;
+}
+
+[data-shape='circle'] .btn {
+  border-radius: 50%;
+  padding: 0;
+  width: var(--_size);
+}
+
+[data-shape='circle'] .btn.with-text,
+[data-shape='circle'] .btn.more {
+  width: auto;
+  padding: 0 var(--_space-3);
+  border-radius: var(--_radius-full, 999px);
+}
+
+/* Appearances. */
+[data-appearance='ghost'] .btn:not(.current) {
+  border-color: transparent;
+  background: transparent;
+}
+
+[data-appearance='solid'] .btn:not(.current, .gap) {
+  border-color: transparent;
+  background: var(--_surface-sunken);
+}
+
+[data-appearance='solid'] .btn.current {
+  background: var(--_accent);
+}
+
+[data-appearance='underline'] .btn {
+  border-width: 0 0 2px;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-appearance='underline'] .btn.current {
+  border-color: var(--_accent);
+  background: transparent;
+  color: var(--_accent-fg);
+}
+
+/* Text parts. */
+.status,
+.range,
+.of,
+.jump-label,
+.page-size > span {
+  color: var(--_fg);
+  white-space: nowrap;
+}
+
+.status {
+  padding: 0 var(--_space-2);
+}
+
+.range {
+  font-size: var(--_font-size-small);
+}
+
+/* Page field ("compact") and jump. */
+.field,
+.jump,
+.page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-2);
+  margin: 0;
+}
+
+.page-input,
+.size-select {
+  height: var(--_size);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius-sm, 6px);
+  background: var(--_surface);
+  color: var(--_fg);
+  font: inherit;
+}
+
+.page-input {
+  width: calc(var(--_digits, 2) * 1ch + 3.2em);
+  padding: 0 var(--_space-2);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.page-input::-webkit-inner-spin-button,
+.page-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.size-select {
+  padding: 0 var(--_space-2);
+}
+
+.btn.go {
+  padding: 0 var(--_space-3);
+}
+
+/* Dots. */
+.pagination[data-variant='dots'] .list {
+  gap: var(--_space-2);
+}
+
+.dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_border-strong, var(--_border));
+  cursor: pointer;
+  transition:
+    width var(--_duration) var(--_easing),
+    background var(--_duration-fast) var(--_easing);
+}
+
+.dot:hover:not(.current) {
+  background: var(--_fg-muted);
+}
+
+.dot.current {
+  width: 26px;
+  border-radius: var(--_radius-full, 999px);
+  background: var(--_accent);
+}
+
+[data-shape='square'] .dot {
+  border-radius: 2px;
+}
+
+[data-motion='reduce'] :is(.btn, .dot) {
+  transition: none;
+}
+
+.pagination[data-variant='dots'] .btn.arrow {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Slider ("bar"). */
+.bar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-3);
+}
+
+.slider {
+  width: clamp(120px, 30vw, 280px);
+  height: 6px;
+  border-radius: var(--_radius-full, 999px);
+  background: linear-gradient(
+    to right,
+    var(--_accent) calc(var(--_fill, 0) * 100%),
+    var(--_surface-sunken) 0
+  );
+  accent-color: var(--_accent);
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--_surface);
+  border-radius: 50%;
+  background: var(--_accent);
+  box-shadow: 0 0 0 1px var(--_accent);
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--_surface);
+  border-radius: 50%;
+  background: var(--_accent);
+  box-shadow: 0 0 0 1px var(--_accent);
+}
+
+/* "Show more". */
+.btn.more {
+  padding: 0 var(--_space-4);
+  font-weight: 600;
+}
+
+.pagination[data-variant='more'] {
+  flex-direction: column;
+}
+
+@media (forced-colors: active) {
+  .btn.current,
+  .dot.current {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* "full": a footer bar on its own surface. */
+.pagination[data-variant='full'] {
+  padding: var(--_space-2) var(--_space-3);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius, 8px);
+  background: var(--_surface);
+}
