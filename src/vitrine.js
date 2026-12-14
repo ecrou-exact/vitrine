@@ -100,6 +100,7 @@ import { VtProgressRing } from './components/progress-ring/vt-progress-ring.js';
 import { VtSkeleton } from './components/skeleton/vt-skeleton.js';
 import { VtSpinner } from './components/spinner/vt-spinner.js';
 import { VtToast } from './components/toast/vt-toast.js';
+import { VtPagination } from './components/pagination/vt-pagination.js';
 import { VtTyping } from './components/typing/vt-typing.js';
 import { VtDescribe } from './components/describe/vt-describe.js';
 import { VtTreemap } from './components/treemap/vt-treemap.js';
@@ -223,6 +224,7 @@ export {
   VtSkeleton,
   VtSpinner,
   VtToast,
+  VtPagination,
   VtTyping,
   registerIconSet,
   configure,
@@ -359,6 +361,7 @@ export const registry = new Map(
     ['vt-skeleton', VtSkeleton],
     ['vt-spinner', VtSpinner],
     ['vt-toast', VtToast],
+    ['vt-pagination', VtPagination],
     ['vt-typing', VtTyping],
   ]),
 );
@@ -469,6 +472,7 @@ const TYPES = /** @type {const} */ ({
   skeleton: 'vt-skeleton',
   spinner: 'vt-spinner',
   toast: 'vt-toast',
+  pagination: 'vt-pagination',
   typing: 'vt-typing',
 });
 

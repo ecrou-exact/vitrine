@@ -119,6 +119,7 @@
             <option value="field">Field</option>
             <option value="icon-picker">Icon picker</option>
             <option value="menu">Menu</option>
+            <option value="pagination">Pagination</option>
             <option value="password">Password</option>
             <option value="search">Search</option>
             <option value="tags">Tags</option>
@@ -2581,6 +2582,93 @@ Helsinki;656000;FI</template>
                 <template data-json>["Cut", "Copy", "Paste", "---", "Select all"]</template>
               </vt-menu>
             </div>
+          </template>
+        </article>
+      </section>
+
+      <section class="example-group" id="pagination" aria-labelledby="pagination-title">
+        <h3 id="pagination-title">&lt;vt-pagination&gt;</h3>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Page numbers with gaps</h4>
+            <p>243 results, 20 per page. The list keeps its length as you move, so the buttons do not jump. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> change the page.</p>
+          </div>
+          <template>
+            <vt-pagination total="243" page-size="20" page="6" first-last show-range lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Previous and next</h4>
+            <p>The <code>simple</code> variant: words on the buttons and "Page 4 of 12" between them.</p>
+          </div>
+          <template>
+            <vt-pagination variant="simple" pages="12" page="4" lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A page field for many pages</h4>
+            <p>The <code>compact</code> variant: type a page, press <kbd>Enter</kbd>.</p>
+          </div>
+          <template>
+            <vt-pagination variant="compact" pages="380" page="17" lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Dots</h4>
+            <p>For a carousel or the steps of a tour. The current dot is longer.</p>
+          </div>
+          <template>
+            <vt-pagination variant="dots" pages="6" page="2" loop lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Show more</h4>
+            <p>The <code>more</code> variant grows the list instead of replacing it.</p>
+          </div>
+          <template>
+            <vt-pagination variant="more" total="243" page-size="20" lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>A slider</h4>
+            <p>The <code>bar</code> variant scrubs through hundreds of pages.</p>
+          </div>
+          <template>
+            <vt-pagination variant="bar" pages="500" page="120" lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Everything</h4>
+            <p>The <code>full</code> variant: range, first and last, numbers, a page size that keeps the first item in view, and a jump to a page.</p>
+          </div>
+          <template>
+            <vt-pagination variant="full" total="1250" page-size="25" page="7" lang-ui="en"></vt-pagination>
+          </template>
+        </article>
+
+        <article class="example">
+          <div class="example-text">
+            <h4>Shapes and looks</h4>
+            <p><code>shape</code>, <code>appearance</code> and <code>size</code>.</p>
+          </div>
+          <template>
+            <vt-pagination pages="9" page="3" shape="pill" appearance="solid" lang-ui="en"></vt-pagination>
+            <vt-pagination pages="9" page="3" shape="circle" appearance="ghost" size="small" lang-ui="en"></vt-pagination>
+            <vt-pagination pages="9" page="3" appearance="underline" prev-next="false" lang-ui="en"></vt-pagination>
+            <vt-pagination pages="9" page="3" shape="square" size="large" labels lang-ui="fr"></vt-pagination>
           </template>
         </article>
       </section>

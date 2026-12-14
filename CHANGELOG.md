@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `<vt-pagination>`: a pager on its own, for any list. Seven variants: `numbers` (page numbers with gaps, siblings and boundaries), `simple` (Previous, "Page 3 of 10", Next), `compact` (a page field), `dots`, `more` ("Show more (20 of 243)"), `bar` (a slider) and `full` (range, page size, numbers and a jump to a page). Four shapes, four looks, three sizes, alignment, first and last buttons, looping, real links with `href="?page={page}"`, arrow keys, Page Up and Page Down, and a cancelable `vt-page-change` event.
 - Flowtime can export filtered Timeline, Combined timeline and Chronological feed views as standalone SVG images.
 
 ## [0.16.4] - 2026-12-02

@@ -10,10 +10,10 @@ import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const KB = 1024;
-/** Full bundles: ninety-nine components, highlight.js core and 10 languages, marked, DOMPurify. */
+/** Full bundles: one hundred components, highlight.js core and 10 languages, marked, DOMPurify. */
 const BUNDLES = {
-  'dist/vitrine.min.js': 757 * KB,
-  'dist/vitrine.esm.js': 756 * KB,
+  'dist/vitrine.min.js': 763 * KB,
+  'dist/vitrine.esm.js': 763 * KB,
   // Only finds the elements of a page and imports their modules.
   'dist/vitrine-loader.js': 2 * KB,
 };
@@ -123,6 +123,7 @@ const COMPONENTS = {
   'vt-skeleton': 18 * KB,
   'vt-spinner': 17 * KB,
   'vt-toast': 20 * KB,
+  'vt-pagination': 22 * KB,
   'vt-typing': 17 * KB,
 };
 

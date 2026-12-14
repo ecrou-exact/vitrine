@@ -457,6 +457,12 @@ vt-consent:not(:defined) {
   display: block;
 }
 
+/* Reserves the height of a pager row. */
+vt-pagination:not(:defined) {
+  display: block;
+  min-height: 36px;
+}
+
 vt-spinner:not(:defined),
 vt-typing:not(:defined) {
   min-width: 1em;

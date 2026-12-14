@@ -1194,6 +1194,7 @@ test.describe('XSS payloads', () => {
       'vt-alert': ['heading', 'text', 'action', 'action-href', 'type'],
       'vt-banner': ['heading', 'text', 'action', 'action-href', 'type'],
       'vt-toast': ['label', 'position'],
+      'vt-pagination': ['label', 'prev-text', 'next-text', 'href', 'page-sizes', 'total'],
     };
     for (const payload of PAYLOADS.slice(0, 30)) {
       for (const [tag, names] of Object.entries(TEXT)) {

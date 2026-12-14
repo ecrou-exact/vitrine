@@ -123,6 +123,8 @@ export const EVENTS = Object.freeze({
   ACTION: 'vt-action',
   /** Alert, banner or toast: closed (cancelable for alerts and banners). Detail: `{ id, reason }`. */
   DISMISS: 'vt-dismiss',
+  /** Pagination: the reader chose a page (cancelable). Detail: `{ page, previous, pageSize, offset, pageCount }`. */
+  PAGE_CHANGE: 'vt-page-change',
   /** Content could not be loaded or displayed. Detail: `{ message, cause }`. */
   ERROR: 'vt-error',
 });
