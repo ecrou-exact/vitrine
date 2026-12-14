@@ -224,6 +224,7 @@ export function sanitizeHtml(html, options = {}) {
   };
   if (tt) config.TRUSTED_TYPES_POLICY = tt;
   const fragment = DOMPurify.sanitize(String(html), config);
+  if (!fragment) return textFallback(html);
   postProcess(fragment, options);
   return fragment;
 }
@@ -254,6 +255,7 @@ export function sanitizeHighlight(html) {
   };
   if (tt) config.TRUSTED_TYPES_POLICY = tt;
   const fragment = DOMPurify.sanitize(String(html), config);
+  if (!fragment) return textFallback(html);
   for (const el of Array.from(fragment.querySelectorAll('[class]'))) {
     const kept = Array.from(el.classList).filter((name) => HIGHLIGHT_CLASS.test(name));
     if (kept.length) el.setAttribute('class', kept.join(' '));
@@ -345,7 +347,7 @@ export function sanitizeDrawing(markup) {
   if (tt) config.TRUSTED_TYPES_POLICY = tt;
   DOMPurify.addHook('uponSanitizeElement', /** @type {any} */ (keepStyle));
   DOMPurify.addHook('afterSanitizeAttributes', /** @type {any} */ (keepLocalLinks));
-  /** @type {DocumentFragment} */
+  /** @type {DocumentFragment | null} */
   let fragment;
   try {
     fragment = DOMPurify.sanitize(neutralizeStyles(markup), config);
@@ -353,6 +355,7 @@ export function sanitizeDrawing(markup) {
     DOMPurify.removeHook('uponSanitizeElement', /** @type {any} */ (keepStyle));
     DOMPurify.removeHook('afterSanitizeAttributes', /** @type {any} */ (keepLocalLinks));
   }
+  if (!fragment) return { fragment: textFallback(''), css: '' };
   for (const el of Array.from(fragment.querySelectorAll('[data-vt-style]'))) {
     const value = cleanCss(el.getAttribute('data-vt-style') ?? '').slice(0, 4000);
     el.removeAttribute('data-vt-style');

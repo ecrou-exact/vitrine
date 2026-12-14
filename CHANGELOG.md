@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Flowtime can export filtered Timeline, Combined timeline and Chronological feed views as standalone SVG images.
+
 ## [0.16.4] - 2026-12-02
 
 ### Fixed

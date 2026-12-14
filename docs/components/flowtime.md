@@ -71,6 +71,12 @@ const viewer = new Flowtime(document.querySelector('#history'), {
 
 With static files, import `/vitrine/flowtime.js` and link `/vitrine/flowtime.css`. No other Vitrine modules or runtime dependencies are needed. The example above needs no API requests, credentials or callbacks. Replace its data with `viewer.setEvents(nextEvents)`; custom actions and views are optional. `timestamp(value)` parses ISO dates as described below and returns `NaN` for invalid values.
 
+## Export an SVG image
+
+Select **Export SVG** in Timeline, Combined timeline or Chronological feed to download a standalone vector image. The export includes every event matching the search, source and date filters, including events outside the current zoom or scroll position. It keeps source colors and labels, date and time formatting, duration bars in the timeline views, and event descriptions in the feed.
+
+Use `viewer.toSvg()` to get the SVG as a string, or call `viewer.downloadSvg('investigation.svg')` from a button handler to download it with your own filename. Custom views provide their own export actions.
+
 ## Event format
 
 | Field         | Meaning                                                                                                   |
@@ -170,7 +176,7 @@ The callback and predicates receive `{ viewer, event, events, visibleEvents, vie
 
 Callbacks may return a Promise. A pending toolbar action disables its own button; pending inspector actions share a lock for that event with `onEdit`/`onDelete`. Duplicate submissions are suppressed, failures show an inline error, and controls become usable again. `flowtime:action` fires when a custom action starts with `{ action: id, location: "toolbar" | "event", context }`. Failures emit `flowtime:actionerror` with the action ID, location, event and error.
 
-`viewer.setActions({ actions, eventActions })` replaces either list without changing data, filters, selection or view; omit a list to retain it. Call `viewer.setActions()` to refresh predicates when external state changes. Empty lists hide their buttons. Inspector actions supplement the optional `onEdit`/`onDelete` shortcuts; omit those shortcuts if you provide your own edit/delete actions. The demo uses this API for Add event, Import JSON, exporting filtered events and exporting a selected event.
+`viewer.setActions({ actions, eventActions })` replaces either list without changing data, filters, selection or view; omit a list to retain it. Call `viewer.setActions()` to refresh predicates when external state changes. Empty lists hide custom buttons. Inspector actions supplement the optional `onEdit`/`onDelete` shortcuts; omit those shortcuts if you provide your own edit/delete actions. The demo uses this API for Add event, Import JSON, exporting filtered events and exporting a selected event.
 
 ## Custom views
 
